@@ -37,6 +37,22 @@
 	@media(max-width:480px){.rq-grid{grid-template-columns:1fr;}}
   .kpi-card:hover{
     background: rgb(99 102 241 / 20%);}
+
+
+/* Excel / CSV upload modal */
+#excelUploadCard{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(0,0,0,.66);backdrop-filter:blur(3px);overflow-y:auto}
+#excelUploadCard.is-open{display:flex!important}
+.excel-upload-modal{width:min(620px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:var(--card-bg, var(--surface, #18202d));border:1px solid var(--divider);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+.excel-upload-card .modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px;border-bottom:1px solid var(--divider)}
+.excel-upload-card .modal-header h2{margin:0;font-size:19px}
+.excel-upload-card .modal-header p{margin:5px 0 0;color:var(--text-2);font-size:12px}
+.excel-upload-card .modal-close{flex:none}
+.excel-upload-body{padding:20px 22px}
+.excel-upload-card .upload-zone{width:100%;box-sizing:border-box;cursor:pointer;color:var(--text-2);font:inherit;text-align:center;background:var(--input-bg);border:1px dashed var(--divider);border-radius:var(--radius-sm);padding:22px 14px}
+.excel-upload-card .upload-zone:hover,.excel-upload-card .upload-zone.drag-over{border-color:var(--accent-2);background:var(--amber-dim)}
+.excel-upload-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+#excelUploadMessage{font-size:12px;margin-top:10px}
+@media(max-width:600px){#excelUploadCard{padding:10px}.excel-upload-card .modal-header{padding:16px}.excel-upload-body{padding:16px}.excel-upload-actions{justify-content:stretch}.excel-upload-actions .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -283,7 +299,7 @@
 <!--TOP STOCK-->
 <div class="kit-section">
 	<div class="kit-eyebrow">Modal Visibility </div>
-<div style="height:360px; overflow-y: scroll;">
+<div style="height:260px; overflow-y: scroll;">
 	<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:10px;">
          
 		<div class="stat-mini" onclick="openModal('modal-details')" >
@@ -478,7 +494,7 @@
 	   <div class="toolbar" style="margin-top:16px"  id="modals">
         <input class="search-input" placeholder="🔍  Search PO number, vendor, product..."/>
         <button class="btn btn-primary" onclick="openModal('modal-Inventory')">+ Add Product</button>
-        <button class="btn btn-ghost">Upload excel</button>
+        <button class="btn btn-ghost" type="button" onclick="toggleExcelUploadCard(true)"><span class="material-icons">upload_file</span> Upload Excel</button>
 		<a href="generate-reports.html"><button class="btn btn-ghost">Generate Reports</button></a>
     <button class="btn btn-ghost" data-action="toggle-filter"><span class="material-icons">filter_list</span>Advanced Filter</button>
         
@@ -498,8 +514,42 @@
           </select>
           <button class="btn btn-ghost btn-sm" data-action="clear-filters">Clear filters</button>
         </div>
-<div class="table-card" style="margin-bottom: 20px;">
-  
+<div class="excel-upload-card" id="excelUploadCard" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="excelUploadTitle">
+  <div class="excel-upload-modal">
+  <div class="modal-header">
+    <div>
+      <h2 id="excelUploadTitle">LOT Upload Excel / CSV File</h2>
+      <p>Add a lot name and choose the Excel or CSV file you want to upload.</p>
+    </div>
+    <button type="button" class="modal-close" onclick="toggleExcelUploadCard(false)" aria-label="Close">×</button>
+  </div>
+  <div class="excel-upload-body">
+    <div class="excel-sample-download" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;margin-bottom:18px;border:1px dashed var(--divider);border-radius:10px;background:#1a2044;">
+      <div>
+        <strong style="display:block;margin-bottom:4px;">Download the sample file</strong>
+        <span class="text-muted" style="font-size:12px;">Use this reference template, add your product details, and then upload the completed file.</span>
+      </div>
+      <button type="button" class="btn btn-ghost" id="excelSampleDownload"><span class="material-icons">download</span> Download Sample </button>
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label class="form-label" for="excelLotName">File / Lot Name</label>
+      <input type="text" id="excelLotName" class="input" placeholder="Enter a name for this lot (optional)">
+    </div>
+    <input type="file" id="excelUploadInput" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+    <button type="button" class="upload-zone" id="excelSelectFile" aria-label="Select Excel or CSV file">
+      <div class="uz-icon">📊</div>
+      <div class="uz-text"><strong>Select Excel / CSV File</strong><br><span id="excelSelectedFile">Click here to browse or drag &amp; drop your file</span></div>
+      <div class="uz-hint">Accepted formats: XLSX, XLS, XLSM and CSV. First row should contain column headers.</div>
+    </button>
+    <div class="excel-upload-actions">
+      <button type="button" class="btn btn-ghost" onclick="toggleExcelUploadCard(false)">Cancel</button>
+      <button type="button" class="btn btn-primary" id="excelUploadSubmit"><span class="material-icons">cloud_upload</span> Upload</button>
+    </div>
+    <div id="excelUploadMessage" class="text-muted" role="status" aria-live="polite"></div>
+  </div>
+  </div>
+</div>
+
 <!-- 10 ACCORDION -->
 <div class="kit-section" id="accordion">
 
@@ -1680,5 +1730,81 @@ function toggleAcc(h){
 })();
 
 </script>
-</body>
+
+<script>
+(function () {
+  const card = document.getElementById('excelUploadCard');
+  if (!card) return;
+  const fileInput = document.getElementById('excelUploadInput');
+  const selectButton = document.getElementById('excelSelectFile');
+  const selectedLabel = document.getElementById('excelSelectedFile');
+  const message = document.getElementById('excelUploadMessage');
+  const uploadButton = document.getElementById('excelUploadSubmit');
+ 
+  const allowed = /\\.(xlsx|xls|xlsm|csv)$/i;
+
+  window.toggleExcelUploadCard = function (show) {
+    card.classList.toggle('is-open', !!show);
+    card.setAttribute('aria-hidden', show ? 'false' : 'true');
+    document.body.style.overflow = show ? 'hidden' : '';
+    if (show) {
+      const lotName = document.getElementById('excelLotName');
+      if (lotName) setTimeout(() => lotName.focus(), 0);
+    }
+  };
+
+  card.addEventListener('click', (event) => {
+    if (event.target === card) window.toggleExcelUploadCard(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && card.classList.contains('is-open')) window.toggleExcelUploadCard(false);
+  });
+
+  function showFile(file) {
+    if (!file) return;
+    if (!allowed.test(file.name)) {
+      fileInput.value = '';
+      selectedLabel.textContent = 'Unsupported file type. Please choose XLSX, XLS, XLSM or CSV.';
+      message.textContent = '';
+      return;
+    }
+    selectedLabel.textContent = file.name;
+    message.textContent = '';
+  }
+
+  selectButton.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => showFile(fileInput.files[0]));
+
+  selectButton.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    selectButton.classList.add('drag-over');
+  });
+  selectButton.addEventListener('dragleave', () => selectButton.classList.remove('drag-over'));
+  selectButton.addEventListener('drop', (event) => {
+    event.preventDefault();
+    selectButton.classList.remove('drag-over');
+    const file = event.dataTransfer.files[0];
+    if (!file) return;
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    fileInput.files = transfer.files;
+    showFile(file);
+  });
+
+  uploadButton.addEventListener('click', () => {
+    const file = fileInput.files[0];
+    if (!file) {
+      message.textContent = 'Please select an Excel or CSV file first.';
+      return;
+    }
+    if (!allowed.test(file.name)) {
+      message.textContent = 'Please select a supported Excel or CSV file.';
+      return;
+    }
+    const lotName = document.getElementById('excelLotName').value.trim() || file.name.replace(/\\.[^.]+$/, '');
+    message.textContent = 'File "' + lotName + '" is selected and ready. Connect your backend upload API to save and import this file.';
+  });
+})();
+</script>
+\n</body>
 </html>
