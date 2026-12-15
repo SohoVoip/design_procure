@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>s16—Buy Box Optimization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Procure<span>Flow</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-invoices.html">
+		<span class="material-icons" title="Invoice">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Invoices</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	  
+    <a class="nav-item" href="s13-product-pickup-bol.html">
+		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
+      <span class="stage-num">S13</span>
+      <span class="nav-label">Product Pickup (BOL)</span>
+    </a>
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">person</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+		  
+	  <a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a>
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  	</div>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside>
+
+
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">Stage 16 — Buy Box Optimization</div>
+      <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Buy Box Optimization</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+      <div class="stage-hero">
+        <div class="stage-hero-num">16</div>
+        <div class="stage-hero-info">
+          <h2>Buy Box Optimization</h2>
+          <p>Maintain competitive pricing to win and retain Buy Box positioning continuously.</p>
+        </div>
+        <div class="stage-hero-flow">
+          <div class="flow-node">Listing</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node primary">Buy Box Monitor</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node success">Continuous Sales</div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-mini"><div class="val text-green">73.4%</div><div class="lbl">BB Win Rate</div></div>
+        <div class="stat-mini"><div class="val text-accent">842</div><div class="lbl">Listings Monitored</div></div>
+        <div class="stat-mini"><div class="val text-amber">128</div><div class="lbl">Repriced Today</div></div>
+        <div class="stat-mini"><div class="val text-rose">44</div><div class="lbl">Lost Buy Box</div></div>
+      </div>
+      <div class="stage-grid">
+        <div class="info-card">
+          <h3>🏆 Buy Box Strategy</h3>
+          <ul>
+            <li>Monitor competitor prices in real-time (every 15 min)</li>
+            <li>Auto-reprice within min/max guardrails to win Buy Box</li>
+            <li>Factor in seller metrics (feedback, fulfillment, shipping speed)</li>
+            <li>Prioritize FBA listings for Buy Box eligibility</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>📊 Performance Factors</h3>
+          <ul>
+            <li><strong style="color:var(--green)">Price:</strong> Within 2% of lowest competitive price</li>
+            <li><strong style="color:var(--green)">Fulfillment:</strong> FBA or equivalent SLA</li>
+            <li><strong style="color:var(--amber)">Seller Score:</strong> Feedback ≥ 95%, ≥ 98% on-time</li>
+            <li><strong style="color:var(--sky)">Inventory:</strong> Maintain ≥ 5 units to avoid suppression</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chart-grid-2" style="margin-top:8px">
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Buy Box Win Rate Trend</div><div class="chart-sub">Daily over past 30 days</div></div></div>
+          <div class="chart-wrap"><canvas id="chartBuyBox"></canvas></div>
+        </div>
+        <div class="table-card" style="border:1px solid var(--card-border)">
+          <div class="table-card-header"><h3>Top Listings by BB Status</h3></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>ASIN</th><th>Product</th><th>Our Price</th><th>BB Price</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">B0CHX6DT4B</td><td>iPhone 14 Pro 256GB</td><td class="mono">$1,099</td><td class="mono text-green">$1,099</td><td><span class="badge badge-success">🏆 Won</span></td></tr>
+                <tr><td class="mono">B0C8FWNCGG</td><td>AirPods Pro 2nd Gen</td><td class="mono">$219</td><td class="mono text-amber">$214</td><td><span class="badge badge-danger">Lost</span></td></tr>
+                <tr><td class="mono">B0BYP7PFSG</td><td>MacBook Air M2 13"</td><td class="mono">$949</td><td class="mono text-green">$949</td><td><span class="badge badge-success">🏆 Won</span></td></tr>
+                <tr><td class="mono">B0CF98M25B</td><td>Samsung S24 Ultra</td><td class="mono">$849</td><td class="mono text-amber">$839</td><td><span class="badge badge-warning">Tied</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  setTimeout(() => { chartDefaults(); initBuyBoxChart(); }, 80);
+});
+</script>
+</body>
+</html>

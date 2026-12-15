@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>s7—Invoices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Sell<span>Us</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-Purchased-bill.html">
+		<span class="material-icons" title="Purchased Bill">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Purchased Bill</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  
+	  	<a class="nav-item" href="generate-reports.html">
+			<span class="material-icons" title="report">person</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Generate Reports</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">person</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+		  
+	  <a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a>
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  	</div>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">S7 — Purchased Bills</div>
+      <div class="topbar-breadcrumb"><span>Purchased Opportunity</span><span class="sep">›</span><span>Purchased Bills</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+      
+      <div class="stats-row" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-mini"><div class="val text-accent">$618K</div><div class="lbl">Total Invoiced</div></div>
+        <div class="stat-mini"><div class="val text-green">$481K</div><div class="lbl">Purchase Paid</div></div>
+		<div class="stat-mini"><div class="val text-rose">$12K</div><div class="lbl">Purchase Due</div></div>
+        <div class="stat-mini"><div class="val text-amber">$94K</div><div class="lbl">Sales Received</div></div>
+        <div class="stat-mini"><div class="val text-rose">$5K</div><div class="lbl">Sales Pending</div></div>
+      </div>
+	  
+      <div class="stage-grid" style="margin-top:16px">
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Invoice Aging Report</div><div class="chart-sub">Days outstanding buckets</div></div></div>
+          <div class="chart-wrap"><canvas id="chartInvAging"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Monthly Invoice Volume</div><div class="chart-sub">Count of invoices raised vs paid</div></div></div>
+          <div class="chart-wrap"><canvas id="chartInvVolume"></canvas></div>
+        </div>
+      </div>
+      <!-- Aging buckets visual
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0">
+        <div class="kpi-card c-green" style="padding:14px 16px">
+          <div class="kpi-value" style="color:var(--green);font-size:22px">$481K</div>
+          <div class="kpi-label">Current (0–30 days)</div>
+          <div class="progress-bar" style="margin-top:8px"><div class="progress-fill pf-green" style="width:77%"></div></div>
+        </div>
+        <div class="kpi-card c-sky" style="padding:14px 16px">
+          <div class="kpi-value" style="color:var(--sky);font-size:22px">$58K</div>
+          <div class="kpi-label">31–60 Days</div>
+          <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:45%;background:linear-gradient(90deg,#0ea5e9,var(--sky))"></div></div>
+        </div>
+        <div class="kpi-card c-amber" style="padding:14px 16px">
+          <div class="kpi-value" style="color:var(--amber);font-size:22px">$36K</div>
+          <div class="kpi-label">61–90 Days</div>
+          <div class="progress-bar" style="margin-top:8px"><div class="progress-fill pf-amber" style="width:28%"></div></div>
+        </div>
+        <div class="kpi-card c-rose" style="padding:14px 16px">
+          <div class="kpi-value" style="color:var(--rose);font-size:22px">$43K</div>
+          <div class="kpi-label">90+ Days (Overdue)</div>
+          <div class="progress-bar" style="margin-top:8px"><div class="progress-fill pf-rose" style="width:18%"></div></div>
+        </div>
+      </div>
+	   -->
+	  
+      <div class="toolbar">
+        <input class="search-input" placeholder="🔍  Search invoice #, vendor, amount..."/>
+        <button class="btn btn-primary"  onclick="openModal('modal-invoice')">+ New Bill</button>
+        <button class="btn btn-ghost">Export PDF</button>
+        <select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
+          <option>All Types</option><option>Purchase</option><option>Sales</option><option>Credit Note</option>
+        </select>
+        <div class="spacer"></div>
+        <span class="badge badge-purple">2 New </span>
+		<span class="badge badge-orange">8 Draft</span>
+		<span class="badge badge-danger">8 Overdue</span>
+		<span class="badge badge-success">8 Paid</span>
+      </div>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>PINV #</th><th>Type</th><th>Linked PO/Order</th><th>Vendor / Customer</th><th>Amount</th><th>Due Date</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">#PINV-2241</td><td><span class="badge badge-purple">Purchase</span></td><td class="mono">#PO-1841</td><td>TechDeals LLC</td><td class="mono text-green">$20,000</td><td class="mono">Mar 28</td><td class="mono text-green">+5</td><td><span class="badge badge-success">Paid</span></td><td><a href="s7-Invoice-PO.html"><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px">View</button></a></td></tr>
+				
+              <tr><td class="mono">#PINV-2240</td><td><span class="badge badge-info">Sales</span></td><td class="mono">#ORD-8841</td><td>John Smith</td><td class="mono text-green">$1,249</td><td class="mono">Mar 24</td><td class="mono text-green">+1</td><td><span class="badge badge-success">Paid</span></td><td><a href="s7-Invoice-PO.html"><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px">View</button></a></td></tr>
+				
+              <tr><td class="mono">#PINV-2239</td><td><span class="badge badge-purple">Purchase</span></td><td class="mono">#PO-1839</td><td>AudioParts Ltd.</td><td class="mono text-amber">$13,440</td><td class="mono">Mar 25</td><td class="mono text-amber">+2</td><td><span class="badge badge-warning">Pending</span></td><td><a href="s7-Invoice-PO.html"><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px">View</button></a></td></tr>
+				
+              <tr><td class="mono">#PINV-2238</td><td><span class="badge badge-purple">Purchase</span></td><td class="mono">#PO-1838</td><td>iWholesale Co.</td><td class="mono text-rose">$8,850</td><td class="mono">Mar 10</td><td class="mono text-rose">−13</td><td><span class="badge badge-danger">Overdue</span></td><td><a href="s7-Invoice-PO.html"><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px">View</button></a></td></tr>
+				
+              <tr><td class="mono">#PINV-2237</td><td><span class="badge badge-neutral">Credit Note</span></td><td class="mono">#RMA-440</td><td>eBay Customer</td><td class="mono text-rose">−$249</td><td class="mono">Mar 23</td><td class="mono">—</td><td><span class="badge badge-info">Applied</span></td><td><a href="s7-Invoice-PO.html"><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px">View</button></a></td></tr>
+				
+              <tr><td class="mono">#PINV-2236</td><td><span class="badge badge-info">Sales</span></td><td class="mono">#ORD-8835</td><td>TechCorp Inc.</td><td class="mono text-green">$3,995</td><td class="mono">Mar 30</td><td class="mono text-green">+7</td><td><span class="badge badge-warning">Sent</span></td><td><a href="s7-Invoice-PO.html"><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px">View</button></a></td></tr>
+				
+              <tr><td class="mono">#PINV-2235</td><td><span class="badge badge-purple">Purchase</span></td><td class="mono">#PO-1836</td><td>MobilePro Supply</td><td class="mono text-rose">$11,400</td><td class="mono">Feb 28</td><td class="mono text-rose">−23</td><td><span class="badge badge-danger">Overdue</span></td><td><a href="s7-Invoice-PO.html"><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px">View</button></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+  </div>
+	<!-- /content -->
+	
+	
+	   <!-- Modal: Form -->
+  <div class="modal-overlay" id="modal-invoice">
+    <div class="modal">
+      <div class="modal-header">
+        <div><h2>Create Bill</h2><p>Fill in Purchased Bill details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-invoice')">×</button>
+      </div>
+      <div class="modal-body">
+		  
+        
+        
+		  
+          <div class="form-group"><label class="form-label">Vendor</label>
+            <select class="input"><option>TechDeals LLC</option><option>AudioParts Ltd.</option><option>iWholesale Co.</option></select></div>
+         
+		  
+		  <div class="input-row">
+          <div class="form-group"><label class="form-label">QTY</label>
+            <input class="input" type="text" placeholder="0.00"/></div>
+          <div class="form-group"><label class="form-label">Unit Price</label>
+            <input class="input" type="text" placeholder="0.00"/></div>
+        </div>
+		  
+        <div class="input-row">
+			<div class="form-group"><label class="form-label">PO ID</label>
+            	<select class="input"><option>#PO-1842</option><option>#PO-1841</option><option>#PO-1840</option></select>
+			</div>
+			
+			  <div class="form-group"><label class="form-label">PO Amount ($)</label>
+				<input class="input" type="text" placeholder="0.00"/>
+			</div>
+
+			  <div class="form-group"><label class="form-label">Expected Delivery</label>
+				<input class="input" type="date"/>
+			  <div class="form-group"><label class="form-label">Status</label>
+            	<select class="input"><option>Paid</option><option>Pending</option><option>Overdue</option><option>Recieved</option><option>Sent</option></select>
+			  </div>
+		</div>
+		
+        <div class="form-group"><label class="form-label">Notes</label>
+          <textarea class="input" placeholder="Add any special instructions…"></textarea></div>
+			<label class="checkbox-wrap" style="margin-top:4px">
+			  <input type="checkbox" checked/> Send notification to vendor on create
+			</label>
+      </div>
+		
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-form')">Cancel</button>
+        <button class="btn btn-primary">Create PO</button>
+      </div>
+    </div>
+  </div>
+	
+	
+	
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  setTimeout(() => { chartDefaults(); initInvoiceCharts(); }, 80);
+});
+</script>
+</body>
+</html>

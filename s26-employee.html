@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>s26-Employees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Procure<span>Flow</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-invoices.html">
+		<span class="material-icons" title="Invoice">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Invoices</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	  
+    <a class="nav-item" href="s13-product-pickup-bol.html">
+		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
+      <span class="stage-num">S13</span>
+      <span class="nav-label">Product Pickup (BOL)</span>
+    </a>
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">person</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+		  
+	  <a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a>
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  	</div>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">Stage 26 — Employee Name</div>
+      <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Employees</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+      <div class="stage-hero">
+        <div class="stage-hero-num">26</div>
+        <div class="stage-hero-info">
+          <h2>Sale Channels</h2>
+          <p>Monitor real time product listing</p>
+        </div>
+        <div class="stage-hero-flow">
+          <div class="flow-node">Product Listing</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node primary">Channels</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node success">Amazon</div>
+        </div>
+      </div>
+      <div class="stats-row" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-mini"><div class="val text-accent">12</div><div class="lbl">Orders Today</div></div>
+        <div class="stat-mini"><div class="val text-green">96.2%</div><div class="lbl">Buybox Percentage</div></div>
+        <div class="stat-mini"><div class="val text-green">156</div><div class="lbl">Repriced</div></div>
+		<div class="stat-mini"><div class="val text-rose">332</div><div class="lbl">Total Listings</div></div>
+		  <div class="stat-mini"><div class="val text-amber">2</div><div class="lbl">RMA Today</div></div>
+      </div>
+	  
+      <div class="stage-grid" style="margin-top:16px">
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Sales this Month</div><div class="chart-sub">Sales comparision with previous month</div></div></div>
+          <div class="chart-wrap"><canvas id="chartDeliveryVol"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Channels Overview</div><div class="chart-sub">On-time analysis</div></div></div>
+          <div class="chart-wrap"><canvas id="chartCarrierPerf"></canvas></div>
+        </div>
+      </div>
+	  
+	 <div class="spacer" style="margin:50px;"></div>
+	  
+	  
+<!-- 11 TABS -->
+<div class="kit-section" id="tabs">
+ <!-- <div class="kit-eyebrow">Current Date and Time</div>
+  <h2 class="kit-heading">Sales Channel</h2>-->
+	<div class="toolbar">
+			<input class="search-input" placeholder="🔍  Search order, tracking number..."/>
+			<button class="btn btn-primary">Create</button>
+			<button class="btn btn-ghost">Import</button>
+			
+			<div class="spacer"></div>
+			<span class="badge badge-danger">7 Need Attention</span>
+		  </div>
+  <div class="demo">
+	<div class="demo-body">
+    <div class="tab-bar">
+      <div class="tab-btn on" onclick="swTab(this,'Amazon')">&#128202; AMAZON</div>
+      <div class="tab-btn" onclick="swTab(this,'eBay')">&#128209; EBAY</div>
+ 
+    </div>
+	<!--Tab-1--> 	
+    <div id="Amazon" class="tab-panel on">
+		<div class="table-card">
+			<div class="table-scroll">
+			  <table class="data-table">
+				<thead><tr><th>Listed On</th><th>Age</th><th>IMG</th><th>Product/Title</th><th>ASIN</th><th>Serial No.</th><th>Model</th><th>Min-BBox</th><th>Status</th><th>Stock</th><th>Condition</th><th>WAREHOUSE</th><th>Note</th><th></th></tr></thead>
+				<tbody>
+					<tr>
+						<td>20-Jun</td><td>17days</td>
+						<td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded"></td>
+						<td>HP-Touchscreen</td>
+						<td>BOB123</td>
+						<td>SL1234</td>
+						<td>i5-5400</td>
+						<td>$123</td>
+						<td><span class="badge badge-success">🏆 Won</span></td>
+						<td>50</td>
+						
+						<td><span class="badge badge-success">Refurbished</span></td>
+						
+						<td>WH-01-A</td>
+						<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+						<td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-Inventory')"></i></td>
+					</tr>
+					
+					
+
+				</tbody>
+			  </table>
+			</div>
+		</div><!--data-grid-end-->
+	</div>
+	 <!--Tab-End--> 
+		
+	<!--Tab-2-->	
+	<div id="eBay" class="tab-panel">
+		<div class="table-card">
+			<div class="table-scroll">
+			  <table class="data-table">
+				<thead><tr><th>Listed On</th><th>Age</th><th>IMG</th><th>Product/Title</th><th>ASIN</th><th>Serial No.</th><th>Model</th><th>Min-BBox</th><th>Status</th><th>Stock</th><th>Condition</th><th>WAREHOUSE</th><th>Note</th><th></th></tr></thead>
+				<tbody>
+					<tr>
+						<td>20-Jun</td><td>17days</td>
+						<td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded"></td>
+						<td>HP-Touchscreen</td>
+						<td>BOB123</td>
+						<td>SL1234</td>
+						<td>i5-5400</td>
+						<td>$123</td>
+						<td><span class="badge badge-success">🏆 Won</span></td>
+						<td>50</td>
+						
+						<td><span class="badge badge-success">Refurbished</span></td>
+						
+						<td>WH-01-A</td>
+						<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+						<td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-Inventory')"></i></td>
+					</tr>
+					
+					
+
+				</tbody>
+			  </table>
+			</div>
+		</div><!--data-grid-end-->
+	</div>
+	<!--Tab-End-->
+
+  </div></div>
+</div>
+<hr class="kit-hr"/>
+	  
+	  
+	
+	  
+	  
+	  
+  <!-- INVENTORY Modal: Form -->
+  <div class="modal-overlay" id="modal-Inventory">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Add Product</h2><p>Fill in Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-Inventory')">×</button>
+      </div>
+      <div class="modal-body">
+		  	  
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px">
+			<div class="form-group"><label class="form-label">#LOT</label><input class="input" type="text" placeholder="SK-1234"/></div>
+			<div class="form-group"><label class="form-label">Product Title</label><input class="input" type="text" placeholder="HP Elite laptop"/></div>
+			<div class="form-group"><label class="form-label">QTY</label><input class="input" type="text" placeholder="50"/></div>
+         	<div class="form-group"><label class="form-label">ASIN</label><input class="input" type="text" placeholder="BOB-1234"/></div>
+			<div class="form-group"><label class="form-label">SKU</label><input class="input" type="text" placeholder="SK-1234"/></div>
+			<div class="form-group"><label class="form-label">Serial No.</label><input class="input" type="text" placeholder="SL-1234"/></div>
+			<div class="form-group"><label class="form-label">HDD</label><input class="input" type="text" placeholder="256gb"/></div>
+			<div class="form-group"><label class="form-label">RAM</label><input class="input" type="text" placeholder="16gb"/></div>
+			<div class="form-group"><label class="form-label">Display</label><input class="input" type="text" placeholder="Touch"/></div>
+			<div class="form-group"><label class="form-label">Processor</label><input class="input" type="text" placeholder="i5 Processer"/></div>
+			<div class="form-group"><label class="form-label">Model/Generation</label><input class="input" type="text" placeholder="77123"/></div>
+			<div class="form-group"><label class="form-label">Keyboard</label><select class="input"><option>Good</option><option>Average</option></select></div>
+			<div class="form-group"><label class="form-label">WebCam</label><select class="input"><option>Good</option><option>No</option></select></div>
+			<div class="form-group"><label class="form-label">GPS Tracker</label><select class="input"><option>Yes</option><option>No</option></select></div>
+			<div class="form-group"><label class="form-label">Finger print</label><select class="input"><option>Yes</option><option>No</option></select></div>
+			<div class="form-group"><label class="form-label">Category</label><input class="input" type="text" placeholder="Laptops"/></div>
+			<div class="form-group"><label class="form-label">Unit Price</label><input class="input" type="text" placeholder="0.00"/></div>
+			<div class="form-group"><label class="form-label">BuyBox-Minimum</label><input class="input" type="text" placeholder="0.00"/></div>
+			<div class="form-group"><label class="form-label">BuyBox Status</label><select class="input"><option>Win</option><option>No</option></select></div>
+			<div class="form-group"><label class="form-label">Condition</label><select class="input"><option>New</option><option>Refurbished</option><option>Used</option></select></div>
+			
+			<div class="form-group"><label class="form-label">Status</label><select class="input"><option>Active</option><option>Inactive</option><option>Out Of Stock</option></select></div>
+			
+		   </div><!--input-row-end-->
+		  
+		  	
+			<div><button class="btn btn-secondary">+Add Field</button></div>
+		  	<div class="divider-line"></div>
+		  	<div class="form-group"><label class="form-label">Specification / Notes</label><textarea class="input" placeholder="Add any special instructions…"></textarea></div>
+		  
+		 	<div class="form-group"><label class="form-label">Add Photos</label>
+            	<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+            </div>
+			
+		 	<div class="divider-line"></div>
+		  	<div class="form-group"><label class="form-label">Location</label><select class="input"><option>WH-A01</option><option>WH-B01</option><option>WH-C01</option></select></div>
+		  	<div class="form-group"><label class="form-label">Location Notes</label><textarea class="input" placeholder="Add any special instructions…"></textarea></div>
+		  	<div class="form-group"><label class="form-label">Save this product to</label><select class="input"><option>Listing Stock</option><option>Wholesale Offer</option><option>Retail Offer</option><option>Upgrade Stock</option><option>Repair Stock</option></select></div>
+          </div>
+		  
+		   <!--<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px">
+				<div style="text-align:center">
+				  <div class="form-group"><label class="form-label">Add to</label><select class="input"><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Repair</option></select></div>
+				</div>
+				<div style="text-align:center">
+				  <div class="form-group"><label class="form-label">Add to</label><select class="input"><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Repair</option></select></div>
+				</div>  
+				<div style="text-align:center">
+				  <div class="form-group"><label class="form-label">Add to</label><select class="input"><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Repair</option></select></div>
+				</div>
+				<div style="text-align:center">
+				  <div class="form-group"><label class="form-label">Add to</label><select class="input"><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Repair</option></select></div>
+				</div>
+		  </div>-->
+		  
+      
+		
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-Inventory')">Cancel</button>
+        <button class="btn btn-primary">Add Product</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	  
+	  
+	 
+	  
+	  <!-- SPECIFICATION Modal: Form -->
+  <div class="modal-overlay" id="modal-spec">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+		<div><h2>Product Specifications</h2><p>Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-spec')">×</button>
+      </div>
+      <div class="modal-body">
+		  <div class="form-group"><label class="form-label">Specification / Notes</label>
+          	<textarea class="input" placeholder="Add any special instructions…">
+			Color: Cosmic Blue
+			Hard-Drive Size: 256 GB
+			Operating System: Chrome OS
+			Graphics: Integrated
+			Hard Disk Description: SSD
+			Item Weight: 1.56 Pounds
+			Video Processor: Intel
+			Webcam Capability: Yes
+			Form Factor: Chromebook
+			Voltage: 11.31 Volts
+			Ram Type: 16gb		
+			Compatible Devices 	Monitors, USB drives, mice, keyboards, printers, external storage devices, wireless headphones, and other USB accessories
+			Item Dimensions L x W x Thickness 	9.52"L x 13.54"W x 0.75"Th 
+		 	</textarea></div>
+		</div>
+		
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-spec')">Cancel</button>
+        <button class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+	  
+
+	  
+	<!-- Modal: Photo Upload -->
+  <div class="modal-overlay" id="modal-photo">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Add Photos</h2><p>Fill in Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-photo')">×</button>
+      </div>
+      <div class="modal-body">
+				  
+		  <div class="form-group" style="margin-bottom:14px">
+          	<label for="formFileMultiple"  class="form-label">Select Multiple Photos</label>
+          	<div class="input-group">
+            <input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+            <button class="btn btn-primary" style="border-radius:0 var(--radius-sm) var(--radius-sm) 0;flex-shrink:0">Upload</button>
+          	</div>
+        </div>
+		
+		  <div class="stats-row">
+			<div class="stat-mini">
+				<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+			</div>
+        	<div class="stat-mini">
+				<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+			</div>
+        </div>
+		  
+   		  
+      </div>
+	</div>
+  </div>  
+	  
+	  
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  setTimeout(() => { chartDefaults(); initDeliveryCharts(); }, 80);
+});
+	
+
+</script>
+</body>
+</html>

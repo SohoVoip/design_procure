@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>s14-Receiving & Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Procure<span>Flow</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-invoices.html">
+		<span class="material-icons" title="Invoice">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Invoices</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	  
+    <a class="nav-item" href="s13-product-pickup-bol.html">
+		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
+      <span class="stage-num">S13</span>
+      <span class="nav-label">Product Pickup (BOL)</span>
+    </a>
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">person</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+		  
+	  <a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a>
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  	</div>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">Stage 14 — Receiving & Verification</div>
+      <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Receiving & Verification</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+     
+      <div class="stats-row">
+        <div class="stat-mini"><div class="val text-accent">28</div><div class="lbl">TOTAL LOTS</div></div>
+        <div class="stat-mini"><div class="val text-green">24</div><div class="lbl">VERIFIED</div></div>
+        <div class="stat-mini"><div class="val text-rose">4</div><div class="lbl">VERIFY PENDING</div></div>
+        <div class="stat-mini"><div class="val text-amber">85.7%</div><div class="lbl">CANCLED</div></div>
+      </div>
+  
+	 
+        <!--  <div class="input-row" style="margin-bottom:14px">
+			  <div class="form-group" style="width: 100%;">
+				  <label class="form-label">Select Lot</label>
+				  <select class="input">
+					<option>LOT-A</option>
+					<option>LOT-B</option>
+					<option>LOT-C</option>
+					<option>LOT-D</option>
+				   </select>
+			  </div>
+			  
+			  <div class="form-group" style="width: 100%;">
+				  <label class="form-label">Bulk Action</label>
+				  <div class="input-group">
+				  	<select class="input">
+						<option>Repair</option>
+						<option>Upgrade</option>
+						<option>Approved</option>
+						<option>Return</option>
+					</select>
+				<button class="btn btn-primary" onclick="openModal('modal-PO')">Submit</button>
+			  	</div>
+		
+			  </div>	
+		</div>-->
+   
+	  <div style="display:grid;grid-template-columns:1fr 3fr;gap:16px;margin-bottom:16px">
+	  	  
+<!-- Tabel Column 1-->
+      <div class="table-card">
+		<div style="padding:12px 14px;border-bottom:1px solid var(--divider)">
+			<input class="search-input" id="lotSearch" style="width:100%" placeholder="🔍  Search lot, PO, status..." oninput="filterLots(this.value)"/>
+		</div>
+		<div class="table-scroll">
+         <table class="data-table" id="lotTable">
+            <thead><tr>
+				<th>Lot Details</th><th>QTY</th><th>Status</th></tr>
+			 </thead>
+            <tbody>
+             
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">LOT-Dell 5300</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>200</td><td><span class="badge badge-danger">New</span></td>
+				</tr>
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">LOT-MIX Laptops</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>150</td><td><span class="badge badge-danger">New</span></td>
+				</tr>
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">LOT-Surface Pro</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>350</td><td><span class="badge badge-warning">Partially</span></td>
+				</tr>
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">Dell Latitude 5300</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>400</td><td><span class="badge badge-success">Verified</span></td>
+				</tr>
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">LOT-MIX Laptops</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>150</td><td><span class="badge badge-danger">New</span></td>
+				</tr>
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">LOT-Surface Pro</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>350</td><td><span class="badge badge-warning">Partially</span></td>
+				</tr>
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">Dell Latitude 5300</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>400</td><td><span class="badge badge-success">Verified</span></td>
+				</tr>
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">LOT-MIX Laptops</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>150</td><td><span class="badge badge-danger">New</span></td>
+				</tr>
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">LOT-Surface Pro</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>350</td><td><span class="badge badge-warning">Partially</span></td>
+				</tr>
+				<tr><td>
+						<div class="settings-group">
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">12 Jun 2026</p>
+						<div class="settings-label">Dell Latitude 5300</div>
+						<p style="font-size:12px;color:var(--text-2);margin-top:6px">PO:1234323434</p>
+					  </div>
+					</td><td>400</td><td><span class="badge badge-success">Verified</span></td>
+				</tr>
+				
+			</tbody>
+          </table>
+
+        </div>
+      </div>
+<!-- /Tabel  Column 1 END-->	
+		  
+ <!-- Tabel Column 2 -->
+	<div class="kit-section" id="tables">
+	  <div class="kit-eyebrow">12 Jun 2026</div>
+	  <h2 class="kit-heading">LOT-Dell 5300</h2>
+		<div class="toolbar"><p>Vendor Name</p><p>Qty: 200</p>
+		<div class="spacer"></div>	
+		<button class="btn btn-primary btn-sm" >Approve List</button>
+		<button class="btn btn-ghost btn-sm" onclick="openModal('m-form')">Export</button>
+	</div>	  
+      <div class="table-card">
+        <div class="table-scroll">
+         <table class="data-table">
+            <thead><tr>
+				<th>PRODUCT</th><th>BRAND</th><th>CONDITION</th><th>SCREEN</th><th>HDD</th><th>RAM</th><th>OS</th><th>POWER</th><th>Note</th><th>status</th><th>Action</th><th></th></tr>
+			 </thead>
+            <tbody>
+             
+				 <tr>
+					<td>Dell 5300 512GB </td><td>Dell</td><td><span class="badge badge-success">A</span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><i class="fa fa-info-circle" aria-hidden="true"></i>
+					 <td><span class="badge badge-ghose">Verify</span></td></td>
+					 <td><i class="fa fa-pencil-square-o fa-1x" aria-hidden="true"></i></td>
+				</tr>
+				<tr>
+					<td>Dell 5300 Pro 256GB </td><td>Apple</td><td><span class="badge badge-success">A</span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><i class="fa fa-info-circle" aria-hidden="true"></i>
+					 <td><span class="badge badge-success">Verified</span></td></td>
+					 <td><i class="fa fa-pencil-square-o fa-1x" aria-hidden="true"></i></td>
+				</tr>
+				<tr>
+					<td>Dell 5300 512GB </td><td>Dell</td><td><span class="badge badge-success">A</span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><i class="fa fa-info-circle" aria-hidden="true"></i>
+					 <td><span class="badge badge-danger">Damage</span></td></td>
+					 <td><i class="fa fa-pencil-square-o fa-1x" aria-hidden="true"></i></td>
+				</tr>
+				<tr>
+					<td>Dell 5300 512GB </td><td>Dell</td><td><span class="badge badge-success">A</span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><i class="fa fa-info-circle" aria-hidden="true"></i>
+					 <td><span class="badge badge-success">Verified</span></td></td>
+					 <td><i class="fa fa-pencil-square-o fa-1x" aria-hidden="true"></i></td>
+				</tr>
+				<tr>
+					<td>Dell 5300 512GB </td><td>Dell</td><td><span class="badge badge-success">A</span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+					 <td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+					 <td><i class="fa fa-info-circle" aria-hidden="true"></i>
+					 <td><span class="badge badge-success">Verified</span></td></td>
+					 <td><i class="fa fa-pencil-square-o fa-1x" aria-hidden="true"></i></td>
+				</tr>
+				
+			</tbody>
+          </table>
+
+        </div>
+      </div>
+	</div> <!-- Tabel Column 2 END -->
+<!-- /Tabel -->	
+
+</div><!--Grid-End-->
+
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+<script>
+function filterLots(q){
+  q=q.toLowerCase().trim();
+  document.querySelectorAll("#lotTable tbody tr").forEach(function(r){
+    r.style.display=r.textContent.toLowerCase().indexOf(q)>-1?"":"none";
+  });
+}
+</script>
+
+</body>
+</html>

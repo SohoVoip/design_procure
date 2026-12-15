@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Inventory Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/styles-common.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+<!-- Page-specific additions only. Everything else comes from assets/styles-common.css -->
+<style>
+  .inv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;}
+  .inv-head .page-header{margin-bottom:0;}
+  .inv-head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .btn .material-icons{font-size:17px;}
+  .inv-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
+  @media(max-width:1280px){.inv-summary-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:860px){.inv-summary-grid{grid-template-columns:1fr;}.stats-row{grid-template-columns:1fr 1fr;}}
+  .inv-card-body{padding:6px 16px 14px;}
+  .inv-list-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--divider);}
+  .inv-list-item:last-child{border-bottom:none;}
+  .inv-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--bg-3);flex-shrink:0;border:1px solid var(--divider);display:block;}
+  .inv-thumb-lg{width:96px;height:96px;border-radius:14px;}
+  .inv-li-main{flex:1;min-width:0;}
+  .inv-li-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .inv-li-sub{font-size:11px;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .inv-li-side{text-align:right;flex-shrink:0;}
+  .inv-li-side .mono{font-size:13px;font-weight:700;}
+  .inv-link{background:none;border:none;color:var(--accent-2);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .inv-link:hover{text-decoration:underline;}
+  .inv-card-empty{padding:28px 12px;text-align:center;color:var(--text-3);font-size:12px;}
+  .inv-table-tools{padding:14px 20px 0;}
+  .inv-table-tools .toolbar{margin-bottom:12px;}
+  #invFilterBar{display:none;padding:0 0 4px;}
+  #invFilterBar.open{display:flex;}
+  .inv-applied{display:none;align-items:center;gap:10px;margin:0 20px 12px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--accent-dim);border:1px solid rgba(99,102,241,.25);color:var(--accent-2);font-size:12px;font-weight:600;flex-wrap:wrap;}
+  .inv-applied.open{display:flex;}
+  .inv-smart-wrap{width:520px;max-width:100%;}
+  .inv-smartbar{display:none;align-items:center;gap:6px;flex-wrap:wrap;margin:-4px 0 12px;font-size:12px;color:var(--text-2);}
+  .inv-smartbar.open{display:flex;}
+  .inv-smartbar .lbl{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--accent-2);margin-right:2px;}
+  .inv-smartbar .lbl .material-icons{font-size:15px;}
+  .inv-smartbar .tag{cursor:default;}
+  .inv-smartbar .tag-x{margin-left:2px;padding:0 2px;}
+  .inv-smartbar .note{flex-basis:100%;padding:8px 12px;border-radius:var(--radius-sm);background:var(--amber-dim);color:var(--amber);font-weight:600;}
+  .inv-name{font-weight:600;min-width:150px;}
+  .inv-sub{font-size:11px;color:var(--text-3);font-weight:400;margin-top:2px;}
+  .inv-actions{display:flex;gap:4px;white-space:nowrap;}
+  .inv-actions .btn{width:30px;height:30px;padding:0;justify-content:center;}
+  .inv-actions .btn .material-icons{font-size:16px;}
+  .inv-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--divider);font-size:12px;color:var(--text-2);}
+  .inv-pages{display:flex;gap:4px;align-items:center;}
+  .inv-pages .btn{min-width:32px;justify-content:center;}
+  .inv-pages .btn.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .inv-pager select{background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:5px 8px;color:var(--text-2);font-family:inherit;font-size:12px;}
+  .inv-qty-low{color:var(--amber);font-weight:700;} .inv-qty-crit{color:var(--rose);font-weight:700;}
+  .data-table td{vertical-align:middle;}
+  #invTable td.num{text-align:right;} #invTable th.num{text-align:right;}
+
+  /* modals */
+  .modal{position:relative;}
+  .modal.inv-wide{max-width:920px;}
+  .modal.inv-mid{max-width:640px;}
+  .modal-body{max-height:calc(90vh - 150px);overflow-y:auto;}
+  .modal-footer .inv-foot-note{margin-right:auto;font-size:12px;color:var(--text-3);align-self:center;}
+  #deleteModal,#notAvailModal,#dupModal{z-index:1100;}
+  #requirementModal{z-index:1050;}
+  .inv-sec{margin-bottom:20px;}
+  .inv-sec:last-child{margin-bottom:0;}
+  .inv-sec-title{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-2);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--divider);}
+  .inv-sec-title .material-icons{font-size:16px;}
+  .inv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px;}
+  .inv-grid.c2{grid-template-columns:repeat(2,1fr);} .inv-grid.c4{grid-template-columns:repeat(4,1fr);}
+  .inv-span2{grid-column:span 2;} .inv-span3{grid-column:1/-1;}
+  @media(max-width:760px){.inv-grid,.inv-grid.c2,.inv-grid.c4{grid-template-columns:1fr 1fr;}.inv-span2,.inv-span3{grid-column:1/-1;}}
+  @media(max-width:480px){.inv-grid,.inv-grid.c2,.inv-grid.c4{grid-template-columns:1fr;}}
+  .req{color:var(--rose);margin-left:2px;}
+  .input.error,select.input.error,textarea.input.error{border-color:var(--rose);box-shadow:0 0 0 3px var(--rose-dim);}
+  .form-error:empty{display:none;}
+  .inv-img-row{display:flex;gap:16px;align-items:center;}
+  .inv-img-ctl{display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+  .inv-banner{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--radius-sm);font-size:12px;line-height:1.55;margin-bottom:14px;border:1px solid transparent;}
+  .inv-banner.info{background:var(--sky-dim);color:var(--sky);border-color:rgba(56,189,248,.25);}
+  .inv-banner.warn{background:var(--amber-dim);color:var(--amber);border-color:rgba(245,158,11,.25);}
+  .inv-banner.err{background:var(--rose-dim);color:var(--rose);border-color:rgba(244,63,94,.25);}
+  .inv-banner .material-icons{font-size:18px;flex-shrink:0;}
+  .inv-banner a,.inv-banner button.inv-link{color:inherit;text-decoration:underline;}
+  #searchLoading{display:none;position:absolute;inset:0;background:rgba(10,12,24,.55);backdrop-filter:blur(2px);z-index:5;align-items:center;justify-content:center;flex-direction:column;gap:12px;border-radius:var(--radius);color:#fff;font-size:13px;font-weight:600;}
+  #searchLoading.open{display:flex;}
+  .inv-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--accent-2);animation:invspin .8s linear infinite;}
+  @keyframes invspin{to{transform:rotate(360deg);}}
+  .btn .inv-spin{width:14px;height:14px;border-width:2px;}
+  .inv-res-sec{margin-bottom:22px;}
+  .inv-res-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:10px;}
+  .inv-hit{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--card-border);border-radius:var(--radius-sm);margin-bottom:8px;background:var(--bg-2);}
+  .inv-hit .inv-li-sub{white-space:normal;}
+  .inv-hit.file{align-items:flex-start;flex-wrap:wrap;border-color:rgba(245,158,11,.35);}
+  .inv-hit-specs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+  .inv-hit-specs .tag{font-size:11px;padding:2px 8px;}
+  .inv-big-alert{text-align:center;padding:10px 4px 2px;}
+  .inv-big-alert .ico{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:var(--amber-dim);color:var(--amber);}
+  .inv-big-alert .ico .material-icons{font-size:34px;}
+  .inv-big-alert.ok .ico{background:var(--green-dim);color:var(--green);}
+  .inv-big-alert.danger .ico{background:var(--rose-dim);color:var(--rose);}
+  .inv-big-alert h2{font-size:18px;font-weight:700;margin-bottom:8px;}
+  .inv-big-alert p{font-size:13px;color:var(--text-2);line-height:1.65;max-width:440px;margin:0 auto 14px;}
+  .inv-big-alert .tag-cloud{justify-content:center;margin-bottom:6px;}
+  .inv-kv{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:13px;}
+  .inv-kv dt{color:var(--text-3);font-weight:500;} .inv-kv dd{margin:0;font-weight:500;}
+  .inv-drop{border:2px dashed var(--divider);border-radius:var(--radius);padding:22px;text-align:center;color:var(--text-2);font-size:13px;cursor:pointer;transition:var(--trans);}
+  .inv-drop:hover,.inv-drop.drag{border-color:var(--accent);background:var(--accent-dim);color:var(--accent-2);}
+  .inv-drop .material-icons{font-size:30px;display:block;margin:0 auto 6px;}
+  .inv-file{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--card-border);border-radius:var(--radius-sm);margin-top:10px;background:var(--bg-2);}
+  .inv-file .material-icons.f{font-size:26px;color:var(--accent-2);}
+  .inv-cfgline{font-size:11px;color:var(--text-3);margin-top:3px;}
+  .toast.success .toast-icon{color:var(--green);} .toast.error .toast-icon{color:var(--rose);}
+  .toast.warning .toast-icon{color:var(--amber);} .toast.info .toast-icon{color:var(--sky);}
+  .toast-title{font-weight:700;font-size:13px;} .toast-msg{font-size:12px;color:var(--text-2);margin-top:2px;}
+  .toast{max-width:380px;}
+  #invTable{min-width:1280px;}
+  .inv-note{font-size:11px;color:var(--text-3);margin-top:6px;line-height:1.5;}
+  @media print{#sidebar,#topbar{display:none!important;}}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Procure<span>Flow</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-invoices.html">
+		<span class="material-icons" title="Invoice">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Invoices</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>
+    </a>
+
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+
+    <a class="nav-item" href="s13-product-pickup-bol.html">
+		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
+      <span class="stage-num">S13</span>
+      <span class="nav-label">Product Pickup (BOL)</span>
+    </a>
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item active" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">person</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+
+	  <a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a>
+
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  	</div>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">Inventory Management</div>
+      <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Stock Monitoring</span><span class="sep">›</span><span>Stock Inventory</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 <span id="todayChip"></span></div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+    <!-- A. PAGE HEADER -->
+    <div class="inv-head">
+      <div class="page-header">
+        <h1>Inventory Management</h1>
+        <p>Manage and track your refurbished laptop inventory.</p>
+      </div>
+      <div class="inv-head-actions">
+        <button class="btn btn-ghost" data-action="open-requests" title="Requirement requests created from inventory searches"><span class="material-icons">assignment</span>Requests <span class="badge badge-purple" id="reqCount">0</span></button>
+        <button class="btn btn-ghost" data-action="open-files" title="Product files used by Advanced Search"><span class="material-icons">upload_file</span>Uploaded Files <span class="badge badge-neutral" id="fileCount">0</span></button>
+        <button class="btn btn-secondary" data-action="open-search"><span class="material-icons">manage_search</span>Find Product</button>
+        <button class="btn btn-primary" data-action="add-product"><span class="material-icons">add</span>Add Product</button>
+      </div>
+    </div>
+
+
+    <div class="stats-row" id="invStats"></div>
+
+    <!-- B. SUMMARY CARDS -->
+    <div class="inv-summary-grid">
+      <div class="table-card" style="margin-bottom:0">
+        <div class="table-card-header"><h3>🔥 Top Selling Products</h3><span class="badge badge-purple">By units sold</span></div>
+        <div class="inv-card-body" id="cardTop"></div>
+      </div>
+      <div class="table-card" style="margin-bottom:0">
+        <div class="table-card-header"><h3>⚠️ Low Stock Products</h3><button class="inv-link" data-action="view-low-stock">View All</button></div>
+        <div class="inv-card-body" id="cardLow"></div>
+      </div>
+      <div class="table-card" style="margin-bottom:0">
+        <div class="table-card-header"><h3>🧾 Recent Inventory Activities</h3><span class="badge badge-info">Recent sales</span></div>
+        <div class="inv-card-body" id="cardRecent"></div>
+      </div>
+    </div>
+
+    <!-- C. INVENTORY TABLE -->
+    <div class="table-card" id="invTableCard">
+      <div class="table-card-header">
+        <div><h3>Inventory Products</h3><div class="chart-sub" id="invTableSub"></div></div>
+        <span class="badge badge-success" id="invTotalBadge">Total quantity: 0 pcs</span>
+      </div>
+      <div class="inv-table-tools">
+        <div class="toolbar">
+          <div class="input-icon-wrap inv-smart-wrap"><span class="material-icons input-icon" style="font-size:17px">auto_awesome</span><input type="search" class="input" id="invSearch" autocomplete="off" placeholder="Smart search: e.g. Dell Latitude i5 16GB 512GB SSD grade A under $400" aria-label="Smart product search" title="Type in one line: product name, code, category, brand, processor, generation, RAM, storage, grade, price or stock. Results filter the table as you type."></div>
+          <button class="btn btn-ghost" data-action="toggle-filter"><span class="material-icons">filter_list</span>Advanced Filter</button>
+          <button class="btn btn-primary" data-action="open-search"><span class="material-icons">manage_search</span>Advanced Search</button>
+          <div class="spacer"></div>
+          <button class="btn btn-success" data-action="export-xlsx"><span class="material-icons">table_view</span>Export Excel</button>
+          <button class="btn btn-danger" data-action="export-pdf"><span class="material-icons">picture_as_pdf</span>Export PDF</button>
+        </div>
+        <div class="inv-smartbar" id="invSmartBar" aria-live="polite"></div>
+        <div class="toolbar" id="invFilterBar">
+          <select id="f_category" aria-label="Category"></select>
+          <select id="f_brand" aria-label="Brand"></select>
+          <select id="f_grade" aria-label="Grade"></select>
+          <select id="f_stock" aria-label="Stock status">
+            <option value="">All stock levels</option><option value="in">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" data-action="clear-filters">Clear filters</button>
+        </div>
+      </div>
+      <div class="inv-applied" id="invApplied"><span class="material-icons" style="font-size:18px">manage_search</span><span id="invAppliedText"></span><button class="btn btn-ghost btn-sm" data-action="clear-applied" style="margin-left:auto">Clear search</button></div>
+      <div class="table-scroll" style="max-height:620px">
+        <table class="data-table" id="invTable">
+          <thead><tr>
+            <th>Image</th><th>Product Name</th><th>Product Code</th><th>Category</th><th>Brand</th><th>Processor</th><th>RAM</th><th>Storage</th><th>Grade</th><th class="num">Price</th><th>Unit</th><th class="num">Quantity</th><th>Action</th>
+          </tr></thead>
+          <tbody id="invBody"></tbody>
+        </table>
+      </div>
+      <div class="inv-pager" id="invPager"></div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<div id="toast-container"></div>
+
+<!-- ═════════════ ADD / EDIT PRODUCT ═════════════ -->
+<div class="modal-overlay" id="productModal" data-static="1">
+  <div class="modal modal-lg inv-wide" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-header">
+      <div><h2 id="productModalTitle">Add Product</h2><p>Fields marked <span class="req">*</span> are required.</p></div>
+      <button class="modal-close" data-close="productModal" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="productForm" novalidate autocomplete="off">
+        <div class="inv-sec">
+          <div class="inv-sec-title"><span class="material-icons">laptop_mac</span>Basic information</div>
+          <div class="inv-img-row" style="margin-bottom:14px">
+            <img id="p_imgPreview" class="inv-thumb inv-thumb-lg" alt="Product image preview">
+            <div class="inv-img-ctl">
+              <div class="form-label">Product Image</div>
+              <input type="file" id="p_image" accept="image/*" style="display:none">
+              <div class="gap-row">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="pick-image"><span class="material-icons">image</span>Upload image</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="remove-image">Remove</button>
+              </div>
+              <div class="form-hint">JPG/PNG/WebP, up to 5 MB. Resized automatically.</div>
+              <div class="form-error" data-err="image"></div>
+            </div>
+          </div>
+          <div class="inv-grid">
+            <div class="form-group"><label class="form-label" for="p_brand">Brand<span class="req">*</span></label><select class="input" id="p_brand"></select><div class="form-error" data-err="brand"></div></div>
+            <div class="form-group"><label class="form-label" for="p_model">Model Name<span class="req">*</span></label><input class="input" id="p_model" placeholder="e.g. Latitude 5420"><div class="form-error" data-err="model"></div></div>
+            <div class="form-group"><label class="form-label" for="p_code">Product Code<span class="req">*</span></label><input class="input" id="p_code" placeholder="e.g. INV-DL5420-A"><div class="form-error" data-err="code"></div></div>
+            <div class="form-group"><label class="form-label" for="p_category">Category<span class="req">*</span></label><select class="input" id="p_category"></select><div class="form-error" data-err="category"></div></div>
+            <div class="form-group"><label class="form-label" for="p_grade">Product Grade<span class="req">*</span></label><select class="input" id="p_grade"></select><div class="form-error" data-err="grade"></div></div>
+            <div class="form-group"><label class="form-label" for="p_condition">Product Condition<span class="req">*</span></label><select class="input" id="p_condition"></select><div class="form-error" data-err="condition"></div></div>
+          </div>
+        </div>
+        <div class="inv-sec">
+          <div class="inv-sec-title"><span class="material-icons">memory</span>Processor</div>
+          <div class="inv-grid c4">
+            <div class="form-group"><label class="form-label" for="p_procBrand">Processor Brand<span class="req" data-spec-req>*</span></label><select class="input" id="p_procBrand"></select><div class="form-error" data-err="procBrand"></div></div>
+            <div class="form-group"><label class="form-label" for="p_procType">Processor Type<span class="req" data-spec-req>*</span></label><select class="input" id="p_procType"></select><div class="form-error" data-err="procType"></div></div>
+            <div class="form-group"><label class="form-label" for="p_procGen">Processor Generation<span class="req" data-gen-req>*</span></label><select class="input" id="p_procGen"></select><div class="form-error" data-err="procGen"></div></div>
+            <div class="form-group"><label class="form-label" for="p_procModel">Processor Model<span class="req" data-spec-req>*</span></label><input class="input" id="p_procModel" placeholder="e.g. i5-1135G7"><div class="form-error" data-err="procModel"></div></div>
+          </div>
+        </div>
+        <div class="inv-sec">
+          <div class="inv-sec-title"><span class="material-icons">sd_storage</span>Memory &amp; storage</div>
+          <div class="inv-grid c4">
+            <div class="form-group"><label class="form-label" for="p_ramCap">RAM Capacity<span class="req" data-spec-req>*</span></label><select class="input" id="p_ramCap"></select><div class="form-error" data-err="ramCap"></div></div>
+            <div class="form-group"><label class="form-label" for="p_ramType">RAM Type</label><select class="input" id="p_ramType"></select></div>
+            <div class="form-group"><label class="form-label" for="p_storType">Storage Type<span class="req" data-spec-req>*</span></label><select class="input" id="p_storType"></select><div class="form-error" data-err="storType"></div></div>
+            <div class="form-group"><label class="form-label" for="p_storCap">Storage Capacity<span class="req" data-spec-req>*</span></label><select class="input" id="p_storCap"></select><div class="form-error" data-err="storCap"></div></div>
+          </div>
+        </div>
+        <div class="inv-sec">
+          <div class="inv-sec-title"><span class="material-icons">monitor</span>Display, graphics &amp; condition</div>
+          <div class="inv-grid c4">
+            <div class="form-group"><label class="form-label" for="p_gpu">Graphics Card</label><input class="input" id="p_gpu" placeholder="e.g. Intel Iris Xe"></div>
+            <div class="form-group"><label class="form-label" for="p_screen">Screen Size (in)</label><input class="input" id="p_screen" type="number" step="0.1" min="0" placeholder="14"><div class="form-error" data-err="screen"></div></div>
+            <div class="form-group"><label class="form-label" for="p_touch">Touchscreen</label><select class="input" id="p_touch"></select></div>
+            <div class="form-group"><label class="form-label" for="p_battery">Battery Health (%)</label><input class="input" id="p_battery" type="number" min="0" max="100" placeholder="90"><div class="form-error" data-err="battery"></div></div>
+            <div class="form-group"><label class="form-label" for="p_cosmetic">Laptop Condition</label><select class="input" id="p_cosmetic"></select></div>
+          </div>
+        </div>
+        <div class="inv-sec">
+          <div class="inv-sec-title"><span class="material-icons">payments</span>Pricing, stock &amp; supplier</div>
+          <div class="inv-grid c4">
+            <div class="form-group"><label class="form-label" for="p_purchasePrice">Purchase Price ($)<span class="req">*</span></label><input class="input" id="p_purchasePrice" type="number" step="0.01" min="0"><div class="form-error" data-err="purchasePrice"></div></div>
+            <div class="form-group"><label class="form-label" for="p_price">Selling Price ($)<span class="req">*</span></label><input class="input" id="p_price" type="number" step="0.01" min="0"><div class="form-error" data-err="price"></div></div>
+            <div class="form-group"><label class="form-label" for="p_qty">Quantity<span class="req">*</span></label><input class="input" id="p_qty" type="number" step="1" min="0"><div class="form-error" data-err="qty"></div></div>
+            <div class="form-group"><label class="form-label" for="p_supplier">Supplier<span class="req">*</span></label><input class="input" id="p_supplier" placeholder="Supplier name"><div class="form-error" data-err="supplier"></div></div>
+            <div class="form-group inv-span3"><label class="form-label" for="p_description">Additional Description</label><textarea class="input" id="p_description" rows="3" placeholder="Ports, included accessories, known cosmetic notes…"></textarea></div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <span class="inv-foot-note" id="productFootNote"></span>
+      <button class="btn btn-ghost" data-close="productModal">Cancel</button>
+      <button class="btn btn-primary" data-action="save-product" id="saveProductBtn">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ VIEW PRODUCT ═════════════ -->
+<div class="modal-overlay" id="viewModal">
+  <div class="modal inv-mid">
+    <div class="modal-header"><div><h2 id="viewTitle">Product</h2><p id="viewSub"></p></div><button class="modal-close" data-close="viewModal" aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="viewBody"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" data-close="viewModal">Close</button><button class="btn btn-primary" data-action="edit-from-view" id="viewEditBtn">Edit</button></div>
+  </div>
+</div>
+
+<!-- ═════════════ DELETE CONFIRM ═════════════ -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal modal-sm">
+    <div class="modal-body">
+      <div class="inv-big-alert danger">
+        <div class="ico"><span class="material-icons">delete_forever</span></div>
+        <h2>Delete this product?</h2>
+        <p id="deleteText">This cannot be undone.</p>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:center"><button class="btn btn-ghost" data-close="deleteModal">Cancel</button><button class="btn btn-danger" data-action="confirm-delete" id="confirmDeleteBtn">Yes, delete</button></div>
+  </div>
+</div>
+
+<!-- ═════════════ ADVANCED INVENTORY SEARCH ═════════════ -->
+<div class="modal-overlay" id="searchModal" data-static="1">
+  <div class="modal modal-lg inv-wide" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div id="searchLoading"><div class="inv-spin"></div><div>Searching inventory and uploaded files…</div></div>
+    <div class="modal-header">
+      <div><h2 id="searchTitle">Inventory Search</h2><p id="searchSub">Combine any fields to find an exact or closely matching refurbished product.</p></div>
+      <button class="modal-close" data-close="searchModal" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- view 1: form -->
+    <div id="searchFormView">
+      <div class="modal-body">
+        <div class="inv-banner err" id="searchFormError" style="display:none"><span class="material-icons">error</span><span id="searchFormErrorText"></span></div>
+        <div class="inv-sec">
+          <div class="inv-sec-title"><span class="material-icons">laptop_mac</span>Basic information</div>
+          <div class="inv-grid">
+            <div class="form-group"><label class="form-label" for="s_brand">Brand</label><select class="input" id="s_brand"></select></div>
+            <div class="form-group"><label class="form-label" for="s_model">Model Name</label><input class="input" id="s_model" list="dlModels" placeholder="e.g. Latitude 5420"><datalist id="dlModels"></datalist></div>
+            <div class="form-group"><label class="form-label" for="s_category">Product Category</label><select class="input" id="s_category"></select></div>
+            <div class="form-group"><label class="form-label" for="s_code">Product Code</label><input class="input" id="s_code" placeholder="e.g. INV-DL5420"></div>
+            <div class="form-group"><label class="form-label" for="s_grade">Product Grade</label><select class="input" id="s_grade"></select></div>
+            <div class="form-group"><label class="form-label" for="s_condition">Product Condition</label><select class="input" id="s_condition"></select></div>
+          </div>
+        </div>
+        <div class="inv-sec">
+          <div class="inv-sec-title"><span class="material-icons">memory</span>Processor configuration</div>
+          <div class="inv-grid c4">
+            <div class="form-group"><label class="form-label" for="s_procBrand">Processor Brand</label><select class="input" id="s_procBrand"></select></div>
+            <div class="form-group"><label class="form-label" for="s_procType">Processor Type</label><select class="input" id="s_procType"></select></div>
+            <div class="form-group"><label class="form-label" for="s_procGen">Generation</label><select class="input" id="s_procGen"></select></div>
+            <div class="form-group"><label class="form-label" for="s_procModel">Processor Model</label><input class="input" id="s_procModel" placeholder="e.g. i5-1135G7"></div>
+          </div>
+        </div>
+        <div class="inv-grid c2" style="margin-bottom:20px">
+          <div class="inv-sec" style="margin:0">
+            <div class="inv-sec-title"><span class="material-icons">memory</span>Memory configuration</div>
+            <div class="inv-grid c2">
+              <div class="form-group"><label class="form-label" for="s_ramCap">RAM Capacity</label><select class="input" id="s_ramCap"></select></div>
+              <div class="form-group"><label class="form-label" for="s_ramType">RAM Type</label><select class="input" id="s_ramType"></select></div>
+            </div>
+          </div>
+          <div class="inv-sec" style="margin:0">
+            <div class="inv-sec-title"><span class="material-icons">sd_storage</span>Storage configuration</div>
+            <div class="inv-grid c2">
+              <div class="form-group"><label class="form-label" for="s_storType">Storage Type</label><select class="input" id="s_storType"></select></div>
+              <div class="form-group"><label class="form-label" for="s_storCap">Storage Capacity</label><select class="input" id="s_storCap"></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="inv-sec">
+          <div class="inv-sec-title"><span class="material-icons">tune</span>Additional specifications</div>
+          <div class="inv-grid c4">
+            <div class="form-group"><label class="form-label" for="s_gpu">Graphics Card</label><input class="input" id="s_gpu" placeholder="e.g. Iris Xe"></div>
+            <div class="form-group"><label class="form-label" for="s_screen">Screen Size (in)</label><input class="input" id="s_screen" type="number" step="0.1" min="0" placeholder="14"><div class="form-error" data-serr="screen"></div></div>
+            <div class="form-group"><label class="form-label" for="s_touch">Touchscreen</label><select class="input" id="s_touch"></select></div>
+            <div class="form-group"><label class="form-label" for="s_battery">Min Battery Health (%)</label><input class="input" id="s_battery" type="number" min="0" max="100" placeholder="85"><div class="form-error" data-serr="battery"></div></div>
+            <div class="form-group"><label class="form-label" for="s_cosmetic">Laptop Condition</label><select class="input" id="s_cosmetic"></select></div>
+            <div class="form-group"><label class="form-label" for="s_minQty">Min Quantity Available</label><input class="input" id="s_minQty" type="number" min="0" step="1" placeholder="1"><div class="form-error" data-serr="minQty"></div></div>
+            <div class="form-group"><label class="form-label" for="s_priceMin">Min Price ($)</label><input class="input" id="s_priceMin" type="number" min="0" step="1"><div class="form-error" data-serr="priceMin"></div></div>
+            <div class="form-group"><label class="form-label" for="s_priceMax">Max Price ($)</label><input class="input" id="s_priceMax" type="number" min="0" step="1"><div class="form-error" data-serr="priceMax"></div></div>
+          </div>
+        </div>
+        <label class="chk"><input type="checkbox" id="s_includeFiles" checked> Also search product records extracted from uploaded files</label>
+      </div>
+      <div class="modal-footer">
+        <span class="inv-foot-note" id="searchCount">No fields selected</span>
+        <button class="btn btn-ghost" data-close="searchModal">Close</button>
+        <button class="btn btn-ghost" data-action="reset-search">Reset</button>
+        <button class="btn btn-primary" data-action="run-search" id="runSearchBtn"><span class="material-icons">search</span>Search Inventory</button>
+      </div>
+    </div>
+
+    <!-- view 2: results -->
+    <div id="searchResultsView" style="display:none">
+      <div class="modal-body" id="searchResults"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close="searchModal">Close</button>
+        <button class="btn btn-ghost" data-action="back-to-search"><span class="material-icons">arrow_back</span>Edit Search</button>
+        <button class="btn btn-warning" data-action="req-from-search"><span class="material-icons">add_to_queue</span>Request This Configuration</button>
+        <button class="btn btn-primary" data-action="show-in-table" id="showInTableBtn">Show in Table</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ PRODUCT NOT AVAILABLE ═════════════ -->
+<div class="modal-overlay" id="notAvailModal">
+  <div class="modal inv-mid">
+    <div class="modal-body">
+      <div class="inv-big-alert">
+        <div class="ico"><span class="material-icons">inventory_2</span></div>
+        <h2>Product Not Available in Inventory!</h2>
+        <p>Would you like to add this particular product as a required product and send it to the Requirement Request?</p>
+        <div class="tag-cloud" id="notAvailSpecs"></div>
+        <div class="inv-note" id="notAvailFiles"></div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:center">
+      <button class="btn btn-ghost" data-action="notavail-cancel">Cancel</button>
+      <button class="btn btn-primary" data-action="notavail-add"><span class="material-icons">add_to_queue</span>Add to Requirement Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ REQUIREMENT REQUEST ═════════════ -->
+<div class="modal-overlay" id="requirementModal" data-static="1">
+  <div class="modal inv-mid">
+    <div class="modal-header"><div><h2>New Requirement Request</h2><p>Captured automatically from your search.</p></div><button class="modal-close" data-close="requirementModal" aria-label="Close">&times;</button></div>
+    <div id="reqFormView">
+      <div class="modal-body">
+        <div class="inv-sec"><div class="inv-sec-title"><span class="material-icons">checklist</span>Required specifications</div><div class="tag-cloud" id="reqSpecs"></div></div>
+        <div class="inv-banner warn" id="reqSource" style="display:none"></div>
+        <div class="inv-grid c2">
+          <div class="form-group"><label class="form-label" for="req_qty">Required Quantity<span class="req">*</span></label><input class="input" id="req_qty" type="number" min="1" step="1" value="1"><div class="form-error" id="req_qty_err"></div></div>
+        </div>
+        <div class="form-group" style="margin-top:12px"><label class="form-label" for="req_notes">Notes / Comments</label><textarea class="input" id="req_notes" rows="3" placeholder="Target price, deadline, preferred supplier…"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close="requirementModal">Cancel</button>
+        <button class="btn btn-primary" data-action="submit-req" id="submitReqBtn">Create Requirement Request</button>
+      </div>
+    </div>
+    <div id="reqSuccessView" style="display:none">
+      <div class="modal-body">
+        <div class="inv-big-alert ok">
+          <div class="ico"><span class="material-icons">check_circle</span></div>
+          <h2>Requirement Request Created</h2>
+          <p>Saved as <strong class="mono" id="reqNewId"></strong>. <span id="reqSuccessNote"></span></p>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:center"><button class="btn btn-ghost" data-close="requirementModal">Close</button><a class="btn btn-primary" href="s1-requirement-request.html" style="text-decoration:none;color:#fff">Open Requirement Requests</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ DUPLICATE REQUIREMENT ═════════════ -->
+<div class="modal-overlay" id="dupModal">
+  <div class="modal inv-mid">
+    <div class="modal-body">
+      <div class="inv-big-alert">
+        <div class="ico"><span class="material-icons">content_copy</span></div>
+        <h2>This requirement already exists</h2>
+        <p id="dupText"></p>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:center">
+      <button class="btn btn-ghost" data-close="dupModal">Cancel</button>
+      <button class="btn btn-warning" data-action="update-existing-req" id="dupUpdateBtn">Update Existing Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ REQUIREMENT LIST ═════════════ -->
+<div class="modal-overlay" id="requestsModal">
+  <div class="modal modal-lg inv-wide">
+    <div class="modal-header"><div><h2>Requirement Requests</h2><p>Created from Inventory searches.</p></div><button class="modal-close" data-close="requestsModal" aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="requestsBody"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" data-close="requestsModal">Close</button><a class="btn btn-primary" href="s1-requirement-request.html" style="text-decoration:none;color:#fff">Open Requirement Requests page</a></div>
+  </div>
+</div>
+
+<!-- ═════════════ UPLOADED FILES ═════════════ -->
+<div class="modal-overlay" id="filesModal">
+  <div class="modal modal-lg inv-wide">
+    <div class="modal-header"><div><h2>Uploaded Product Files</h2><p>Product rows inside these files are searched by Advanced Search.</p></div><button class="modal-close" data-close="filesModal" aria-label="Close">&times;</button></div>
+    <div class="modal-body">
+      <div class="inv-banner info"><span class="material-icons">info</span><div>Files are read in your browser: <strong>CSV, TSV, XLSX, XLS and JSON</strong> are supported. Each row is mapped to product specifications (brand, model, CPU, generation, RAM, storage, grade, quantity, price…). PDFs and images can't be searched without an extraction service.</div></div>
+      <div class="inv-drop" id="fileDrop" tabindex="0" role="button" aria-label="Upload product files"><span class="material-icons">cloud_upload</span>Drop product files here or click to browse<input type="file" id="fileInput" accept=".csv,.tsv,.xlsx,.xls,.json" multiple style="display:none"></div>
+      <div id="filesList"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" data-close="filesModal">Close</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="assets/shared.js"></script>
+<script>
+/*!
+ * ProcureFlow · Inventory core (data layer + matching engine)
+ * ----------------------------------------------------------------------------
+ * Framework-free and DOM-free so it can be unit-tested and re-pointed at a real
+ * backend. Everything the page needs goes through the functions exported here.
+ *
+ * DATA SOURCES
+ *   By default records are kept in the browser (localStorage). To connect the page
+ *   to your real API / existing modules, call PFInventory.configure({ adapters })
+ *   BEFORE the page script below runs (add a <script> before it). Each adapter may return a Promise:
+ *
+ *     PFInventory.configure({ adapters: {
+ *       listProducts():            Promise<Product[]>
+ *       saveProduct(product):      Promise<Product>      // create (no id) or update
+ *       deleteProduct(id):         Promise<void>
+ *       listSales():               Promise<Sale[]>
+ *       listUploadedRecords():     Promise<UploadedRecord[]>  // flat, already-extracted rows
+ *       listUploadedFiles():       Promise<UploadedFile[]>    // optional (file manager UI)
+ *       addUploadedFile(file):     Promise<UploadedFile>      // optional
+ *       removeUploadedFile(id):    Promise<void>              // optional
+ *       listRequirements():        Promise<Requirement[]>
+ *       saveRequirement(req):      Promise<Requirement>
+ *       updateRequirement(id, patch): Promise<Requirement>
+ *     }});
+ *
+ *   Any adapter you leave out falls back to the local implementation below.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.PFInventory = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* ───────────────────────── storage ───────────────────────── */
+  const KEYS = {
+    products: 'pf_inventory_v1',
+    sales: 'pf_inventory_sales_v1',
+    requirements: 'pf_requirements_v1',
+    files: 'pf_uploaded_files_v1'
+  };
+  const config = { lowStock: 5, criticalStock: 2 };
+  let adapters = {};
+  let store = null;
+
+  function memoryStorage() {
+    const m = new Map();
+    return {
+      getItem: (k) => (m.has(k) ? m.get(k) : null),
+      setItem: (k, v) => { m.set(k, String(v)); },
+      removeItem: (k) => { m.delete(k); }
+    };
+  }
+  function st() {
+    if (store) return store;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('__pf_probe', '1');
+        localStorage.removeItem('__pf_probe');
+        store = localStorage;
+        return store;
+      }
+    } catch (e) { /* private mode etc. */ }
+    store = memoryStorage();
+    return store;
+  }
+  function read(key, fallback) {
+    try { const v = st().getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function write(key, value) {
+    try { st().setItem(key, JSON.stringify(value)); }
+    catch (e) { throw new Error('Could not save: browser storage is full. Remove some uploaded files or product images and try again.'); }
+  }
+  function configure(opts) {
+    opts = opts || {};
+    if (opts.adapters) adapters = Object.assign({}, adapters, opts.adapters);
+    if (opts.storage) store = opts.storage;
+    if (opts.lowStock != null) config.lowStock = opts.lowStock;
+    if (opts.criticalStock != null) config.criticalStock = opts.criticalStock;
+  }
+  const uid = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  /* ───────────────────────── option lists ───────────────────────── */
+  const OPTIONS = {
+    brands: ['Dell', 'HP', 'Lenovo', 'Apple', 'Microsoft', 'Acer', 'ASUS', 'Samsung', 'Toshiba', 'MSI', 'Logitech', 'Other'],
+    categories: ['Laptop', 'Desktop', 'Accessories'],
+    grades: ['A+', 'A', 'B', 'C'],
+    conditions: ['Refurbished', 'Open Box', 'Used - Like New', 'For Parts'],
+    cosmetics: ['Excellent', 'Good', 'Average', 'Fair'],
+    procBrands: ['Intel', 'AMD', 'Apple'],
+    procTypes: ['Core i3', 'Core i5', 'Core i7', 'Core i9', 'Ryzen 3', 'Ryzen 5', 'Ryzen 7', 'Ryzen 9', 'Apple M1', 'Apple M1 Pro', 'Apple M2', 'Apple M3'],
+    gens: ['4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'],
+    ramCaps: ['4GB', '8GB', '16GB', '32GB', '64GB'],
+    ramTypes: ['DDR3', 'DDR4', 'DDR5'],
+    storTypes: ['HDD', 'SSD', 'NVMe'],
+    storCaps: ['128GB', '256GB', '512GB', '1TB', '2TB'],
+    yesNo: ['Yes', 'No'],
+    saleStatuses: ['Completed', 'Processing', 'Pending', 'Cancelled']
+  };
+
+  /* ───────────────────────── value helpers ───────────────────────── */
+  const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const has = (v) => v !== undefined && v !== null && String(v).trim() !== '' && !(typeof v === 'number' && isNaN(v));
+  function num(v) {
+    const m = String(v == null ? '' : v).replace(/,/g, '').match(/-?\d+(\.\d+)?/);
+    return m ? parseFloat(m[0]) : NaN;
+  }
+  function toGB(v) {
+    const s = String(v == null ? '' : v).toLowerCase();
+    const n = num(s);
+    if (isNaN(n)) return NaN;
+    return /tb/.test(s) ? n * 1024 : n;
+  }
+  function ordinal(n) {
+    n = parseInt(n, 10);
+    if (isNaN(n)) return '';
+    const v = n % 100;
+    if (v >= 11 && v <= 13) return n + 'th';
+    return n + (['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  }
+  function stripBrand(model, brand) {
+    const m = String(model || '').trim();
+    const b = String(brand || '').trim();
+    if (b && m.toLowerCase().startsWith(b.toLowerCase())) return m.slice(b.length).trim();
+    return m;
+  }
+
+  /* ───────────────────────── spec definitions & matching ─────────────────────────
+   * Each test returns true / false, or null when the record has no data for that
+   * field. `core` fields identify the configuration; a file record that lacks one of
+   * them cannot be confirmed as a match. Non-core gaps in a file record are reported
+   * as "not stated in file" instead of rejecting the record.
+   */
+  const eqNorm = (k) => (w, r) => (has(r[k]) ? norm(r[k]) === norm(w) : null);
+  const inclNorm = (k) => (w, r) => (has(r[k]) ? norm(r[k]).includes(norm(w)) : null);
+
+  const FIELDS = [
+    { key: 'brand', label: 'Brand', core: true, test: eqNorm('brand') },
+    {
+      key: 'model', label: 'Model', core: true,
+      test: (w, r) => {
+        if (!has(r.model)) return null;
+        const hay = norm((r.brand || '') + ' ' + r.model);
+        const tokens = String(w).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+        return tokens.length > 0 && tokens.every((t) => hay.includes(t));
+      }
+    },
+    { key: 'category', label: 'Category', test: eqNorm('category') },
+    { key: 'code', label: 'Product Code', test: inclNorm('code') },
+    {
+      key: 'grade', label: 'Grade',
+      test: (w, r) => (has(r.grade) ? String(r.grade).trim().toUpperCase() === String(w).trim().toUpperCase() : null)
+    },
+    { key: 'condition', label: 'Condition', test: eqNorm('condition') },
+    { key: 'procBrand', label: 'Processor Brand', test: eqNorm('procBrand') },
+    {
+      key: 'procType', label: 'Processor Type', core: true,
+      test: (w, r) => {
+        if (!has(r.procType)) return null;
+        const a = norm(r.procType), b = norm(w);
+        return a === b || a.endsWith(b) || b.endsWith(a);
+      }
+    },
+    {
+      key: 'procGen', label: 'Generation', core: true,
+      test: (w, r) => (has(r.procGen) && !isNaN(num(r.procGen)) ? num(r.procGen) === num(w) : null)
+    },
+    { key: 'procModel', label: 'Processor Model', test: inclNorm('procModel') },
+    {
+      key: 'ramCap', label: 'RAM', core: true,
+      test: (w, r) => (has(r.ramCap) && !isNaN(toGB(r.ramCap)) ? toGB(r.ramCap) === toGB(w) : null)
+    },
+    { key: 'ramType', label: 'RAM Type', test: eqNorm('ramType') },
+    {
+      key: 'storType', label: 'Storage Type',
+      test: (w, r) => {
+        if (!has(r.storType)) return null;
+        const a = norm(r.storType), b = norm(w);
+        if (b === 'ssd') return a === 'ssd' || a === 'nvme'; // NVMe is a kind of SSD
+        return a === b;
+      }
+    },
+    {
+      key: 'storCap', label: 'Storage', core: true,
+      test: (w, r) => (has(r.storCap) && !isNaN(toGB(r.storCap)) ? toGB(r.storCap) === toGB(w) : null)
+    },
+    { key: 'gpu', label: 'Graphics', test: inclNorm('gpu') },
+    {
+      key: 'screen', label: 'Screen Size',
+      test: (w, r) => (has(r.screen) && !isNaN(num(r.screen)) ? Math.abs(num(r.screen) - num(w)) <= 0.15 : null)
+    },
+    {
+      key: 'touch', label: 'Touchscreen',
+      test: (w, r, kind) => {
+        const v = has(r.touch) ? norm(r.touch) : (kind === 'inventory' ? 'no' : null);
+        return v == null ? null : v === norm(w);
+      }
+    },
+    {
+      key: 'battery', label: 'Min Battery Health',
+      test: (w, r) => (has(r.battery) && !isNaN(num(r.battery)) ? num(r.battery) >= num(w) : null)
+    },
+    { key: 'cosmetic', label: 'Laptop Condition', test: eqNorm('cosmetic') },
+    {
+      key: 'minQty', label: 'Min Quantity',
+      test: (w, r) => (has(r.qty) && !isNaN(num(r.qty)) ? num(r.qty) >= num(w) : null)
+    },
+    {
+      key: 'priceMin', label: 'Min Price',
+      test: (w, r) => (has(r.price) && !isNaN(num(r.price)) ? num(r.price) >= num(w) : null)
+    },
+    {
+      key: 'priceMax', label: 'Max Price',
+      test: (w, r) => (has(r.price) && !isNaN(num(r.price)) ? num(r.price) <= num(w) : null)
+    }
+  ];
+  const SPEC_KEYS = FIELDS.map((f) => f.key);
+  const FIELD_BY_KEY = {};
+  FIELDS.forEach((f) => { FIELD_BY_KEY[f.key] = f; });
+
+  function activeSpecs(specs) {
+    const out = {};
+    SPEC_KEYS.forEach((k) => {
+      const v = specs && specs[k];
+      if (v !== undefined && v !== null && String(v).trim() !== '') out[k] = String(v).trim();
+    });
+    return out;
+  }
+  function validateSpecs(active) {
+    const errors = {};
+    ['battery', 'minQty', 'priceMin', 'priceMax', 'screen'].forEach((k) => {
+      if (active[k] !== undefined && (isNaN(num(active[k])) || num(active[k]) < 0)) errors[k] = 'Enter a valid number';
+    });
+    if (active.battery !== undefined && !errors.battery && num(active.battery) > 100) errors.battery = 'Max 100%';
+    if (active.priceMin !== undefined && active.priceMax !== undefined && !errors.priceMin && !errors.priceMax &&
+        num(active.priceMin) > num(active.priceMax)) errors.priceMax = 'Max price must be ≥ min price';
+    return errors;
+  }
+  function fmtSpec(key, value) {
+    switch (key) {
+      case 'procGen': return ordinal(value) + ' Gen';
+      case 'battery': return '≥ ' + num(value) + '%';
+      case 'minQty': return '≥ ' + num(value) + ' pcs';
+      case 'priceMin': case 'priceMax': return '$' + num(value).toLocaleString('en-US');
+      case 'screen': return num(value) + '"';
+      default: return value;
+    }
+  }
+  function describeSpecs(specs) {
+    const a = activeSpecs(specs);
+    return SPEC_KEYS.filter((k) => a[k] !== undefined).map((k) => ({ key: k, label: FIELD_BY_KEY[k].label, value: fmtSpec(k, a[k]) }));
+  }
+
+  function evaluate(rec, specs, kind) {
+    const passed = [], failed = [], unknown = [];
+    FIELDS.forEach((f) => {
+      if (specs[f.key] === undefined) return;
+      const r = f.test(specs[f.key], rec, kind);
+      if (r === null) {
+        if (kind === 'file' && !f.core) unknown.push(f.key); else failed.push(f.key);
+      } else if (r) passed.push(f.key); else failed.push(f.key);
+    });
+    const total = passed.length + failed.length + unknown.length;
+    return {
+      passed, failed, unknown,
+      exact: total > 0 && failed.length === 0,
+      score: total ? (passed.length + unknown.length * 0.5) / total : 0
+    };
+  }
+
+  function identityKey(r) {
+    return [
+      norm(r.brand), norm(stripBrand(r.model, r.brand)), norm(r.procType),
+      isNaN(num(r.procGen)) ? '' : num(r.procGen),
+      isNaN(toGB(r.ramCap)) ? '' : toGB(r.ramCap),
+      isNaN(toGB(r.storCap)) ? '' : toGB(r.storCap)
+    ].join('|');
+  }
+  const sameProduct = (a, b) => identityKey(a) === identityKey(b);
+
+  /* ───────────────────────── products ───────────────────────── */
+  async function listProducts() {
+    if (adapters.listProducts) return adapters.listProducts();
+    return read(KEYS.products, []);
+  }
+  async function saveProduct(p) {
+    if (adapters.saveProduct) return adapters.saveProduct(p);
+    const list = read(KEYS.products, []);
+    const now = new Date().toISOString();
+    let saved;
+    if (p.id) {
+      const i = list.findIndex((x) => x.id === p.id);
+      if (i < 0) throw new Error('Product not found. It may have been deleted.');
+      saved = Object.assign({}, list[i], p, { updatedAt: now });
+      list[i] = saved;
+    } else {
+      saved = Object.assign({}, p, { id: uid('P'), sold: 0, createdAt: now, updatedAt: now });
+      list.unshift(saved);
+    }
+    write(KEYS.products, list);
+    return saved;
+  }
+  async function deleteProduct(id) {
+    if (adapters.deleteProduct) return adapters.deleteProduct(id);
+    const list = read(KEYS.products, []);
+    const next = list.filter((x) => x.id !== id);
+    if (next.length === list.length) throw new Error('Product not found. It may already have been deleted.');
+    write(KEYS.products, next);
+  }
+  async function listSales() {
+    if (adapters.listSales) return adapters.listSales();
+    return read(KEYS.sales, []);
+  }
+
+  function validateProduct(d, products, editingId) {
+    const e = {};
+    const req = (k, msg) => { if (!has(d[k])) e[k] = msg || 'Required'; };
+    ['brand', 'model', 'code', 'category', 'grade', 'condition', 'supplier'].forEach((k) => req(k));
+    const isAcc = d.category === 'Accessories';
+    if (!isAcc) {
+      ['procBrand', 'procType', 'procModel', 'ramCap', 'storType', 'storCap'].forEach((k) => req(k));
+      if (d.procBrand === 'Intel') req('procGen');
+    }
+    ['price', 'purchasePrice', 'qty'].forEach((k) => {
+      if (!has(d[k])) e[k] = 'Required';
+      else if (isNaN(num(d[k])) || num(d[k]) < 0) e[k] = 'Enter a valid number (0 or more)';
+    });
+    if (!e.qty && !Number.isInteger(num(d.qty))) e.qty = 'Whole number only';
+    if (has(d.battery) && (isNaN(num(d.battery)) || num(d.battery) < 0 || num(d.battery) > 100)) e.battery = 'Enter 0–100';
+    if (has(d.screen) && (isNaN(num(d.screen)) || num(d.screen) <= 0)) e.screen = 'Enter a valid size in inches';
+    if (has(d.code) && !e.code) {
+      const dup = (products || []).find((p) => p.id !== editingId && norm(p.code) === norm(d.code));
+      if (dup) e.code = 'Product code already used by ' + dup.brand + ' ' + dup.model;
+    }
+    return e;
+  }
+
+  /* ───────────────────────── uploaded-file parsing ───────────────────────── */
+  const SYN = {
+    brand: ['brand', 'make', 'manufacturer', 'oem', 'vendor'],
+    model: ['model', 'modelname', 'modelnumber', 'productname', 'itemname', 'item', 'product', 'name', 'title', 'itemdescription'],
+    text: ['description', 'productdescription', 'details', 'specs', 'specifications', 'configuration', 'config'],
+    code: ['productcode', 'sku', 'code', 'partnumber', 'partno', 'mpn', 'itemcode', 'itemno'],
+    category: ['category', 'producttype', 'devicetype', 'type'],
+    grade: ['grade', 'cosmeticgrade', 'conditiongrade', 'qualitygrade'],
+    condition: ['condition', 'productcondition'],
+    cosmetic: ['laptopcondition', 'cosmeticcondition', 'cosmetic'],
+    procBrand: ['processorbrand', 'cpubrand'],
+    procType: ['processortype', 'cputype', 'processorfamily', 'cpufamily', 'cpuseries'],
+    procGen: ['processorgeneration', 'cpugeneration', 'generation', 'processorgen', 'cpugen', 'gen'],
+    procModel: ['processormodel', 'cpumodel', 'cpunumber'],
+    proc: ['processor', 'cpu'],
+    ramCap: ['ramcapacity', 'ramsize', 'memorysize', 'memorycapacity'],
+    ramType: ['ramtype', 'memorytype'],
+    ram: ['ram', 'memory'],
+    storType: ['storagetype', 'drivetype', 'disktype'],
+    storCap: ['storagecapacity', 'drivecapacity', 'disksize', 'ssdsize', 'hddsize'],
+    storage: ['storage', 'harddrive', 'harddisk', 'disk', 'drive', 'ssd', 'hdd', 'hd'],
+    gpu: ['graphics', 'graphicscard', 'gpu', 'videocard'],
+    screen: ['screensize', 'displaysize', 'screen', 'display', 'lcd'],
+    touch: ['touchscreen', 'touch'],
+    battery: ['batteryhealth', 'battery'],
+    qty: ['quantity', 'qty', 'qtyavailable', 'stock', 'units', 'available', 'onhand'],
+    price: ['sellingprice', 'unitprice', 'saleprice', 'price', 'rate', 'mrp']
+  };
+  const KNOWN_BRANDS = ['Dell', 'HP', 'Hewlett Packard', 'Lenovo', 'Apple', 'Microsoft', 'Acer', 'ASUS', 'Samsung', 'Toshiba', 'MSI', 'Logitech', 'Fujitsu', 'Panasonic', 'Razer', 'Google'];
+
+  function parseProcessor(str) {
+    const s = String(str == null ? '' : str);
+    const out = {}; const inferred = [];
+    if (!s.trim()) return { out, inferred };
+    if (/\b(intel|core|xeon|celeron|pentium)\b/i.test(s) || /\bi[3579][- ]?\d{3,5}/i.test(s)) out.procBrand = 'Intel';
+    if (/\b(amd|ryzen)\b/i.test(s)) out.procBrand = 'AMD';
+    if (/\bapple\b/i.test(s) || /\bM[1-4]\b/.test(s)) out.procBrand = 'Apple';
+    let m;
+    if ((m = s.match(/core\s*(?:ultra\s*)?(i[3579])/i) || s.match(/\b(i[3579])[- ]?\d/i))) out.procType = 'Core ' + m[1].toLowerCase();
+    else if ((m = s.match(/ryzen\s*([3579])/i))) out.procType = 'Ryzen ' + m[1];
+    else if ((m = s.match(/\b(M[1-4])(?:\s*(Pro|Max|Ultra))?\b/))) out.procType = 'Apple ' + m[1] + (m[2] ? ' ' + m[2] : '');
+    if ((m = s.match(/i[3579][- ]?(\d{3,5}[A-Za-z0-9]{0,3})/i))) out.procModel = 'i' + (s.match(/i([3579])/i) || [])[1] + '-' + m[1].toUpperCase();
+    else if ((m = s.match(/ryzen\s*[3579]\s*(?:pro\s*)?(\d{4}[A-Za-z]{0,2})/i))) out.procModel = m[1].toUpperCase();
+    if ((m = s.match(/(\d{1,2})(?:st|nd|rd|th)\s*gen/i))) out.procGen = m[1];
+    else if (out.procBrand === 'Intel' && (m = s.match(/i[3579][- ]?(\d{4,5})/i))) {
+      const d = m[1];
+      let g;
+      if (d.length === 5) g = d.slice(0, 2);
+      else g = (parseInt(d.slice(0, 2), 10) >= 10 && parseInt(d.slice(0, 2), 10) <= 14) ? d.slice(0, 2) : d.slice(0, 1);
+      out.procGen = String(parseInt(g, 10));
+      inferred.push('procGen');
+    }
+    return { out, inferred };
+  }
+  function parseRam(str, strict) {
+    const s = String(str == null ? '' : str);
+    const out = {};
+    let m;
+    if (strict) {
+      if ((m = s.match(/(\d+)\s*GB\s*(?:of\s*)?(?:RAM|memory|(?:LP)?DDR[345])/i)) || (m = s.match(/(?:RAM|memory)[:\s]*(\d+)\s*GB/i))) out.ramCap = m[1] + 'GB';
+    } else if ((m = s.match(/(\d+)\s*(?:gb|g)\b/i))) out.ramCap = m[1] + 'GB';
+    else if (/^\s*\d+\s*$/.test(s)) out.ramCap = parseInt(s, 10) + 'GB';
+    if ((m = s.match(/ddr\s*([345])/i))) out.ramType = 'DDR' + m[1];
+    return out;
+  }
+  function parseStorage(str, strict) {
+    const s = String(str == null ? '' : str);
+    const out = {};
+    let m;
+    const re = strict ? /(\d+(?:\.\d+)?)\s*(tb|gb)\s*(?:m\.2\s*)?(?:ssd|hdd|nvme)/i : /(\d+(?:\.\d+)?)\s*(tb|gb)/i;
+    if ((m = s.match(re))) out.storCap = m[1] + m[2].toUpperCase();
+    else if (!strict && /^\s*\d+\s*$/.test(s)) { const n = parseInt(s, 10); out.storCap = n <= 8 ? n + 'TB' : n + 'GB'; }
+    if (/nvme|m\.2/i.test(s)) out.storType = 'NVMe';
+    else if (/ssd|solid/i.test(s)) out.storType = 'SSD';
+    else if (/hdd|hard\s*(?:disk|drive)|\b(?:5400|7200)\b/i.test(s)) out.storType = 'HDD';
+    return out;
+  }
+
+  function buildHeaderMap(headers) {
+    const byNorm = {};
+    headers.forEach((h) => { const n = norm(h); if (n && byNorm[n] === undefined) byNorm[n] = h; });
+    const map = {};
+    Object.keys(SYN).forEach((field) => {
+      for (let i = 0; i < SYN[field].length; i++) {
+        const h = byNorm[SYN[field][i]];
+        if (h !== undefined) { map[field] = h; break; }
+      }
+    });
+    return map;
+  }
+
+  function mapRow(row, map) {
+    const get = (f) => (map[f] !== undefined ? row[map[f]] : undefined);
+    const rec = {}; const inferred = [];
+    const setIf = (k, v) => { if (has(v) && !has(rec[k])) rec[k] = String(v).trim(); };
+
+    ['brand', 'model', 'code', 'category', 'condition'].forEach((k) => setIf(k, get(k)));
+    setIf('cosmetic', get('cosmetic'));
+    if (has(get('grade'))) {
+      let g = String(get('grade')).trim().replace(/^grade\s*/i, '').replace(/\s*plus$/i, '+').toUpperCase();
+      rec.grade = g;
+    }
+    ['procBrand', 'procType', 'procModel', 'ramType', 'gpu'].forEach((k) => setIf(k, get(k)));
+    if (has(get('procGen'))) { const n = num(get('procGen')); if (!isNaN(n)) rec.procGen = String(n); }
+
+    // combined processor / ram / storage columns
+    if (has(get('proc'))) {
+      const p = parseProcessor(get('proc'));
+      Object.keys(p.out).forEach((k) => setIf(k, p.out[k]));
+      p.inferred.forEach((k) => { if (!has(get('procGen'))) inferred.push(k); });
+    }
+    if (has(get('ramCap'))) setIf('ramCap', parseRam(get('ramCap')).ramCap || get('ramCap'));
+    if (has(get('ram'))) { const r = parseRam(get('ram')); setIf('ramCap', r.ramCap); setIf('ramType', r.ramType); }
+    if (has(get('storCap'))) { const s2 = parseStorage(get('storCap')); setIf('storCap', s2.storCap); setIf('storType', s2.storType); }
+    if (has(get('storage'))) { const s3 = parseStorage(get('storage')); setIf('storCap', s3.storCap); setIf('storType', s3.storType); }
+    if (has(get('storType'))) { const t = parseStorage(String(get('storType'))); rec.storType = t.storType || String(get('storType')).trim(); }
+
+    // free-text (title / description) — strict patterns only, to avoid guessing
+    const text = [get('model'), get('text')].filter(has).join(' ');
+    if (text) {
+      if (!has(rec.procType)) { const p2 = parseProcessor(text); Object.keys(p2.out).forEach((k) => { if (!has(rec[k])) { rec[k] = p2.out[k]; if (p2.inferred.includes(k)) inferred.push(k); } }); }
+      if (!has(rec.ramCap)) { const r2 = parseRam(text, true); setIf('ramCap', r2.ramCap); setIf('ramType', r2.ramType); }
+      if (!has(rec.storCap)) { const s4 = parseStorage(text, true); setIf('storCap', s4.storCap); setIf('storType', s4.storType); }
+    }
+    if (!has(rec.model) && has(get('text'))) rec.model = String(get('text')).trim().slice(0, 80);
+
+    if (!has(rec.brand) && has(rec.model)) {
+      const b = KNOWN_BRANDS.find((x) => new RegExp('^' + x.replace(/\s+/g, '\\s+') + '\\b', 'i').test(rec.model));
+      if (b) rec.brand = b === 'Hewlett Packard' ? 'HP' : b;
+    }
+    if (has(get('screen'))) { const n = num(get('screen')); if (!isNaN(n)) rec.screen = String(n); }
+    if (has(get('battery'))) { const n = num(get('battery')); if (!isNaN(n)) rec.battery = n; }
+    if (has(get('qty'))) { const n = num(get('qty')); if (!isNaN(n)) rec.qty = n; }
+    if (has(get('price'))) { const n = num(get('price')); if (!isNaN(n)) rec.price = n; }
+    if (has(get('touch'))) rec.touch = /^(y|yes|true|1|touch|touchscreen)/i.test(String(get('touch')).trim()) ? 'Yes' : 'No';
+
+    if (inferred.length) rec.inferred = Array.from(new Set(inferred));
+    return rec;
+  }
+
+  /** rows: array of objects keyed by column header. */
+  function parseRows(rows, meta) {
+    meta = meta || {};
+    const headers = [];
+    (rows || []).slice(0, 50).forEach((r) => Object.keys(r).forEach((h) => { if (!headers.includes(h)) headers.push(h); }));
+    const map = buildHeaderMap(headers);
+    const mapped = Object.keys(map).map((f) => ({ field: f, header: map[f] }));
+    const usedHeaders = new Set(Object.values(map));
+    const unmapped = headers.filter((h) => !usedHeaders.has(h) && String(h).trim() !== '');
+    const records = [];
+    (rows || []).forEach((row, i) => {
+      const rec = mapRow(row, map);
+      if (!has(rec.model) && !(has(rec.brand) && (has(rec.procType) || has(rec.ramCap)))) return;
+      rec.id = uid('R');
+      rec.sheet = meta.sheet || '';
+      rec.rowNumber = (meta.firstRow || 2) + i;
+      records.push(rec);
+    });
+    return { records, mapped, unmapped };
+  }
+
+  function findHeaderRow(matrix) {
+    let best = -1, bestCount = 1;
+    for (let i = 0; i < Math.min(15, matrix.length); i++) {
+      const rowCells = matrix[i] || [];
+      const map = buildHeaderMap(rowCells.map((c) => String(c == null ? '' : c)).filter(Boolean));
+      const count = Object.keys(map).length;
+      if (count > bestCount) { best = i; bestCount = count; }
+    }
+    return best;
+  }
+  /** matrix: array of arrays (e.g. SheetJS sheet_to_json({header:1})) */
+  function parseMatrix(matrix, meta) {
+    meta = meta || {};
+    const hi = findHeaderRow(matrix || []);
+    if (hi < 0) return { records: [], mapped: [], unmapped: [], headerRow: -1 };
+    const headers = matrix[hi].map((h, i) => (has(h) ? String(h).trim() : 'Column ' + (i + 1)));
+    const rows = [];
+    for (let i = hi + 1; i < matrix.length; i++) {
+      const cells = matrix[i] || [];
+      if (!cells.some((c) => has(c))) continue;
+      const o = {};
+      headers.forEach((h, j) => { o[h] = cells[j] == null ? '' : cells[j]; });
+      rows.push(o);
+    }
+    // keep original sheet row numbers (blank rows skipped above, so recompute)
+    const res = parseRows(rows, Object.assign({}, meta, { firstRow: hi + 2 }));
+    res.headerRow = hi + 1;
+    return res;
+  }
+  function parseCSV(text, delimiter) {
+    const d = delimiter || (text.indexOf('\t') > -1 && text.split('\n')[0].indexOf(',') === -1 ? '\t' : ',');
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === d) { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  async function listUploadedFiles() {
+    if (adapters.listUploadedFiles) return adapters.listUploadedFiles();
+    return read(KEYS.files, []);
+  }
+  async function addUploadedFile(f) {
+    if (adapters.addUploadedFile) return adapters.addUploadedFile(f);
+    const list = read(KEYS.files, []);
+    const rec = Object.assign({ id: uid('F'), uploadedAt: new Date().toISOString() }, f);
+    rec.records.forEach((r) => { r.fileId = rec.id; r.fileName = rec.name; });
+    list.unshift(rec);
+    write(KEYS.files, list);
+    return rec;
+  }
+  async function removeUploadedFile(id) {
+    if (adapters.removeUploadedFile) return adapters.removeUploadedFile(id);
+    write(KEYS.files, read(KEYS.files, []).filter((f) => f.id !== id));
+  }
+  async function getUploadedRecords() {
+    if (adapters.listUploadedRecords) {
+      const records = await adapters.listUploadedRecords();
+      const names = new Set(records.map((r) => r.fileId || r.fileName));
+      return { records, fileCount: names.size };
+    }
+    const files = await listUploadedFiles();
+    const records = [];
+    files.forEach((f) => (f.records || []).forEach((r) => records.push(Object.assign({}, r, { fileId: f.id, fileName: f.name }))));
+    return { records, fileCount: files.length };
+  }
+
+  /* ───────────────────────── search ───────────────────────── */
+  async function search(specs, opts) {
+    opts = opts || {};
+    const includeFiles = opts.includeFiles !== false;
+    const active = activeSpecs(specs);
+    if (!Object.keys(active).length) throw new Error('Select or enter at least one search field.');
+    const errs = validateSpecs(active);
+    if (Object.keys(errs).length) { const e = new Error(Object.values(errs)[0]); e.fieldErrors = errs; throw e; }
+
+    const products = await listProducts();
+    const invEval = products.map((p) => Object.assign({ record: p, kind: 'inventory' }, evaluate(p, active, 'inventory')));
+    const byQty = (a, b) => (b.record.qty || 0) - (a.record.qty || 0);
+    const invExact = invEval.filter((e) => e.exact).sort(byQty);
+
+    let fileInfo = { records: [], fileCount: 0 };
+    if (includeFiles) fileInfo = await getUploadedRecords();
+    const fileEval = fileInfo.records.map((r) => Object.assign({ record: r, kind: 'file' }, evaluate(r, active, 'file')));
+    const fileExact = []; let alreadyStocked = 0;
+    fileEval.filter((e) => e.exact).forEach((e) => {
+      if (products.some((p) => sameProduct(p, e.record))) alreadyStocked++; else fileExact.push(e);
+    });
+
+    const inStock = invExact.filter((e) => (e.record.qty || 0) > 0);
+    const available = inStock.length > 0 || fileExact.length > 0;
+    let alternatives = [];
+    if (!available) {
+      alternatives = invEval.concat(fileEval.filter((e) => !products.some((p) => sameProduct(p, e.record))))
+        .filter((e) => !e.exact && e.failed.length <= 2 && e.score >= 0.6)
+        .sort((a, b) => b.score - a.score || ((b.record.qty || 0) - (a.record.qty || 0)))
+        .slice(0, 6);
+    }
+    return {
+      specs: active,
+      includeFiles,
+      filesIndexed: fileInfo.fileCount,
+      fileRecordCount: fileInfo.records.length,
+      inventory: { exact: invExact, inStockCount: inStock.length, totalQty: inStock.reduce((s, e) => s + (e.record.qty || 0), 0) },
+      files: { exact: fileExact, alreadyStocked },
+      alternatives,
+      available
+    };
+  }
+
+  /* ───────────────────────── requirement requests ───────────────────────── */
+  const OPEN_STATUSES = ['Open', 'In Progress', 'Pending'];
+  function specSignature(active) {
+    return SPEC_KEYS.filter((k) => k !== 'minQty' && active[k] !== undefined).map((k) => {
+      let v = active[k];
+      if (k === 'ramCap' || k === 'storCap') v = toGB(v);
+      else if (['procGen', 'battery', 'screen', 'priceMin', 'priceMax'].includes(k)) v = num(v);
+      else if (k === 'grade') v = String(v).trim().toUpperCase();
+      else v = norm(v);
+      return k + '=' + v;
+    }).join('&');
+  }
+  async function listRequirements() {
+    if (adapters.listRequirements) return adapters.listRequirements();
+    return read(KEYS.requirements, []);
+  }
+  async function findDuplicateRequirement(specs) {
+    const sig = specSignature(activeSpecs(specs));
+    const list = await listRequirements();
+    return list.find((r) => OPEN_STATUSES.includes(r.status || 'Open') && (r.signature || specSignature(activeSpecs(r.specs || {}))) === sig) || null;
+  }
+  function nextRequirementId(list) {
+    const prefix = 'REQ-' + new Date().getFullYear() + '-';
+    let max = 0;
+    list.forEach((r) => {
+      if (String(r.id).startsWith(prefix)) { const n = parseInt(String(r.id).slice(prefix.length), 10); if (n > max) max = n; }
+    });
+    return prefix + String(max + 1).padStart(4, '0');
+  }
+  /** returns {status:'created', requirement} | {status:'duplicate', existing} */
+  async function createRequirement(input) {
+    const active = activeSpecs(input.specs);
+    if (!Object.keys(active).length) throw new Error('A requirement needs at least one specification.');
+    const qty = num(input.quantity);
+    if (!Number.isInteger(qty) || qty < 1) throw new Error('Required quantity must be a whole number of 1 or more.');
+    const existing = await findDuplicateRequirement(active);
+    if (existing) return { status: 'duplicate', existing };
+    const list = await listRequirements();
+    const now = new Date().toISOString();
+    const req = {
+      id: nextRequirementId(list),
+      status: 'Open',
+      createdAt: now,
+      updatedAt: now,
+      quantity: qty,
+      notes: (input.notes || '').trim(),
+      specs: active,
+      signature: specSignature(active),
+      source: input.source || { type: 'inventory-search' },
+      matchedRecord: input.matchedRecord || null,
+      history: [{ at: now, action: 'Created', detail: 'Created from Inventory search' }]
+    };
+    if (adapters.saveRequirement) return { status: 'created', requirement: await adapters.saveRequirement(req) };
+    list.unshift(req);
+    write(KEYS.requirements, list);
+    return { status: 'created', requirement: req };
+  }
+  async function updateRequirement(id, patch) {
+    if (adapters.updateRequirement) return adapters.updateRequirement(id, patch);
+    const list = read(KEYS.requirements, []);
+    const i = list.findIndex((r) => r.id === id);
+    if (i < 0) throw new Error('Requirement ' + id + ' was not found.');
+    const r = list[i]; const now = new Date().toISOString(); const bits = [];
+    if (patch.addQuantity) {
+      const add = num(patch.addQuantity);
+      if (!Number.isInteger(add) || add < 1) throw new Error('Quantity to add must be a whole number of 1 or more.');
+      r.quantity = (r.quantity || 0) + add; bits.push('+' + add + ' qty (now ' + r.quantity + ')');
+    }
+    if (patch.notes && patch.notes.trim()) {
+      r.notes = (r.notes ? r.notes + '\n' : '') + '[' + now.slice(0, 10) + '] ' + patch.notes.trim(); bits.push('note added');
+    }
+    r.updatedAt = now;
+    (r.history = r.history || []).push({ at: now, action: 'Updated', detail: bits.join(', ') || 'Updated from Inventory search' });
+    list[i] = r;
+    write(KEYS.requirements, list);
+    return r;
+  }
+
+  return {
+    KEYS, OPTIONS, FIELDS, SPEC_KEYS, config,
+    configure, norm, num, toGB, ordinal, has, stripBrand,
+    activeSpecs, validateSpecs, describeSpecs, fmtSpec, evaluate, identityKey, sameProduct, search,
+    listProducts, saveProduct, deleteProduct, validateProduct, listSales,
+    listUploadedFiles, addUploadedFile, removeUploadedFile, getUploadedRecords,
+    parseRows, parseMatrix, parseCSV, parseProcessor, parseRam, parseStorage,
+    listRequirements, createRequirement, updateRequirement, findDuplicateRequirement, specSignature
+  };
+});
+
+</script>
+<script>
+/*!
+ * ProcureFlow · Inventory Management page controller
+ * Depends on the inventory core module above and assets/styles-common.css.
+ * Optional libraries (loaded from CDN in the HTML): SheetJS (xlsx), jsPDF + autoTable.
+ */
+(function () {
+  'use strict';
+  const PF = window.PFInventory;
+  if (!PF) { console.error('inventory-core.js must be loaded before inventory-page.js'); return; }
+  const O = PF.OPTIONS;
+
+  /* ───────── helpers ───────── */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
+  const fmtDateTime = (iso) => { try { return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+  const has = PF.has;
+
+  // Shell fallbacks (assets/shared.js normally provides these for every page)
+  if (typeof window.toggleSidebar !== 'function') window.toggleSidebar = () => $('#sidebar').classList.toggle('collapsed');
+  if (typeof window.toggleTheme !== 'function') {
+    window.toggleTheme = () => {
+      const h = document.documentElement; const n = h.dataset.theme === 'dark' ? 'light' : 'dark';
+      h.dataset.theme = n; $('#theme-toggle').textContent = n === 'dark' ? '☾' : '☀';
+      try { localStorage.setItem('pf-theme', n); } catch (e) { /* ignore */ }
+    };
+  }
+
+  /* ───────── state ───────── */
+  const state = {
+    products: [], sales: [], requirements: [], files: [],
+    q: '', f: { category: '', brand: '', grade: '', stock: '' }, applied: null,
+    page: 1, pageSize: 10,
+    editingId: null, viewId: null, deleteId: null, imageData: '',
+    lastSearch: null, pendingReq: null, dup: null
+  };
+
+  /* ───────── toast ───────── */
+  function toast(type, title, msg) {
+    let c = $('#toast-container');
+    if (!c) { c = document.createElement('div'); c.id = 'toast-container'; document.body.appendChild(c); }
+    const icons = { success: 'check_circle', error: 'error', warning: 'warning', info: 'info' };
+    const t = document.createElement('div');
+    t.className = 'toast ' + type;
+    t.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    t.innerHTML = '<span class="material-icons toast-icon">' + icons[type] + '</span><div style="flex:1"><div class="toast-title">' + esc(title) + '</div>' +
+      (msg ? '<div class="toast-msg">' + esc(msg) + '</div>' : '') + '</div><button class="toast-close" aria-label="Dismiss">&times;</button>';
+    t.querySelector('.toast-close').onclick = () => t.remove();
+    c.appendChild(t);
+    setTimeout(() => t.remove(), type === 'error' ? 7000 : 4500);
+  }
+
+  /* ───────── modals ───────── */
+  const openModal = (id) => { const m = $('#' + id); m.classList.add('open'); };
+  const closeModal = (id) => { $('#' + id).classList.remove('open'); };
+  function topOpenModal() { const o = $$('.modal-overlay.open'); return o.length ? o[o.length - 1] : null; }
+
+  /* ───────── images ───────── */
+  const PH = {};
+  function placeholder(p) {
+    const key = (p.brand || '') + '|' + (p.category || '');
+    if (PH[key]) return PH[key];
+    const pal = { Dell: ['#38bdf8', '#2563eb'], HP: ['#60a5fa', '#4f46e5'], Lenovo: ['#fb7185', '#be123c'], Apple: ['#94a3b8', '#475569'], Microsoft: ['#2dd4bf', '#0f766e'], Logitech: ['#a78bfa', '#6d28d9'] };
+    const c = pal[p.brand] || ['#818cf8', '#4f46e5'];
+    const glyphs = {
+      Desktop: '<rect x="26" y="26" width="44" height="30" rx="3" fill="none" stroke="#fff" stroke-width="3"/><path d="M48 56v8M38 66h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+      Accessories: '<rect x="36" y="24" width="24" height="42" rx="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M48 24v14" stroke="#fff" stroke-width="3"/>'
+    };
+    const g = glyphs[p.category] || '<rect x="27" y="30" width="42" height="28" rx="3" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 64h56l-4 6H24z" fill="#fff"/>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs><rect width="96" height="96" rx="16" fill="url(#g)"/>' + g + '</svg>';
+    PH[key] = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    return PH[key];
+  }
+  const imgSrc = (p) => p.image || placeholder(p);
+  const thumb = (p, cls) => '<img class="inv-thumb ' + (cls || '') + '" src="' + esc(imgSrc(p)) + '" alt="' + esc((p.brand || '') + ' ' + (p.model || '')) + '" loading="lazy">';
+
+  /* ───────── formatting ───────── */
+  const procText = (p) => {
+    if (!has(p.procType) && !has(p.procModel)) return '—';
+    const gen = has(p.procGen) ? ' · ' + PF.ordinal(p.procGen) + ' Gen' : '';
+    return esc(p.procType || '') + gen + (has(p.procModel) ? '<div class="inv-sub">' + esc(p.procModel) + '</div>' : '');
+  };
+  const procPlain = (p) => [p.procType, has(p.procGen) ? PF.ordinal(p.procGen) + ' Gen' : '', has(p.procModel) ? '(' + p.procModel + ')' : ''].filter(Boolean).join(' ') || '—';
+  const storPlain = (p) => (has(p.storCap) ? p.storCap + ' ' + (p.storType || '') : '—').trim();
+  const cfgLine = (r) => [
+    [r.procType, has(r.procGen) ? PF.ordinal(r.procGen) + ' Gen' : ''].filter(Boolean).join(' '),
+    [r.ramCap, r.ramType].filter(Boolean).join(' '),
+    [r.storCap, r.storType].filter(Boolean).join(' '),
+    r.gpu
+  ].filter(Boolean).join(' · ');
+  const gradeBadge = (g) => {
+    const cls = { 'A+': 'badge-success', A: 'badge-info', B: 'badge-warning', C: 'badge-danger' }[g] || 'badge-neutral';
+    return '<span class="badge ' + cls + '">' + esc(g || '—') + '</span>';
+  };
+  const statusBadge = (s) => '<span class="badge ' + ({ Completed: 'badge-success', Processing: 'badge-info', Pending: 'badge-warning', Cancelled: 'badge-danger' }[s] || 'badge-neutral') + '">' + esc(s) + '</span>';
+  function stockLevel(q) {
+    q = Number(q) || 0;
+    if (q <= 0) return 'out';
+    if (q <= PF.config.criticalStock) return 'crit';
+    if (q <= PF.config.lowStock) return 'low';
+    return 'ok';
+  }
+  const stockBadge = (q) => ({
+    out: '<span class="badge badge-danger badge-dot">Out of stock</span>',
+    crit: '<span class="badge badge-danger badge-dot">Critical</span>',
+    low: '<span class="badge badge-warning badge-dot">Low stock</span>',
+    ok: ''
+  }[stockLevel(q)]);
+
+  /* ───────── select population ───────── */
+  function fill(sel, values, placeholderText, labelFn) {
+    sel.innerHTML = (placeholderText != null ? '<option value="">' + esc(placeholderText) + '</option>' : '') +
+      values.map((v) => '<option value="' + esc(v) + '">' + esc(labelFn ? labelFn(v) : v) + '</option>').join('');
+  }
+  function setSelect(el, val) {
+    val = val == null ? '' : String(val);
+    if (val && !Array.from(el.options).some((o) => o.value === val)) {
+      const o = document.createElement('option'); o.value = val; o.textContent = val; el.appendChild(o);
+    }
+    el.value = val;
+  }
+  const genLabel = (v) => PF.ordinal(v) + ' Gen';
+
+  function populateStaticSelects() {
+    const S = (k, vals, ph, fn) => { fill($('#s_' + k), vals, ph, fn); };
+    const P = (k, vals, ph, fn) => { fill($('#p_' + k), vals, ph, fn); };
+    S('category', O.categories, 'Any'); S('grade', O.grades, 'Any'); S('condition', O.conditions, 'Any');
+    S('procBrand', O.procBrands, 'Any'); S('procType', O.procTypes, 'Any'); S('procGen', O.gens, 'Any', genLabel);
+    S('ramCap', O.ramCaps, 'Any'); S('ramType', O.ramTypes, 'Any');
+    S('storType', O.storTypes, 'Any'); S('storCap', O.storCaps, 'Any');
+    S('touch', O.yesNo, 'Any'); S('cosmetic', O.cosmetics, 'Any');
+    P('brand', O.brands, 'Select brand'); P('category', O.categories, null); P('grade', O.grades, 'Select grade');
+    P('condition', O.conditions, null); P('procBrand', O.procBrands, 'Select'); P('procType', O.procTypes, 'Select');
+    P('procGen', O.gens, 'N/A', genLabel); P('ramCap', O.ramCaps, 'Select'); P('ramType', O.ramTypes, 'N/A');
+    P('storType', O.storTypes, 'Select'); P('storCap', O.storCaps, 'Select');
+    P('touch', O.yesNo, null); P('cosmetic', O.cosmetics, 'Not specified');
+    fill($('#f_category'), O.categories, 'All categories'); fill($('#f_grade'), O.grades, 'All grades');
+  }
+  function refreshDynamicOptions() {
+    const brands = Array.from(new Set(O.brands.concat(state.products.map((p) => p.brand).filter(Boolean)))).sort();
+    const cur = $('#s_brand').value; fill($('#s_brand'), brands, 'Any'); $('#s_brand').value = cur;
+    const fb = $('#f_brand').value;
+    fill($('#f_brand'), Array.from(new Set(state.products.map((p) => p.brand).filter(Boolean))).sort(), 'All brands'); $('#f_brand').value = fb;
+    const models = Array.from(new Set(state.products.map((p) => p.model).filter(Boolean))).sort();
+    $('#dlModels').innerHTML = models.map((m) => '<option value="' + esc(m) + '">').join('');
+  }
+
+  /* ───────── data load ───────── */
+  async function refresh() {
+    const [products, sales, reqs, files] = await Promise.all([
+      PF.listProducts(), PF.listSales(), PF.listRequirements(), PF.listUploadedFiles().catch(() => [])
+    ]);
+    state.products = products || []; state.sales = sales || []; state.requirements = reqs || []; state.files = files || [];
+    renderAll();
+  }
+  function renderAll() {
+    refreshDynamicOptions();
+    renderStats(); renderSummary(); renderTable();
+    $('#reqCount').textContent = state.requirements.length;
+    $('#fileCount').textContent = state.files.length;
+  }
+
+  /* ───────── stats & summary cards ───────── */
+  function renderStats() {
+    const P = state.products;
+    const qty = P.reduce((s, p) => s + (Number(p.qty) || 0), 0);
+    const value = P.reduce((s, p) => s + (Number(p.qty) || 0) * (Number(p.price) || 0), 0);
+    const attention = P.filter((p) => (Number(p.qty) || 0) <= PF.config.lowStock).length;
+    $('#invStats').innerHTML =
+      stat(qty.toLocaleString('en-US'), 'Total Quantity (pcs)', 'var(--accent-2)') +
+      stat(P.length.toLocaleString('en-US'), 'Product Lines', 'var(--sky)') +
+      stat(money(value), 'Inventory Value (at selling price)', 'var(--green)') +
+      stat(attention, 'Low / Out of Stock', attention ? 'var(--amber)' : 'var(--green)');
+  }
+  const stat = (val, lbl, color) => '<div class="stat-mini"><div class="val" style="color:' + color + '">' + esc(val) + '</div><div class="lbl">' + esc(lbl) + '</div></div>';
+  const emptyCard = (msg) => '<div class="inv-card-empty">' + esc(msg) + '</div>';
+
+  function renderSummary() {
+    const P = state.products;
+    // Top selling
+    const totalSold = P.reduce((s, p) => s + (Number(p.sold) || 0), 0);
+    const top = P.filter((p) => p.sold > 0).sort((a, b) => b.sold - a.sold).slice(0, 5);
+    $('#cardTop').innerHTML = top.length ? top.map((p) => {
+      const pct = totalSold ? (p.sold / totalSold) * 100 : 0;
+      return '<div class="inv-list-item">' + thumb(p) +
+        '<div class="inv-li-main"><div class="inv-li-title" title="' + esc(p.brand + ' ' + p.model) + '">' + esc(p.brand + ' ' + p.model) + '</div>' +
+        '<div class="inv-li-sub">' + money(p.price) + ' · ' + p.sold + ' units sold</div>' +
+        '<div class="progress-bar" style="height:4px;margin-top:6px"><div class="progress-fill pf-accent" style="width:' + Math.min(100, pct * 4).toFixed(1) + '%"></div></div></div>' +
+        '<div class="inv-li-side"><div class="mono text-accent">' + pct.toFixed(1) + '%</div><div class="inv-li-sub">of sales</div></div></div>';
+    }).join('') : emptyCard('No sales recorded yet.');
+
+    // Low stock
+    const low = P.filter((p) => (Number(p.qty) || 0) <= PF.config.lowStock).sort((a, b) => (a.qty || 0) - (b.qty || 0)).slice(0, 5);
+    $('#cardLow').innerHTML = low.length ? low.map((p) =>
+      '<div class="inv-list-item">' + thumb(p) +
+      '<div class="inv-li-main"><div class="inv-li-title" title="' + esc(p.brand + ' ' + p.model) + '">' + esc(p.brand + ' ' + p.model) + '</div>' +
+      '<div class="inv-li-sub">ID: <span class="mono">' + esc(p.code) + '</span></div></div>' +
+      '<div class="inv-li-side"><div class="mono ' + (stockLevel(p.qty) === 'low' ? 'inv-qty-low' : 'inv-qty-crit') + '">' + (Number(p.qty) || 0) + ' pcs</div>' + stockBadge(p.qty) + '</div></div>'
+    ).join('') : emptyCard('All products are comfortably stocked.');
+
+    // Recent sales
+    const byCode = {}; P.forEach((p) => { byCode[p.code] = p; });
+    const recent = state.sales.slice().sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+    $('#cardRecent').innerHTML = recent.length ? recent.map((s) => {
+      const p = byCode[s.productCode] || { brand: '', model: s.name, category: s.category };
+      return '<div class="inv-list-item">' + thumb(p) +
+        '<div class="inv-li-main"><div class="inv-li-title" title="' + esc(s.name) + '">' + esc(s.name) + '</div>' +
+        '<div class="inv-li-sub">' + esc(s.category || p.category || '') + ' · ' + esc(fmtDateTime(s.date)) + '</div></div>' +
+        '<div class="inv-li-side"><div class="mono text-green">' + money((s.price || 0) * (s.qty || 1)) + '</div>' + statusBadge(s.status) + '</div></div>';
+    }).join('') : emptyCard('No recent activity.');
+  }
+
+  /* ───────── smart quick search (natural-language, rule-based) ─────────
+   * Reads a one-line query such as "dell latitude i5 16gb 512gb ssd grade A under $400",
+   * pulls out brand / category / processor / generation / RAM / storage / grade / price /
+   * stock terms and matches them against the table columns. It runs locally in the
+   * browser: no AI service, no network. Anything it cannot classify is matched as free
+   * text against name, code and the other columns.
+   */
+  const SmartSearch = (function () {
+    const norm = PF.norm;
+    const STOP = new Set(('a an the and or with of for in on at to me my show find get need needs want looking look search please all any some ' +
+      'laptop laptops notebook notebooks pcs unit units piece pieces ram memory ssd hdd nvme storage drive disk processor cpu core cores gen generation ' +
+      'graphics gb tb that has have having which is are it its').split(' '));
+    const BASE_BRANDS = ['Dell', 'HP', 'Lenovo', 'Apple', 'Microsoft', 'Acer', 'ASUS', 'Samsung', 'Toshiba', 'MSI', 'Logitech'];
+    const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const amt = (n, k) => parseFloat(String(n).replace(/,/g, '')) * (k === 'k' ? 1000 : 1);
+    const usd = (n) => '$' + Number(n).toLocaleString('en-US');
+    const hayCache = new WeakMap();
+    function hayOf(p) {
+      let h = hayCache.get(p);
+      if (h && h.u === p.updatedAt) return h;
+      const text = [p.brand, p.model, p.code, p.category, p.procBrand, p.procType, p.procModel, has(p.procGen) ? p.procGen + 'th gen' : '', p.ramCap, p.ramType,
+        p.storCap, p.storType, p.grade, p.condition, p.supplier, p.gpu, has(p.screen) ? p.screen + ' inch' : ''].join(' ').toLowerCase();
+      h = { u: p.updatedAt, text, n: norm(text) };
+      hayCache.set(p, h);
+      return h;
+    }
+    const procBrandOf = (p) => norm(p.procBrand) || (/core|intel|xeon/i.test(p.procType || '') ? 'intel' : /ryzen|amd/i.test(p.procType || '') ? 'amd' : /apple|^m\d/i.test(p.procType || '') ? 'apple' : '');
+    const storTypeOf = (kw) => (/nvme|m\.2/.test(kw) ? 'NVMe' : /ssd|solid/.test(kw) ? 'SSD' : /hdd|hard|sata/.test(kw) ? 'HDD' : '');
+    const storTypeTest = (v) => (p) => { const t = norm(p.storType); return v === 'SSD' ? (t === 'ssd' || t === 'nvme') : t === norm(v); };
+
+    function parse(q, products) {
+      let w = ' ' + String(q || '').toLowerCase() + ' ';
+      const crit = [];
+      const add = (key, label, value, srcs, test) => { if (crit.some((c) => c.key === key)) return false; crit.push({ key, label, value, srcs: srcs.filter(Boolean), test }); return true; };
+      // replace matched text with blanks; fn returns false to leave the match in place
+      const take = (re, fn) => { w = w.replace(re, (...m) => (fn(m, m[0].trim()) === false ? m[0] : ' '.repeat(m[0].length))); };
+      const price = { lo: 0, hi: Infinity, srcs: [] };
+      const notUnit = '(?!\\s*(?:gb|tb|g\\b|t\\b|pcs|pieces|units|qty|gen|th\\b|st\\b|nd\\b|rd\\b))';
+
+      // ── stock & quantity
+      take(/\b(?:at least|min(?:imum)?|>=?|over|above|more than)\s*(\d+)\s*(?:pcs|pieces|units|qty|quantity|in stock|available)\b|\b(\d+)\+\s*(?:pcs|pieces|units|in stock)\b/, (m, src) => {
+        const n = parseInt(m[1] || m[2], 10); return add('minQty', 'Quantity ≥', n, [src], (p) => (Number(p.qty) || 0) >= n);
+      });
+      take(/\bout of stock\b|\bsold out\b/, (m, src) => add('stock', 'Stock', 'Out of stock', [src], (p) => (Number(p.qty) || 0) === 0));
+      take(/\blow(?: on)? stock\b/, (m, src) => add('stock', 'Stock', 'Low stock', [src], (p) => { const q = Number(p.qty) || 0; return q > 0 && q <= PF.config.lowStock; }));
+      take(/\bin stock\b|\bready stock\b|\bavailable\b/, (m, src) => add('stock', 'Stock', 'In stock', [src], (p) => (Number(p.qty) || 0) > 0));
+
+      // ── price
+      const setPrice = (lo, hi, src) => { price.lo = Math.max(price.lo, lo); price.hi = Math.min(price.hi, hi); price.srcs.push(src); };
+      take(new RegExp('\\bbetween\\s+\\$?\\s?(\\d[\\d,]*)(k?)\\s*(?:and|to|-)\\s*\\$?\\s?(\\d[\\d,]*)(k?)\\b'), (m, src) => { const a = amt(m[1], m[2]), b = amt(m[3], m[4]); setPrice(Math.min(a, b), Math.max(a, b), src); });
+      take(/\$\s?(\d[\d,]*)(k?)\s*(?:-|to)\s*\$?\s?(\d[\d,]*)(k?)/, (m, src) => { const a = amt(m[1], m[2]), b = amt(m[3], m[4]); setPrice(Math.min(a, b), Math.max(a, b), src); });
+      take(new RegExp('(?:\\b(?:under|below|less than|cheaper than|upto|up to|within|max(?:imum)?|budget(?: of)?)\\b|<=?)\\s*\\$?\\s?(\\d[\\d,]*)(k?)' + notUnit), (m, src) => {
+        const n = amt(m[1], m[2]); if (n < 50) return false; setPrice(0, n, src);
+      });
+      take(new RegExp('(?:\\b(?:over|above|more than|from|min(?:imum)?|at least|starting at)\\b|>=?)\\s*(\\$)?\\s?(\\d[\\d,]*)(k?)' + notUnit), (m, src) => {
+        const n = amt(m[2], m[3]); if (!m[1] && n < 50) return false; setPrice(n, Infinity, src);
+      });
+      take(/\$\s?(\d[\d,]*)(k?)/, (m, src) => { setPrice(0, amt(m[1], m[2]), src); });
+
+      // ── generation
+      take(/\b(\d{1,2})(?:st|nd|rd|th)\s*gen(?:eration)?\b|\bgen(?:eration)?\s*(\d{1,2})\b|\b(\d{1,2})(?:st|nd|rd|th)\b/, (m, src) => {
+        const n = String(parseInt(m[1] || m[2] || m[3], 10)); return add('procGen', 'Generation', PF.ordinal(n) + ' Gen', [src], (p) => has(p.procGen) && String(parseInt(p.procGen, 10)) === n);
+      });
+
+      // ── processor
+      take(/\b(?:apple\s*)?m([1-4])(?:\s*(pro|max|ultra))?\b/, (m, src) => {
+        const v = 'Apple M' + m[1] + (m[2] ? ' ' + m[2][0].toUpperCase() + m[2].slice(1) : '');
+        return add('procType', 'Processor', v, [src], (p) => norm(p.procType) === norm(v));
+      });
+      take(/\bryzen\s*([3579])(?:\s*(?:pro\s*)?(\d{4}[a-z]{0,2}))?\b/, (m, src) => {
+        const v = 'Ryzen ' + m[1]; const ok = add('procType', 'Processor', v, [src], (p) => norm(p.procType) === norm(v));
+        if (ok && m[2]) { const mm = m[2]; add('procModel', 'Proc. model', mm.toUpperCase(), [], (p) => norm(p.procModel).includes(norm(mm))); }
+        return ok;
+      });
+      take(/\b(?:core\s*)?i([3579])(?:-(\d{4,5}[a-z0-9]{0,3})|\s(\d{4,5}[a-z][a-z0-9]{0,2}))?\b/, (m, src) => {
+        const v = 'Core i' + m[1]; const ok = add('procType', 'Processor', v, [src], (p) => norm(p.procType) === norm(v));
+        const mm = m[2] || m[3];
+        if (ok && mm) add('procModel', 'Proc. model', 'i' + m[1] + '-' + mm.toUpperCase(), [], (p) => norm(p.procModel).includes(norm(mm)));
+        return ok;
+      });
+      take(/\b(intel|amd)\b/, (m, src) => { const v = m[1] === 'amd' ? 'AMD' : 'Intel'; return add('procBrand', 'CPU brand', v, [src], (p) => procBrandOf(p) === norm(v)); });
+
+      // ── RAM & storage capacities (8GB / 512GB SSD / 1TB / "16gb ram" / "ram 16gb")
+      take(/(?:\b(ram|memory|ssd|hdd|nvme|storage)\s*[:\-]?\s*)?\b(\d+(?:\.\d+)?)\s*(gb|g|tb|t)\b(?:\s*(?:of\s*)?(ram|memory|(?:lp)?ddr[345]|ssd|hdd|nvme|storage|m\.2|sata|hard\s*(?:drive|disk)|solid\s*state))?/g, (m, src) => {
+        const n = parseFloat(m[2]); const tb = m[3][0] === 't'; const kw = (m[4] || m[1] || '').replace(/\s+/g, ' ');
+        // "16gb ssd" cannot be a 16GB drive: a small GB figure is RAM and the drive word is only the storage type
+        const isRam = /ram|memory|ddr/.test(kw) ? true : /ssd|hdd|nvme|storage|m\.2|sata|hard|solid/.test(kw) ? (!tb && n < 100) : (!tb && n <= 64);
+        if (isRam) {
+          if (tb) return false;
+          const ok = add('ramCap', 'RAM', n + 'GB', [src], (p) => has(p.ramCap) && PF.toGB(p.ramCap) === n);
+          const dd = kw.match(/ddr([345])/); if (ok && dd) add('ramType', 'RAM type', 'DDR' + dd[1], [], (p) => norm(p.ramType).replace('lp', '') === 'ddr' + dd[1]);
+          const sk = storTypeOf(kw); if (ok && sk) add('storType', 'Storage type', sk, [], storTypeTest(sk));
+          return ok;
+        }
+        const gb = tb ? n * 1024 : n;
+        const ok = add('storCap', 'Storage', n + (tb ? 'TB' : 'GB'), [src], (p) => has(p.storCap) && PF.toGB(p.storCap) === gb);
+        const st = storTypeOf(kw); if (ok && st) add('storType', 'Storage type', st, [], storTypeTest(st));
+        return ok;
+      });
+      take(/\b(?:lp)?ddr\s?([345])\b/, (m, src) => add('ramType', 'RAM type', 'DDR' + m[1], [src], (p) => norm(p.ramType).replace('lp', '') === 'ddr' + m[1]));
+      take(/\b(nvme|m\.2|ssd|solid state|hdd|hard (?:disk|drive)|sata)\b/, (m, src) => { const st = storTypeOf(m[1]); return add('storType', 'Storage type', st, [src], storTypeTest(st)); });
+
+      // ── grade
+      take(/\bgrade\s*[:\-]?\s*(a\+|a|b|c)(?![a-z0-9+])|\b(a\+|b|c)\s*[- ]?grade\b|(?<![a-z0-9+])(a\+)(?![a-z0-9+])/, (m, src) => {
+        const g = (m[1] || m[2] || m[3]).toUpperCase(); return add('grade', 'Grade', g, [src], (p) => String(p.grade || '').toUpperCase() === g);
+      });
+
+      // ── category
+      take(/\b(?:laptops?|notebooks?|ultrabooks?)\b/, (m, src) => add('category', 'Category', 'Laptop', [src], (p) => norm(p.category) === 'laptop'));
+      take(/\b(?:desktops?|towers?|workstations?|pc)\b/, (m, src) => add('category', 'Category', 'Desktop', [src], (p) => norm(p.category) === 'desktop'));
+      take(/\baccessor(?:y|ies)\b/, (m, src) => add('category', 'Category', 'Accessories', [src], (p) => norm(p.category) === 'accessories'));
+
+      // ── brand (built-in list plus every brand already in the inventory)
+      const names = BASE_BRANDS.slice();
+      (products || []).forEach((p) => { if (has(p.brand) && norm(p.brand) !== 'other' && !names.some((n) => norm(n) === norm(p.brand))) names.push(String(p.brand).trim()); });
+      take(new RegExp('\\b(' + names.map(escRe).join('|') + '|hewlett[- ]?packard)\\b', 'i'), (m, src) => {
+        const v = /hewlett/i.test(m[1]) ? 'HP' : (names.find((n) => n.toLowerCase() === m[1].toLowerCase()) || m[1]);
+        return add('brand', 'Brand', v, [src], (p) => norm(p.brand) === norm(v));
+      });
+
+      // ── product code (e.g. INV-DL5420-A)
+      take(/\b([a-z]{2,6}-[a-z0-9]*\d[a-z0-9-]*)\b/, (m, src) => add('code', 'Code', m[1].toUpperCase(), [src], (p) => norm(p.code).includes(norm(m[1]))));
+
+      // ── price criterion (combined)
+      if (price.srcs.length) {
+        const lo = price.lo, hi = price.hi;
+        const val = hi === Infinity ? '≥ ' + usd(lo) : lo === 0 ? '≤ ' + usd(hi) : usd(lo) + ' – ' + usd(hi);
+        add('price', 'Price', val, price.srcs, (p) => { const x = Number(p.price) || 0; return x >= lo && x <= hi; });
+      }
+
+      // ── whatever is left: free text against name, code and every other column
+      const seen = new Set();
+      w.split(/[^a-z0-9.+#]+/).forEach((tok) => {
+        tok = tok.replace(/^[.+#]+|[.+#]+$/g, '');
+        if (!tok || seen.has(tok) || STOP.has(tok) || norm(tok) === '' || (tok.length < 2 && !/\d/.test(tok))) return;
+        seen.add(tok);
+        add('text:' + tok, 'Text', tok, [tok], (p) => { const h = hayOf(p); return h.text.includes(tok) || h.n.includes(norm(tok)); });
+      });
+      return { crit };
+    }
+    return { parse };
+  })();
+
+  /* ───────── table ───────── */
+  function filtered() {
+    let list = state.products;
+    if (state.applied) list = list.filter((p) => state.applied.ids.has(p.id));
+    const { category, brand, grade, stock } = state.f;
+    if (category) list = list.filter((p) => p.category === category);
+    if (brand) list = list.filter((p) => p.brand === brand);
+    if (grade) list = list.filter((p) => p.grade === grade);
+    if (stock) {
+      const L = PF.config.lowStock;
+      list = list.filter((p) => {
+        const q = Number(p.qty) || 0;
+        return stock === 'out' ? q === 0 : stock === 'low' ? q > 0 && q <= L : stock === 'attention' ? q <= L : q > L;
+      });
+    }
+    state.sq = null;
+    if (state.q.trim()) {
+      const parsed = SmartSearch.parse(state.q, state.products);
+      const crit = parsed.crit;
+      if (crit.length) {
+        const scored = list.map((p) => ({ p, miss: crit.filter((c) => !c.test(p)) }));
+        const exact = scored.filter((s) => !s.miss.length).map((s) => s.p);
+        if (exact.length || crit.length < 2) { list = exact; state.sq = { crit, mode: 'exact' }; }
+        else {
+          const close = scored.filter((s) => s.miss.length === 1);
+          list = close.map((s) => s.p);
+          const missing = []; close.forEach((s) => { const l = s.miss[0].label + ' ' + s.miss[0].value; if (missing.indexOf(l) < 0) missing.push(l); });
+          state.sq = { crit, mode: close.length ? 'closest' : 'none', missing };
+        }
+      }
+    }
+    return list;
+  }
+
+  function renderTable() {
+    const list = filtered();
+    const totalQty = list.reduce((s, p) => s + (Number(p.qty) || 0), 0);
+    const pages = Math.max(1, Math.ceil(list.length / state.pageSize));
+    if (state.page > pages) state.page = pages;
+    const start = (state.page - 1) * state.pageSize;
+    const rows = list.slice(start, start + state.pageSize);
+
+    $('#invTotalBadge').textContent = 'Total quantity: ' + totalQty.toLocaleString('en-US') + ' pcs';
+    $('#invTableSub').textContent = list.length + ' of ' + state.products.length + ' products shown';
+
+    if (!rows.length) {
+      const none = !state.products.length;
+      $('#invBody').innerHTML = '<tr><td colspan="13"><div class="empty"><div class="empty-ico">' + (none ? '📦' : '🔍') + '</div>' +
+        '<div class="empty-title">' + (none ? 'No inventory yet' : state.sq ? 'No product matches your search' : 'No products match your filters') + '</div>' +
+        '<div class="empty-desc">' + (none ? 'Add your first product to start tracking stock.' : state.sq ? 'Nothing in inventory fits every term. Remove a term above, or use Advanced Search to check uploaded files and request this configuration.' : 'Try clearing the filters or searching with fewer terms.') + '</div>' +
+        (none ? '<button class="btn btn-primary" data-action="add-product">+ Add Product</button>' : (state.sq ? '<button class="btn btn-primary" data-action="open-search">Open Advanced Search</button> ' : '') + '<button class="btn btn-ghost" data-action="clear-filters">Clear all filters</button>') + '</div></td></tr>';
+    } else {
+      $('#invBody').innerHTML = rows.map((p) =>
+        '<tr data-id="' + esc(p.id) + '">' +
+        '<td>' + thumb(p) + '</td>' +
+        '<td><div class="inv-name">' + esc(p.model) + '</div><div class="inv-sub">' + esc([has(p.screen) ? p.screen + '"' : '', p.condition].filter(Boolean).join(' · ')) + '</div></td>' +
+        '<td class="mono">' + esc(p.code) + '</td><td>' + esc(p.category) + '</td><td>' + esc(p.brand) + '</td>' +
+        '<td>' + procText(p) + '</td>' +
+        '<td>' + (has(p.ramCap) ? esc(p.ramCap) + (has(p.ramType) ? '<div class="inv-sub">' + esc(p.ramType) + '</div>' : '') : '—') + '</td>' +
+        '<td>' + esc(storPlain(p)) + '</td><td>' + gradeBadge(p.grade) + '</td>' +
+        '<td class="num mono text-green">' + money(p.price) + '</td><td>' + esc(p.unit || 'Pcs') + '</td>' +
+        '<td class="num"><span class="mono ' + ({ low: 'inv-qty-low', crit: 'inv-qty-crit', out: 'inv-qty-crit' }[stockLevel(p.qty)] || '') + '">' + (Number(p.qty) || 0) + '</span>' + (stockLevel(p.qty) !== 'ok' ? '<div style="margin-top:3px">' + stockBadge(p.qty) + '</div>' : '') + '</td>' +
+        '<td><div class="inv-actions">' +
+        '<button class="btn btn-ghost" data-action="view" data-id="' + esc(p.id) + '" title="View" aria-label="View"><span class="material-icons">visibility</span></button>' +
+        '<button class="btn btn-ghost" data-action="edit" data-id="' + esc(p.id) + '" title="Edit" aria-label="Edit"><span class="material-icons">edit</span></button>' +
+        '<button class="btn btn-danger" data-action="delete" data-id="' + esc(p.id) + '" title="Delete" aria-label="Delete"><span class="material-icons">delete</span></button>' +
+        '</div></td></tr>').join('');
+    }
+    renderPager(list.length, pages, start, rows.length);
+    renderSmartBar();
+
+    const ap = $('#invApplied');
+    if (state.applied) {
+      ap.classList.add('open');
+      $('#invAppliedText').innerHTML = 'Advanced search results: ' + state.applied.ids.size + ' product(s) ' +
+        PF.describeSpecs(state.applied.specs).map((s) => '<span class="tag a" style="margin-left:4px">' + esc(s.label + ': ' + s.value) + '</span>').join('');
+    } else ap.classList.remove('open');
+  }
+
+  function renderSmartBar() {
+    const bar = $('#invSmartBar'); const s = state.sq;
+    if (!s) { bar.classList.remove('open'); bar.innerHTML = ''; return; }
+    bar.innerHTML = '<span class="lbl"><span class="material-icons">auto_awesome</span>Understood as</span>' +
+      s.crit.map((c) => '<span class="tag a">' + esc(c.label + ': ' + c.value) +
+        (c.srcs.length ? '<span class="tag-x" data-action="sq-remove" data-src="' + esc(JSON.stringify(c.srcs)) + '" title="Remove this term" role="button" aria-label="Remove ' + esc(c.label) + '">×</span>' : '') + '</span>').join('') +
+      (s.mode === 'closest' ? '<div class="note">No exact match. Showing the closest products, each differing on one term: ' + esc(s.missing.join(', ')) + '.</div>' : '');
+    bar.classList.add('open');
+  }
+
+  function renderPager(total, pages, start, shown) {
+    const p = state.page;
+    const nums = [];
+    for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - p) <= 1) nums.push(i);
+    const parts = []; let prev = 0;
+    nums.forEach((n) => { if (n - prev > 1) parts.push('…'); parts.push(n); prev = n; });
+    $('#invPager').innerHTML =
+      '<div>' + (total ? 'Showing ' + (start + 1) + '–' + (start + shown) + ' of ' + total : 'No records') + '</div>' +
+      '<div class="inv-pages"><button class="btn btn-ghost btn-sm" data-action="page" data-page="' + (p - 1) + '"' + (p <= 1 ? ' disabled' : '') + '>‹ Prev</button>' +
+      parts.map((n) => n === '…' ? '<span class="text-muted">…</span>' : '<button class="btn btn-ghost btn-sm' + (n === p ? ' on' : '') + '" data-action="page" data-page="' + n + '">' + n + '</button>').join('') +
+      '<button class="btn btn-ghost btn-sm" data-action="page" data-page="' + (p + 1) + '"' + (p >= pages ? ' disabled' : '') + '>Next ›</button></div>' +
+      '<div>Rows per page <select id="pageSize">' + [10, 25, 50, 100].map((n) => '<option' + (n === state.pageSize ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div>';
+  }
+
+  /* ───────── export ───────── */
+  const COLS = ['Product Name', 'Product Code', 'Category', 'Brand', 'Processor', 'RAM', 'Storage', 'Grade', 'Price', 'Unit', 'Quantity'];
+  const exportRow = (p) => [p.model, p.code, p.category, p.brand, procPlain(p), has(p.ramCap) ? (p.ramCap + ' ' + (p.ramType || '')).trim() : '—', storPlain(p), p.grade, Number(p.price) || 0, p.unit || 'Pcs', Number(p.qty) || 0];
+  const stamp = () => new Date().toISOString().slice(0, 10);
+  function download(blob, name) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function exportExcel() {
+    const list = filtered();
+    if (!list.length) return toast('warning', 'Nothing to export', 'No products match the current filters.');
+    const total = list.reduce((s, p) => s + (Number(p.qty) || 0), 0);
+    const data = [COLS].concat(list.map(exportRow), [Array(9).fill('').concat(['Total quantity', total])]);
+    if (window.XLSX) {
+      const ws = XLSX.utils.aoa_to_sheet(data);
+      ws['!cols'] = [28, 18, 12, 12, 30, 12, 14, 8, 10, 8, 10].map((w) => ({ wch: w }));
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Inventory');
+      XLSX.writeFile(wb, 'inventory-' + stamp() + '.xlsx');
+      toast('success', 'Excel export ready', list.length + ' products exported.');
+    } else {
+      const csv = data.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+      download(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }), 'inventory-' + stamp() + '.csv');
+      toast('warning', 'Excel library unavailable', 'Downloaded as CSV instead (opens in Excel).');
+    }
+  }
+  function exportPDF() {
+    const list = filtered();
+    if (!list.length) return toast('warning', 'Nothing to export', 'No products match the current filters.');
+    const total = list.reduce((s, p) => s + (Number(p.qty) || 0), 0);
+    const body = list.map(exportRow).map((r) => { r[8] = money(r[8]); return r; });
+    if (window.jspdf && window.jspdf.jsPDF) {
+      const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+      if (typeof doc.autoTable === 'function') {
+        doc.setFontSize(16); doc.text('Inventory Report', 40, 40);
+        doc.setFontSize(9); doc.text('Generated ' + new Date().toLocaleString('en-US') + ' · ' + list.length + ' products', 40, 56);
+        doc.autoTable({
+          head: [COLS], body, foot: [Array(9).fill('').concat(['Total quantity', String(total)])], startY: 68,
+          styles: { fontSize: 8, cellPadding: 4 }, headStyles: { fillColor: [99, 102, 241] }, footStyles: { fillColor: [235, 236, 250], textColor: 30 }
+        });
+        doc.save('inventory-' + stamp() + '.pdf');
+        return toast('success', 'PDF export ready', list.length + ' products exported.');
+      }
+    }
+    // Fallback: printable document (use "Save as PDF")
+    const w = window.open('', '_blank');
+    if (!w) return toast('error', 'Pop-up blocked', 'Allow pop-ups to print/save the PDF, or check your connection so the PDF library can load.');
+    w.document.write('<html><head><title>Inventory Report</title><style>body{font:12px Arial;padding:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:5px 7px;text-align:left}th{background:#eef}</style></head><body><h2>Inventory Report</h2><table><thead><tr>' +
+      COLS.map((c) => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + body.map((r) => '<tr>' + r.map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table><p><strong>Total quantity: ' + total + '</strong></p></body></html>');
+    w.document.close(); w.focus(); w.print();
+    toast('warning', 'PDF library unavailable', 'Opened a print view — choose "Save as PDF".');
+  }
+
+  /* ───────── add / edit product ───────── */
+  const PKEYS = ['brand', 'model', 'code', 'category', 'grade', 'condition', 'procBrand', 'procType', 'procGen', 'procModel', 'ramCap', 'ramType', 'storType', 'storCap', 'gpu', 'screen', 'touch', 'battery', 'cosmetic', 'purchasePrice', 'price', 'qty', 'supplier', 'description'];
+  const pEl = (k) => $('#p_' + k);
+
+  function clearProductErrors() {
+    $$('#productForm [data-err]').forEach((e) => { e.textContent = ''; });
+    $$('#productForm .input.error').forEach((e) => e.classList.remove('error'));
+  }
+  function showProductErrors(errs) {
+    clearProductErrors();
+    let first = null;
+    Object.keys(errs).forEach((k) => {
+      const slot = $('#productForm [data-err="' + k + '"]'); if (slot) slot.textContent = errs[k];
+      const el = pEl(k); if (el) { el.classList.add('error'); if (!first) first = el; }
+    });
+    if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); first.focus({ preventScroll: true }); }
+  }
+  function updateSpecRequired() {
+    const acc = pEl('category').value === 'Accessories';
+    $$('#productForm [data-spec-req]').forEach((s) => { s.style.display = acc ? 'none' : ''; });
+    $$('#productForm [data-gen-req]').forEach((s) => { s.style.display = !acc && pEl('procBrand').value === 'Intel' ? '' : 'none'; });
+  }
+  function updatePriceNote() {
+    const buy = PF.num(pEl('purchasePrice').value), sell = PF.num(pEl('price').value);
+    $('#productFootNote').textContent = (!isNaN(buy) && !isNaN(sell) && sell < buy) ? '⚠ Selling price is below purchase price' : '';
+  }
+  function setImagePreview() { const el = $('#p_imgPreview'); el.src = state.imageData || placeholder({ brand: pEl('brand').value, category: pEl('category').value }); }
+
+  function openProductModal(id) {
+    state.editingId = id || null;
+    clearProductErrors();
+    const p = id ? state.products.find((x) => x.id === id) : null;
+    if (id && !p) return toast('error', 'Product not found', 'It may have been deleted.');
+    PKEYS.forEach((k) => {
+      const el = pEl(k); const v = p ? p[k] : '';
+      if (el.tagName === 'SELECT') setSelect(el, v == null ? '' : v); else el.value = v == null ? '' : v;
+    });
+    if (!p) { pEl('category').value = 'Laptop'; pEl('condition').value = 'Refurbished'; pEl('touch').value = 'No'; }
+    state.imageData = p ? (p.image || '') : '';
+    $('#p_image').value = '';
+    $('#productModalTitle').textContent = p ? 'Edit Product' : 'Add Product';
+    $('#saveProductBtn').textContent = p ? 'Save Changes' : 'Save Product';
+    updateSpecRequired(); updatePriceNote(); setImagePreview();
+    openModal('productModal');
+    setTimeout(() => pEl('brand').focus(), 50);
+  }
+  function readProductForm() {
+    const d = {}; PKEYS.forEach((k) => { d[k] = pEl(k).value.trim(); });
+    return d;
+  }
+  async function saveProduct() {
+    const raw = readProductForm();
+    const errs = PF.validateProduct(raw, state.products, state.editingId);
+    if (Object.keys(errs).length) { showProductErrors(errs); return toast('error', 'Please fix the highlighted fields'); }
+    const payload = Object.assign({}, raw, {
+      price: Number(raw.price), purchasePrice: Number(raw.purchasePrice), qty: parseInt(raw.qty, 10),
+      battery: has(raw.battery) ? Number(raw.battery) : '', unit: 'Pcs', image: state.imageData || ''
+    });
+    if (state.editingId) payload.id = state.editingId;
+    const btn = $('#saveProductBtn'); const label = btn.textContent;
+    btn.disabled = true; btn.innerHTML = '<span class="inv-spin"></span> Saving…';
+    try {
+      const saved = await PF.saveProduct(payload);
+      closeModal('productModal');
+      await refresh();
+      toast('success', state.editingId ? 'Product updated' : 'Product added', saved.brand + ' ' + saved.model);
+    } catch (e) { toast('error', 'Could not save product', e.message); }
+    finally { btn.disabled = false; btn.textContent = label; }
+  }
+  function handleImage(file) {
+    const slot = $('#productForm [data-err="image"]'); slot.textContent = '';
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { slot.textContent = 'Please choose an image file.'; return; }
+    if (file.size > 5 * 1024 * 1024) { slot.textContent = 'Image is larger than 5 MB.'; return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 240; const s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        state.imageData = c.toDataURL('image/jpeg', 0.82); setImagePreview();
+      };
+      img.onerror = () => { slot.textContent = 'That image could not be read.'; };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ───────── view / delete ───────── */
+  function openView(id) {
+    const p = state.products.find((x) => x.id === id); if (!p) return;
+    state.viewId = id;
+    $('#viewTitle').textContent = p.brand + ' ' + p.model;
+    $('#viewSub').textContent = p.code + ' · ' + p.category;
+    const kv = (k, v) => '<dt>' + esc(k) + '</dt><dd>' + (v === '' || v == null ? '—' : v) + '</dd>';
+    $('#viewBody').innerHTML = '<div class="inv-img-row" style="margin-bottom:16px;align-items:flex-start">' + thumb(p, 'inv-thumb-lg') +
+      '<div><div style="font-size:18px;font-weight:700" class="mono text-green">' + money(p.price) + '</div><div style="margin:6px 0">' + gradeBadge(p.grade) + ' ' + stockBadge(p.qty) + '</div>' +
+      '<div class="text-muted" style="font-size:12px">' + (Number(p.qty) || 0) + ' ' + esc(p.unit || 'Pcs') + ' in stock</div></div></div><dl class="inv-kv">' +
+      kv('Condition', esc(p.condition)) + kv('Laptop condition', esc(p.cosmetic)) +
+      kv('Processor', esc([p.procBrand, p.procType, has(p.procGen) ? PF.ordinal(p.procGen) + ' Gen' : '', p.procModel].filter(Boolean).join(' · '))) +
+      kv('Memory', esc([p.ramCap, p.ramType].filter(Boolean).join(' '))) + kv('Storage', esc(storPlain(p) === '—' ? '' : storPlain(p))) +
+      kv('Graphics', esc(p.gpu)) + kv('Screen', has(p.screen) ? esc(p.screen) + '"' : '') + kv('Touchscreen', esc(p.touch)) +
+      kv('Battery health', has(p.battery) ? esc(p.battery) + '%' : '') + kv('Purchase price', money(p.purchasePrice)) +
+      kv('Supplier', esc(p.supplier)) + kv('Units sold', esc(p.sold || 0)) + kv('Added', esc(fmtDate(p.createdAt))) + kv('Description', esc(p.description)) + '</dl>';
+    openModal('viewModal');
+  }
+  function openDelete(id) {
+    const p = state.products.find((x) => x.id === id); if (!p) return;
+    state.deleteId = id;
+    $('#deleteText').innerHTML = 'You are about to permanently delete <strong>' + esc(p.brand + ' ' + p.model) + '</strong> (<span class="mono">' + esc(p.code) + '</span>)' +
+      (Number(p.qty) > 0 ? ' and its <strong>' + p.qty + ' units</strong> of stock' : '') + '. This cannot be undone.';
+    openModal('deleteModal');
+  }
+  async function confirmDelete() {
+    const btn = $('#confirmDeleteBtn'); btn.disabled = true;
+    try {
+      const p = state.products.find((x) => x.id === state.deleteId);
+      await PF.deleteProduct(state.deleteId);
+      closeModal('deleteModal'); await refresh();
+      toast('success', 'Product deleted', p ? p.brand + ' ' + p.model : '');
+    } catch (e) { toast('error', 'Could not delete product', e.message); }
+    finally { btn.disabled = false; }
+  }
+
+  /* ───────── advanced search ───────── */
+  const sEl = (k) => $('#s_' + k);
+  function readSpecs() { const s = {}; PF.SPEC_KEYS.forEach((k) => { s[k] = sEl(k).value.trim(); }); return s; }
+  function updateSearchCount() {
+    const n = Object.keys(PF.activeSpecs(readSpecs())).length;
+    $('#searchCount').textContent = n ? n + ' field' + (n > 1 ? 's' : '') + ' selected' : 'No fields selected';
+  }
+  function clearSearchErrors() {
+    $('#searchFormError').style.display = 'none';
+    $$('#searchFormView [data-serr]').forEach((e) => { e.textContent = ''; });
+    $$('#searchFormView .input.error').forEach((e) => e.classList.remove('error'));
+  }
+  function showSearchView(which) {
+    $('#searchFormView').style.display = which === 'form' ? '' : 'none';
+    $('#searchResultsView').style.display = which === 'results' ? '' : 'none';
+    $('#searchTitle').textContent = which === 'form' ? 'Inventory Search' : 'Search Results';
+    $('#searchSub').textContent = which === 'form' ? 'Combine any fields to find an exact or closely matching refurbished product.' : 'Checked against your inventory and uploaded product files.';
+  }
+  function openSearchModal() { clearSearchErrors(); showSearchView('form'); updateSearchCount(); openModal('searchModal'); setTimeout(() => sEl('brand').focus(), 50); }
+  function resetSearch() { PF.SPEC_KEYS.forEach((k) => { sEl(k).value = ''; }); $('#s_includeFiles').checked = true; clearSearchErrors(); updateSearchCount(); }
+
+  async function runSearch() {
+    clearSearchErrors();
+    const specs = readSpecs(); const active = PF.activeSpecs(specs);
+    const errs = PF.validateSpecs(active);
+    if (!Object.keys(active).length) { $('#searchFormErrorText').textContent = 'Select or enter at least one search field.'; $('#searchFormError').style.display = 'flex'; return; }
+    if (Object.keys(errs).length) {
+      Object.keys(errs).forEach((k) => { const s = $('#searchFormView [data-serr="' + k + '"]'); if (s) s.textContent = errs[k]; sEl(k).classList.add('error'); });
+      return;
+    }
+    $('#searchLoading').classList.add('open'); $('#runSearchBtn').disabled = true;
+    try {
+      const [res] = await Promise.all([PF.search(specs, { includeFiles: $('#s_includeFiles').checked }), sleep(450)]);
+      state.lastSearch = res;
+      renderResults(res); showSearchView('results');
+      if (!res.available) showNotAvailable(res);
+    } catch (e) {
+      $('#searchFormErrorText').textContent = e.message || 'Search failed. Please try again.'; $('#searchFormError').style.display = 'flex';
+      toast('error', 'Search failed', e.message);
+    } finally { $('#searchLoading').classList.remove('open'); $('#runSearchBtn').disabled = false; }
+  }
+
+  const chips = (specs) => PF.describeSpecs(specs).map((s) => '<span class="tag a">' + esc(s.label) + ': ' + esc(s.value) + '</span>').join('');
+  const labelOf = (k) => { const f = PF.FIELDS.find((x) => x.key === k); return f ? f.label : k; };
+
+  function invHit(e, alt) {
+    const p = e.record;
+    const note = alt ? '<div class="inv-li-sub" style="color:var(--amber)">Differs: ' + esc(e.failed.map((k) => k === 'minQty' ? 'Only ' + (p.qty || 0) + ' in stock' : labelOf(k)).join(', ')) + '</div>' : '';
+    return '<div class="inv-hit">' + thumb(p) + '<div class="inv-li-main"><div class="inv-li-title">' + esc(p.brand + ' ' + p.model) + ' ' + gradeBadge(p.grade) + '</div>' +
+      '<div class="inv-li-sub"><span class="mono">' + esc(p.code) + '</span> · ' + esc(p.category) + '</div><div class="inv-cfgline">' + esc(cfgLine(p)) + '</div>' + note + '</div>' +
+      '<div class="inv-li-side"><div class="mono text-green">' + money(p.price) + '</div><div class="' + (stockLevel(p.qty) === 'ok' ? 'text-green' : 'text-rose') + '" style="font-size:12px;font-weight:700">' + (Number(p.qty) || 0) + ' pcs</div>' + stockBadge(p.qty) +
+      '<div style="margin-top:6px"><button class="btn btn-ghost btn-sm" data-action="view-from-search" data-id="' + esc(p.id) + '">View</button></div></div></div>';
+  }
+  function recordTags(r) {
+    const t = [];
+    if (r.procType) t.push(r.procType + (has(r.procGen) ? ' · ' + PF.ordinal(r.procGen) + ' Gen' : '') + (r.procModel ? ' · ' + r.procModel : ''));
+    if (r.ramCap) t.push('RAM ' + r.ramCap + (r.ramType ? ' ' + r.ramType : ''));
+    if (r.storCap) t.push(r.storCap + ' ' + (r.storType || ''));
+    if (r.grade) t.push('Grade ' + r.grade);
+    if (r.gpu) t.push(r.gpu);
+    if (has(r.screen)) t.push(r.screen + '"');
+    if (has(r.battery)) t.push('Battery ' + r.battery + '%');
+    if (has(r.qty)) t.push('Qty in file: ' + r.qty);
+    if (has(r.price)) t.push('Price in file: ' + money(r.price));
+    return t.map((x) => '<span class="tag">' + esc(x.trim()) + '</span>').join('');
+  }
+  function fileHit(e, i) {
+    const r = e.record;
+    const unknown = e.unknown.length ? '<div class="inv-note">Not stated in file (not verified): ' + esc(e.unknown.map(labelOf).join(', ')) + '</div>' : '';
+    const inferred = (r.inferred || []).length ? '<div class="inv-note">Generation was inferred from the CPU model number.</div>' : '';
+    return '<div class="inv-hit file"><span class="material-icons" style="color:var(--amber);font-size:28px">description</span>' +
+      '<div class="inv-li-main"><span class="badge badge-warning">Available in Uploaded Files – Not Yet Added to Inventory</span>' +
+      '<div class="inv-li-title" style="white-space:normal;margin-top:6px">' + esc((r.brand ? r.brand + ' ' : '') + stripBrandSafe(r)) + '</div>' +
+      '<div class="inv-li-sub">File: <strong>' + esc(r.fileName) + '</strong>' + (r.sheet ? ' · Sheet: ' + esc(r.sheet) : '') + ' · Row ' + esc(r.rowNumber) + '</div>' +
+      '<div class="inv-hit-specs">' + recordTags(r) + '</div>' + unknown + inferred + '</div>' +
+      '<button class="btn btn-warning btn-sm" data-action="req-from-file" data-idx="' + i + '"><span class="material-icons">add_to_queue</span>Add to Requirement Request</button></div>';
+  }
+  const stripBrandSafe = (r) => PF.stripBrand(r.model || '', r.brand || '');
+
+  function renderResults(res) {
+    const inv = res.inventory.exact, fl = res.files.exact;
+    let h = '<div style="margin-bottom:16px"><div class="tag-cloud">' + chips(res.specs) + '</div></div>';
+    if (res.includeFiles && !res.filesIndexed) {
+      h += '<div class="inv-banner info"><span class="material-icons">info</span><div>No uploaded product files are indexed, so only inventory was searched. <button class="inv-link" data-action="open-files">Upload product files</button> to include them.</div></div>';
+    } else if (res.includeFiles) {
+      h += '<div class="inv-banner info"><span class="material-icons">description</span><div>Searched <strong>' + res.fileRecordCount + '</strong> product record(s) across <strong>' + res.filesIndexed + '</strong> uploaded file(s)' +
+        (res.files.alreadyStocked ? ' · ' + res.files.alreadyStocked + ' matching file record(s) are already in inventory.' : '.') + '</div></div>';
+    }
+    h += '<div class="inv-res-sec"><div class="inv-res-title"><span class="material-icons text-green">inventory_2</span>Inventory matches <span class="badge ' + (inv.length ? 'badge-success' : 'badge-neutral') + '">' + inv.length + '</span>' +
+      (res.inventory.inStockCount ? '<span class="text-muted" style="font-weight:500;font-size:12px">· ' + res.inventory.totalQty + ' pcs available</span>' : '') + '</div>' +
+      (inv.length ? inv.map((e) => invHit(e)).join('') : '<div class="inv-card-empty" style="border:1px dashed var(--divider);border-radius:var(--radius-sm)">No inventory product matches every selected specification.</div>') + '</div>';
+    if (res.includeFiles) {
+      h += '<div class="inv-res-sec"><div class="inv-res-title"><span class="material-icons text-amber">description</span>Uploaded file matches <span class="badge ' + (fl.length ? 'badge-warning' : 'badge-neutral') + '">' + fl.length + '</span></div>' +
+        (fl.length ? fl.map((e, i) => fileHit(e, i)).join('') : '<div class="inv-card-empty" style="border:1px dashed var(--divider);border-radius:var(--radius-sm)">' + (res.filesIndexed ? 'No product record in your uploaded files matches.' : 'Nothing to search — no files uploaded.') + '</div>') + '</div>';
+    }
+    if (res.alternatives.length) {
+      h += '<div class="inv-res-sec"><div class="inv-res-title"><span class="material-icons text-accent">alt_route</span>Closest alternatives <span class="badge badge-purple">' + res.alternatives.length + '</span></div>' +
+        res.alternatives.map((e) => e.kind === 'inventory' ? invHit(e, true) :
+          '<div class="inv-hit file"><span class="material-icons" style="color:var(--amber);font-size:28px">description</span><div class="inv-li-main"><div class="inv-li-title">' + esc((e.record.brand ? e.record.brand + ' ' : '') + stripBrandSafe(e.record)) + '</div><div class="inv-li-sub">File: <strong>' + esc(e.record.fileName) + '</strong> · Row ' + esc(e.record.rowNumber) + '</div><div class="inv-li-sub" style="color:var(--amber)">Differs: ' + esc(e.failed.map(labelOf).join(', ')) + '</div><div class="inv-hit-specs">' + recordTags(e.record) + '</div></div></div>').join('') + '</div>';
+    }
+    $('#searchResults').innerHTML = h;
+    $('#showInTableBtn').style.display = inv.length ? '' : 'none';
+  }
+
+  function showNotAvailable(res) {
+    $('#notAvailSpecs').innerHTML = chips(res.specs);
+    $('#notAvailFiles').textContent = res.includeFiles
+      ? (res.filesIndexed ? 'Checked inventory and ' + res.fileRecordCount + ' record(s) in ' + res.filesIndexed + ' uploaded file(s).' : 'Checked inventory. No uploaded product files are indexed.')
+      : 'Checked inventory only (uploaded files excluded).';
+    openModal('notAvailModal');
+  }
+
+  /* ───────── requirement request ───────── */
+  const RECORD_SPEC_KEYS = ['brand', 'category', 'grade', 'condition', 'procBrand', 'procType', 'procGen', 'procModel', 'ramCap', 'ramType', 'storType', 'storCap', 'gpu', 'screen', 'touch', 'cosmetic'];
+  function specsFromRecord(r) {
+    const s = {};
+    RECORD_SPEC_KEYS.forEach((k) => { if (has(r[k])) s[k] = String(r[k]); });
+    if (has(r.model)) s.model = stripBrandSafe(r) || r.model;
+    return s;
+  }
+  function openRequirement(opts) {
+    state.pendingReq = opts;
+    $('#reqSpecs').innerHTML = chips(opts.specs);
+    const src = $('#reqSource');
+    if (opts.source && opts.source.type === 'uploaded-file') {
+      src.style.display = 'flex';
+      src.innerHTML = '<span class="material-icons">description</span><div>Source file: <strong>' + esc(opts.source.fileName) + '</strong>' + (opts.source.sheet ? ' · Sheet ' + esc(opts.source.sheet) : '') + ' · Row ' + esc(opts.source.rowNumber) + '. This reference is saved with the request.</div>';
+    } else src.style.display = 'none';
+    $('#req_qty').value = has(opts.specs.minQty) ? Math.max(1, parseInt(opts.specs.minQty, 10) || 1) : 1;
+    $('#req_notes').value = ''; $('#req_qty').classList.remove('error'); $('#req_qty_err').textContent = '';
+    $('#reqFormView').style.display = ''; $('#reqSuccessView').style.display = 'none';
+    openModal('requirementModal');
+    setTimeout(() => $('#req_qty').select(), 50);
+  }
+  async function submitRequirement() {
+    const r = state.pendingReq; if (!r) return;
+    const qty = Number($('#req_qty').value);
+    if (!Number.isInteger(qty) || qty < 1) { $('#req_qty').classList.add('error'); $('#req_qty_err').textContent = 'Enter a whole number of 1 or more.'; return; }
+    const notes = $('#req_notes').value;
+    const btn = $('#submitReqBtn'); btn.disabled = true; btn.innerHTML = '<span class="inv-spin"></span> Saving…';
+    try {
+      const res = await PF.createRequirement({ specs: r.specs, quantity: qty, notes, source: r.source, matchedRecord: r.matched });
+      if (res.status === 'duplicate') {
+        state.dup = { existing: res.existing, qty, notes };
+        const e = res.existing;
+        $('#dupText').innerHTML = 'A requirement with the same specifications is already open: <strong class="mono">' + esc(e.id) + '</strong> (quantity ' + esc(e.quantity) + ', status ' + esc(e.status) + ', created ' + esc(fmtDate(e.createdAt)) + ').<br><br>No duplicate will be created. You can add <strong>+' + qty + '</strong> to its quantity (→ ' + (Number(e.quantity) + qty) + ')' + (notes.trim() ? ' and append your notes' : '') + ' instead.';
+        openModal('dupModal');
+      } else {
+        const req = res.requirement;
+        $('#reqNewId').textContent = req.id;
+        $('#reqSuccessNote').textContent = req.source && req.source.fileName ? 'Source file reference (' + req.source.fileName + ') was kept.' : '';
+        $('#reqFormView').style.display = 'none'; $('#reqSuccessView').style.display = '';
+        state.requirements = await PF.listRequirements(); $('#reqCount').textContent = state.requirements.length;
+        toast('success', 'Requirement request created', req.id + ' · qty ' + req.quantity);
+      }
+    } catch (e) { toast('error', 'Could not create requirement', e.message); }
+    finally { btn.disabled = false; btn.textContent = 'Create Requirement Request'; }
+  }
+  async function updateExisting() {
+    const d = state.dup; if (!d) return;
+    const btn = $('#dupUpdateBtn'); btn.disabled = true;
+    try {
+      const upd = await PF.updateRequirement(d.existing.id, { addQuantity: d.qty, notes: d.notes });
+      closeModal('dupModal'); closeModal('requirementModal');
+      state.requirements = await PF.listRequirements(); $('#reqCount').textContent = state.requirements.length;
+      toast('success', 'Requirement updated', upd.id + ' now needs ' + upd.quantity + ' pcs');
+    } catch (e) { toast('error', 'Could not update requirement', e.message); }
+    finally { btn.disabled = false; }
+  }
+  async function openRequests() {
+    state.requirements = await PF.listRequirements(); $('#reqCount').textContent = state.requirements.length;
+    const L = state.requirements;
+    $('#requestsBody').innerHTML = L.length ?
+      '<div class="table-scroll" style="max-height:420px"><table class="data-table"><thead><tr><th>ID</th><th>Requirement</th><th>Qty</th><th>Source</th><th>Status</th><th>Created</th></tr></thead><tbody>' +
+      L.map((r) => '<tr><td class="mono">' + esc(r.id) + '</td><td><div class="tag-cloud">' + chips(r.specs || {}) + '</div>' + (r.notes ? '<div class="inv-note">' + esc(r.notes) + '</div>' : '') + '</td><td class="mono">' + esc(r.quantity) + '</td><td>' +
+        (r.source && r.source.fileName ? '<span class="badge badge-warning">File</span><div class="inv-sub">' + esc(r.source.fileName) + ' · row ' + esc(r.source.rowNumber) + '</div>' : '<span class="badge badge-neutral">Inventory search</span>') + '</td><td><span class="badge badge-info">' + esc(r.status) + '</span></td><td>' + esc(fmtDate(r.createdAt)) + '</td></tr>').join('') +
+      '</tbody></table></div>' :
+      '<div class="empty"><div class="empty-ico">📝</div><div class="empty-title">No requirement requests yet</div><div class="empty-desc">When a searched product is unavailable, you can send it here as a requirement.</div></div>';
+    openModal('requestsModal');
+  }
+
+  /* ───────── uploaded files ───────── */
+  function flattenRow(o) {
+    const out = {};
+    Object.keys(o || {}).forEach((k) => {
+      const v = o[k];
+      if (v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach((k2) => { out[k2] = v[k2]; });
+      else out[k] = Array.isArray(v) ? v.join(' ') : v;
+    });
+    return out;
+  }
+  async function importFile(file) {
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['csv', 'tsv', 'xlsx', 'xls', 'json'].includes(ext)) throw new Error('Unsupported file type ".' + ext + '". Supported: CSV, TSV, XLSX, XLS, JSON. PDFs and images need an extraction service.');
+    if (file.size > 10 * 1024 * 1024) throw new Error('File is larger than 10 MB.');
+    const parts = [];
+    if (ext === 'csv' || ext === 'tsv') {
+      const text = await file.text();
+      parts.push(PF.parseMatrix(PF.parseCSV(text, ext === 'tsv' ? '\t' : undefined), { sheet: '' }));
+    } else if (ext === 'json') {
+      let data; try { data = JSON.parse(await file.text()); } catch (e) { throw new Error('That JSON file is not valid.'); }
+      const rows = Array.isArray(data) ? data : (data.products || data.items || data.records || []);
+      if (!Array.isArray(rows) || !rows.length) throw new Error('JSON must be an array of product objects (or {"products":[…]}).');
+      parts.push(PF.parseRows(rows.map(flattenRow), { firstRow: 1 }));
+    } else {
+      if (!window.XLSX) throw new Error('The Excel reader could not load (it needs internet access to the XLSX library). Save the sheet as CSV and upload that instead.');
+      const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+      wb.SheetNames.forEach((n) => {
+        const m = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: false, defval: '' });
+        parts.push(PF.parseMatrix(m, { sheet: n }));
+      });
+    }
+    const records = [], mapped = {}, unmapped = new Set();
+    parts.forEach((p) => { records.push(...p.records); p.mapped.forEach((m) => { mapped[m.field] = m.header; }); p.unmapped.forEach((u) => unmapped.add(u)); });
+    if (!records.length) throw new Error('No product rows were recognised. Make sure the file has a header row with columns such as Brand, Model, Processor/CPU, RAM, Storage, Grade, Qty, Price.');
+    const old = state.files.find((f) => f.name === file.name);
+    if (old) await PF.removeUploadedFile(old.id);
+    await PF.addUploadedFile({ name: file.name, format: ext, size: file.size, records, mapped: Object.keys(mapped).map((f) => ({ field: f, header: mapped[f] })), unmapped: Array.from(unmapped).slice(0, 30) });
+    return records.length;
+  }
+  async function handleFiles(fileList) {
+    for (const f of Array.from(fileList)) {
+      try { const n = await importFile(f); toast('success', 'File indexed', f.name + ': ' + n + ' product record(s) found.'); }
+      catch (e) { toast('error', 'Could not import ' + f.name, e.message); }
+    }
+    state.files = await PF.listUploadedFiles(); $('#fileCount').textContent = state.files.length; renderFiles();
+  }
+  function renderFiles() {
+    const L = state.files;
+    $('#filesList').innerHTML = L.length ? L.map((f) => {
+      const mappedLabels = (f.mapped || []).filter((m) => !['text', 'proc', 'ram', 'storage'].includes(m.field)).map((m) => '<span class="tag">' + esc(labelOf(m.field)) + ' ← ' + esc(m.header) + '</span>').join('');
+      return '<div class="inv-file"><span class="material-icons f">description</span><div class="inv-li-main"><div class="inv-li-title" style="white-space:normal">' + esc(f.name) + ' <span class="badge badge-neutral">' + esc((f.format || '').toUpperCase()) + '</span></div>' +
+        '<div class="inv-li-sub">' + (f.records || []).length + ' product records · ' + esc(fmtDate(f.uploadedAt)) + (f.size ? ' · ' + Math.round(f.size / 1024) + ' KB' : '') + '</div>' +
+        (mappedLabels ? '<div class="inv-hit-specs">' + mappedLabels + '</div>' : '') +
+        ((f.unmapped || []).length ? '<div class="inv-note">Ignored columns: ' + esc(f.unmapped.slice(0, 8).join(', ')) + (f.unmapped.length > 8 ? '…' : '') + '</div>' : '') + '</div>' +
+        '<button class="btn btn-danger btn-sm" data-action="remove-file" data-id="' + esc(f.id) + '">Remove</button></div>';
+    }).join('') : '<div class="inv-card-empty">No files uploaded yet.</div>';
+  }
+
+  /* ───────── events ───────── */
+  function onAction(action, el) {
+    const id = el.dataset.id;
+    switch (action) {
+      case 'sq-remove': {
+        let srcs = []; try { srcs = JSON.parse(el.dataset.src || '[]'); } catch (e) { srcs = []; }
+        const inp = $('#invSearch'); let v = inp.value;
+        srcs.forEach((s) => { const i = v.toLowerCase().indexOf(String(s).toLowerCase()); if (i >= 0) v = v.slice(0, i) + ' ' + v.slice(i + String(s).length); });
+        v = v.replace(/\s{2,}/g, ' ').trim(); inp.value = v; state.q = v; state.page = 1; renderTable(); break;
+      }
+      case 'add-product': openProductModal(); break;
+      case 'edit': openProductModal(id); break;
+      case 'edit-from-view': closeModal('viewModal'); openProductModal(state.viewId); break;
+      case 'view': openView(id); break;
+      case 'delete': openDelete(id); break;
+      case 'confirm-delete': confirmDelete(); break;
+      case 'save-product': saveProduct(); break;
+      case 'pick-image': $('#p_image').click(); break;
+      case 'remove-image': state.imageData = ''; $('#p_image').value = ''; setImagePreview(); break;
+      case 'page': state.page = Math.max(1, parseInt(el.dataset.page, 10) || 1); renderTable(); break;
+      case 'toggle-filter': $('#invFilterBar').classList.toggle('open'); break;
+      case 'clear-filters': state.f = { category: '', brand: '', grade: '', stock: '' }; state.q = ''; $('#invSearch').value = ''; ['category', 'brand', 'grade', 'stock'].forEach((k) => { $('#f_' + k).value = ''; }); state.page = 1; renderTable(); break;
+      case 'clear-applied': state.applied = null; state.page = 1; renderTable(); break;
+      case 'view-low-stock':
+        state.f.stock = 'attention'; $('#f_stock').value = 'attention'; $('#invFilterBar').classList.add('open'); state.page = 1; renderTable();
+        $('#invTableCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
+      case 'export-xlsx': exportExcel(); break;
+      case 'export-pdf': exportPDF(); break;
+      case 'open-search': openSearchModal(); break;
+      case 'reset-search': resetSearch(); break;
+      case 'run-search': runSearch(); break;
+      case 'back-to-search': showSearchView('form'); break;
+      case 'show-in-table': {
+        const r = state.lastSearch; if (!r) break;
+        state.applied = { ids: new Set(r.inventory.exact.map((e) => e.record.id)), specs: r.specs };
+        state.page = 1; closeModal('searchModal'); renderTable(); $('#invTableCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
+      }
+      case 'view-from-search': openView(id); break;
+      case 'req-from-search': if (state.lastSearch) openRequirement({ specs: state.lastSearch.specs, source: { type: 'inventory-search' } }); break;
+      case 'req-from-file': {
+        const e = state.lastSearch && state.lastSearch.files.exact[parseInt(el.dataset.idx, 10)]; if (!e) break;
+        const r = e.record;
+        const snap = Object.assign({}, r); delete snap.raw;
+        openRequirement({
+          specs: PF.activeSpecs(Object.assign({}, specsFromRecord(r), state.lastSearch.specs)),
+          source: { type: 'uploaded-file', fileId: r.fileId, fileName: r.fileName, sheet: r.sheet || '', recordId: r.id, rowNumber: r.rowNumber },
+          matched: snap
+        });
+        break;
+      }
+      case 'notavail-add': closeModal('notAvailModal'); if (state.lastSearch) openRequirement({ specs: state.lastSearch.specs, source: { type: 'inventory-search' } }); break;
+      case 'notavail-cancel': closeModal('notAvailModal'); break;
+      case 'submit-req': submitRequirement(); break;
+      case 'update-existing-req': updateExisting(); break;
+      case 'open-requests': openRequests(); break;
+      case 'open-files': renderFiles(); openModal('filesModal'); break;
+      case 'remove-file':
+        PF.removeUploadedFile(id).then(async () => { state.files = await PF.listUploadedFiles(); $('#fileCount').textContent = state.files.length; renderFiles(); toast('info', 'File removed from search index'); })
+          .catch((e) => toast('error', 'Could not remove file', e.message));
+        break;
+      default: break;
+    }
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', (e) => {
+      const close = e.target.closest('[data-close]');
+      if (close) { closeModal(close.dataset.close); return; }
+      const a = e.target.closest('[data-action]');
+      if (a && !a.disabled) { onAction(a.dataset.action, a); return; }
+      if (e.target.classList && e.target.classList.contains('modal-overlay') && !e.target.dataset.static) e.target.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { const m = topOpenModal(); if (m) m.classList.remove('open'); }
+      if (e.key === 'Enter' && e.target.closest('#searchFormView') && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); runSearch(); }
+      if (e.key === 'Enter' && e.target.id === 'req_qty') { e.preventDefault(); submitRequirement(); }
+    });
+    let t;
+    $('#invSearch').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; state.page = 1; renderTable(); }, 150); });
+    ['category', 'brand', 'grade', 'stock'].forEach((k) => $('#f_' + k).addEventListener('change', (e) => { state.f[k] = e.target.value; state.page = 1; renderTable(); }));
+    document.addEventListener('change', (e) => { if (e.target.id === 'pageSize') { state.pageSize = parseInt(e.target.value, 10); state.page = 1; renderTable(); } });
+    $('#searchFormView').addEventListener('input', () => { updateSearchCount(); clearSearchErrors(); });
+    $('#searchFormView').addEventListener('change', updateSearchCount);
+    $('#productForm').addEventListener('submit', (e) => e.preventDefault());
+    $('#productForm').addEventListener('input', (e) => {
+      if (e.target.classList.contains('error')) { e.target.classList.remove('error'); const s = $('#productForm [data-err="' + e.target.id.replace('p_', '') + '"]'); if (s) s.textContent = ''; }
+      if (e.target.id === 'p_purchasePrice' || e.target.id === 'p_price') updatePriceNote();
+    });
+    pEl('category').addEventListener('change', () => { updateSpecRequired(); setImagePreview(); });
+    pEl('procBrand').addEventListener('change', updateSpecRequired);
+    pEl('brand').addEventListener('change', () => { if (!state.imageData) setImagePreview(); });
+    $('#p_image').addEventListener('change', (e) => handleImage(e.target.files[0]));
+    $('#req_qty').addEventListener('input', () => { $('#req_qty').classList.remove('error'); $('#req_qty_err').textContent = ''; });
+
+    const drop = $('#fileDrop'), input = $('#fileInput');
+    drop.addEventListener('click', () => input.click());
+    drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+    input.addEventListener('change', () => { if (input.files.length) handleFiles(input.files); input.value = ''; });
+    ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('drag'); }));
+    ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('drag'); }));
+    drop.addEventListener('drop', (e) => { if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files); });
+  }
+
+  /* ───────── init ───────── */
+  async function init() {
+    $('#todayChip').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    if (typeof window.loadSettings === 'function') { try { window.loadSettings(); } catch (e) { /* shared settings are optional here */ } }
+    $('#f_stock').innerHTML = '<option value="">All stock levels</option><option value="attention">Needs attention (low + out)</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="ok">Healthy stock</option>';
+    // Phones: start with the shell's existing collapsed sidebar so the content gets the width (user can still expand it)
+    if (window.matchMedia && window.matchMedia('(max-width:760px)').matches) $('#sidebar').classList.add('collapsed');
+    populateStaticSelects();
+    bindEvents();
+    try { await refresh(); }
+    catch (e) { toast('error', 'Could not load inventory', e.message); renderAll(); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ProcureFlow — UI Kit & Component Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+	
+<style>
+/* ════════════════════════════════════════════════════════════════
+   PROCUREFLOW UI KIT — Complete Design Token System + Components
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── Design Tokens ── */
+:root{
+  --accent:#6366f1;--accent-2:#818cf8;--accent-3:#a5b4fc;
+  --accent-dim:rgba(99,102,241,.15);--accent-glow:rgba(99,102,241,.4);
+  --green:#22d3a5;--green-dim:rgba(34,211,165,.15);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,.15);
+  --rose:#f43f5e;--rose-dim:rgba(244,63,94,.15);
+  --sky:#38bdf8;--sky-dim:rgba(56,189,248,.15);
+  --violet:#8b5cf6;--violet-dim:rgba(139,92,246,.15);
+  --radius:14px;--radius-sm:8px;
+  --trans:all 0.22s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0c0e18;--bg-2:#111320;--bg-3:#181b2e;--bg-4:#1e2138;
+  --card:#141728;--card-border:rgba(99,102,241,.12);
+  --text:#e8eaf6;--text-2:#9ea3c0;--text-3:#636788;
+  --divider:rgba(99,102,241,.1);--input-bg:#1a1d32;
+  --shadow:0 8px 32px rgba(0,0,0,.4);
+  --topbar-bg:rgba(14,16,34,.92);
+}
+[data-theme="light"]{
+  --bg:#f0f1f8;--bg-2:#e8eaf5;--bg-3:#dde0f0;--bg-4:#d4d8ec;
+  --card:#ffffff;--card-border:rgba(99,102,241,.15);
+  --text:#1a1c2e;--text-2:#4a4f72;--text-3:#8a8fa8;
+  --divider:rgba(99,102,241,.12);--input-bg:#f0f1f8;
+  --shadow:0 4px 24px rgba(99,102,241,.1);
+  --topbar-bg:rgba(255,255,255,.95);
+}
+
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;transition:var(--trans);}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--divider);border-radius:10px;}
+
+/* ── Top navigation bar ── */
+.kit-topbar{position:sticky;top:0;z-index:200;background:var(--topbar-bg);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--divider);
+  display:flex;align-items:center;gap:16px;padding:0 32px;height:60px;}
+.kit-logo{font-size:16px;font-weight:700;letter-spacing:-.3px;}
+.kit-logo span{color:var(--accent-2);}
+.kit-nav{display:flex;gap:4px;overflow-x:auto;}
+.kit-nav a{padding:6px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;
+  color:var(--text-2);text-decoration:none;white-space:nowrap;transition:var(--trans);}
+.kit-nav a:hover{background:var(--accent-dim);color:var(--accent-2);}
+.kit-nav a.active{background:var(--accent-dim);color:var(--accent-2);}
+.kit-topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+#theme-toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--divider);
+  background:var(--card);color:var(--text-2);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;transition:var(--trans);}
+#theme-toggle:hover{background:var(--accent-dim);border-color:var(--accent);}
+
+/* ── Page wrapper ── */
+.kit-page{max-width:1280px;margin:0 auto;padding:40px 32px 80px;}
+
+/* ── Section headers ── */
+.kit-section{margin-bottom:56px;}
+.kit-section-title{font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--accent-2);margin-bottom:6px;}
+.kit-section-heading{font-size:26px;font-weight:700;letter-spacing:-.5px;margin-bottom:6px;}
+.kit-section-desc{font-size:13px;color:var(--text-2);margin-bottom:28px;max-width:640px;line-height:1.6;}
+.kit-divider{border:none;border-top:1px solid var(--divider);margin:48px 0;}
+
+/* ── Component card (demo container) ── */
+.demo-card{background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:16px;}
+.demo-card-label{padding:12px 18px;border-bottom:1px solid var(--divider);
+  font-size:10px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--text-3);display:flex;align-items:center;gap:8px;}
+.demo-card-label code{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent-3);
+  background:var(--accent-dim);padding:2px 6px;border-radius:4px;}
+.demo-body{padding:24px;}
+.demo-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+
+/* ── 1. COLOUR PALETTE ── */
+.palette-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;}
+.swatch{border-radius:var(--radius-sm);height:64px;display:flex;align-items:flex-end;
+  padding:8px;font-size:10px;font-family:'DM Mono',monospace;font-weight:500;
+  color:rgba(255,255,255,.85);transition:transform .2s;}
+.swatch:hover{transform:scale(1.06);}
+
+/* ── 2. TYPOGRAPHY ── */
+.type-row{display:grid;grid-template-columns:120px 1fr;align-items:baseline;
+  gap:12px;padding:12px 0;border-bottom:1px solid var(--divider);}
+.type-row:last-child{border-bottom:none;}
+.type-meta{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-3);}
+.type-s1{font-size:32px;font-weight:700;letter-spacing:-.8px;}
+.type-s2{font-size:24px;font-weight:700;letter-spacing:-.5px;}
+.type-s3{font-size:20px;font-weight:600;letter-spacing:-.3px;}
+.type-s4{font-size:16px;font-weight:600;}
+.type-s5{font-size:14px;font-weight:500;}
+.type-s6{font-size:13px;color:var(--text-2);}
+.type-s7{font-size:12px;color:var(--text-3);}
+.type-s8{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--text-3);}
+.type-s9{font-family:'DM Mono',monospace;font-size:13px;}
+.type-s10{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent-2);}
+
+/* ── 3. BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;
+  border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:600;cursor:pointer;transition:var(--trans);border:none;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#5558e8;box-shadow:0 4px 16px var(--accent-glow);}
+.btn-secondary{background:var(--bg-3);color:var(--text);border:1px solid var(--divider);}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent-2);}
+.btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--divider);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-2);background:var(--accent-dim);}
+.btn-success{background:var(--green-dim);color:var(--green);border:1px solid rgba(34,211,165,.3);}
+.btn-success:hover{background:rgba(34,211,165,.25);}
+.btn-warning{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,.3);}
+.btn-danger{background:var(--rose-dim);color:var(--rose);border:1px solid rgba(244,63,94,.3);}
+.btn-danger:hover{background:rgba(244,63,94,.25);}
+.btn-icon{width:36px;height:36px;padding:0;justify-content:center;border-radius:var(--radius-sm);}
+.btn-lg{padding:12px 24px;font-size:15px;}
+.btn-sm{padding:5px 12px;font-size:11px;}
+.btn-xs{padding:3px 8px;font-size:10px;border-radius:5px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* ── 4. BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+.badge-success{background:var(--green-dim);color:var(--green);}
+.badge-warning{background:var(--amber-dim);color:var(--amber);}
+.badge-danger{background:var(--rose-dim);color:var(--rose);}
+.badge-info{background:var(--sky-dim);color:var(--sky);}
+.badge-purple{background:var(--accent-dim);color:var(--accent-2);}
+.badge-neutral{background:var(--bg-3);color:var(--text-2);}
+.badge-violet{background:var(--violet-dim);color:var(--violet);}
+.badge-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;}
+
+/* ── 5. FORM INPUTS ── */
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.form-label{font-size:12px;font-weight:600;color:var(--text-2);}
+.form-hint{font-size:11px;color:var(--text-3);margin-top:2px;}
+.form-error{font-size:11px;color:var(--rose);margin-top:2px;}
+.input{background:var(--input-bg);border:1px solid var(--divider);
+  border-radius:var(--radius-sm);padding:9px 13px;width:100%;
+  font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);
+  outline:none;transition:var(--trans);}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);}
+.input::placeholder{color:var(--text-3);}
+.input.error{border-color:var(--rose);box-shadow:0 0 0 3px var(--rose-dim);}
+.input.success{border-color:var(--green);}
+.input-icon-wrap{position:relative;}
+.input-icon-wrap .input{padding-left:36px;}
+.input-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  color:var(--text-3);font-size:15px;pointer-events:none;}
+.input-group{display:flex;}
+.input-group .input{border-radius:var(--radius-sm) 0 0 var(--radius-sm);}
+.input-group .btn{border-radius:0 var(--radius-sm) var(--radius-sm) 0;}
+textarea.input{resize:vertical;min-height:90px;line-height:1.5;}
+select.input{cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23636788' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.checkbox-wrap,.radio-wrap{display:flex;align-items:center;gap:8px;cursor:pointer;
+  font-size:13px;color:var(--text-2);user-select:none;}
+.checkbox-wrap input,.radio-wrap input{width:16px;height:16px;cursor:pointer;accent-color:var(--accent);}
+.toggle-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.toggle{position:relative;width:40px;height:22px;}
+.toggle input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;inset:0;background:var(--bg-3);
+  border-radius:22px;transition:var(--trans);border:1px solid var(--divider);}
+.toggle-slider::before{content:'';position:absolute;width:16px;height:16px;border-radius:50%;
+  background:#fff;left:2px;top:2px;transition:var(--trans);box-shadow:0 1px 4px rgba(0,0,0,.3);}
+.toggle input:checked + .toggle-slider{background:var(--accent);border-color:var(--accent);}
+.toggle input:checked + .toggle-slider::before{transform:translateX(18px);}
+
+/* ── 6. KPI CARDS ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.kpi-card{background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:18px 20px;transition:var(--trans);
+  cursor:default;position:relative;overflow:hidden;}
+.kpi-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  border-radius:var(--radius) var(--radius) 0 0;}
+.kpi-card.c-accent::after{background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+.kpi-card.c-green::after{background:linear-gradient(90deg,#10b981,var(--green));}
+.kpi-card.c-amber::after{background:linear-gradient(90deg,var(--amber),#fbbf24);}
+.kpi-card.c-rose::after{background:linear-gradient(90deg,var(--rose),#fb7185);}
+.kpi-card.c-sky::after{background:linear-gradient(90deg,#0ea5e9,var(--sky));}
+.kpi-card.c-violet::after{background:linear-gradient(90deg,#8b5cf6,#a78bfa);}
+.kpi-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow);}
+.kpi-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;}
+.kpi-icon{width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;}
+.kpi-value{font-size:26px;font-weight:700;letter-spacing:-.6px;font-family:'DM Mono',monospace;line-height:1;}
+.kpi-label{font-size:12px;color:var(--text-2);margin-top:4px;font-weight:500;}
+.kpi-sub{font-size:11px;color:var(--text-3);margin-top:8px;}
+.kpi-badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;
+  display:inline-flex;align-items:center;gap:4px;}
+.badge-up{background:var(--green-dim);color:var(--green);}
+.badge-down{background:var(--rose-dim);color:var(--rose);}
+
+/* ── 7. DATA TABLE ── */
+.table-card{background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);overflow:hidden;}
+.table-card-header{padding:14px 20px;border-bottom:1px solid var(--divider);
+  display:flex;align-items:center;justify-content:space-between;}
+.table-card-header h3{font-size:14px;font-weight:600;}
+.table-scroll{overflow-x:auto;}
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{text-align:left;padding:10px 16px;font-size:10px;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;letter-spacing:1px;
+  border-bottom:1px solid var(--divider);}
+.data-table td{padding:12px 16px;font-size:13px;
+  border-bottom:1px solid var(--divider);color:var(--text-2);}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tbody tr:hover td{background:var(--bg-3);}
+.data-table .mono{font-family:'DM Mono',monospace;font-size:12px;}
+
+/* ── 8. PROGRESS BARS ── */
+.progress-bar{background:var(--bg-3);border-radius:99px;height:8px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:99px;transition:width .6s ease;}
+.pf-accent{background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+.pf-green{background:linear-gradient(90deg,#10b981,var(--green));}
+.pf-amber{background:linear-gradient(90deg,var(--amber),#fbbf24);}
+.pf-rose{background:linear-gradient(90deg,var(--rose),#fb7185);}
+.pf-sky{background:linear-gradient(90deg,#0ea5e9,var(--sky));}
+.pf-violet{background:linear-gradient(90deg,#8b5cf6,#a78bfa);}
+.progress-wrap{margin-bottom:14px;}
+.progress-label{display:flex;justify-content:space-between;margin-bottom:6px;
+  font-size:12px;color:var(--text-2);}
+.progress-label span:last-child{font-family:'DM Mono',monospace;font-weight:600;}
+
+/* ── 9. ACCORDIONS ── */
+.accordion{border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;}
+.accordion-item{border-bottom:1px solid var(--divider);}
+.accordion-item:last-child{border-bottom:none;}
+.accordion-header{display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;cursor:pointer;background:var(--card);
+  font-size:14px;font-weight:600;color:var(--text);
+  transition:var(--trans);user-select:none;}
+.accordion-header:hover{background:var(--bg-3);}
+.accordion-header.open{color:var(--accent-2);background:var(--accent-dim);}
+.accordion-icon{font-size:18px;transition:transform .25s;flex-shrink:0;}
+.accordion-header.open .accordion-icon{transform:rotate(45deg);}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
+.accordion-body.open{max-height:500px;}
+.accordion-body-inner{padding:16px 20px;font-size:13px;color:var(--text-2);line-height:1.7;
+  border-top:1px solid var(--divider);}
+
+/* ── 10. POPUP MODALS ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);
+  backdrop-filter:blur(6px);z-index:1000;display:none;
+  align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;animation:fadeInBg .2s ease;}
+.modal{background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);width:100%;max-width:540px;
+  max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.5);
+  animation:scaleIn .2s ease;}
+.modal-lg{max-width:760px;}
+.modal-sm{max-width:380px;}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--divider);
+  display:flex;align-items:center;justify-content:space-between;}
+.modal-header h2{font-size:16px;font-weight:700;}
+.modal-header p{font-size:12px;color:var(--text-3);margin-top:2px;}
+.modal-close{width:30px;height:30px;border-radius:50%;border:none;
+  background:var(--bg-3);color:var(--text-2);font-size:18px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:var(--trans);flex-shrink:0;}
+.modal-close:hover{background:var(--rose-dim);color:var(--rose);}
+.modal-body{padding:24px;}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--divider);
+  display:flex;gap:10px;justify-content:flex-end;}
+
+/* ── 11. ALERTS / TOASTS ── */
+.alert{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;
+  border-radius:var(--radius-sm);margin-bottom:10px;font-size:13px;}
+.alert-icon{font-size:17px;flex-shrink:0;margin-top:1px;}
+.alert-title{font-weight:700;margin-bottom:2px;}
+.alert-desc{font-size:12px;opacity:.85;line-height:1.5;}
+.alert-success{background:var(--green-dim);color:var(--green);border:1px solid rgba(34,211,165,.25);}
+.alert-warning{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,.25);}
+.alert-danger{background:var(--rose-dim);color:var(--rose);border:1px solid rgba(244,63,94,.25);}
+.alert-info{background:var(--sky-dim);color:var(--sky);border:1px solid rgba(56,189,248,.25);}
+.alert-purple{background:var(--accent-dim);color:var(--accent-2);border:1px solid rgba(99,102,241,.25);}
+
+/* ── Toast ── */
+#toast-container{position:fixed;bottom:24px;right:24px;z-index:2000;
+  display:flex;flex-direction:column;gap:10px;pointer-events:none;}
+.toast{background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius-sm);padding:12px 16px;
+  display:flex;align-items:center;gap:10px;font-size:13px;
+  box-shadow:0 8px 32px rgba(0,0,0,.4);
+  animation:slideInRight .3s ease;pointer-events:all;min-width:280px;}
+.toast-icon{font-size:18px;flex-shrink:0;}
+.toast-close{margin-left:auto;background:none;border:none;color:var(--text-3);
+  cursor:pointer;font-size:16px;padding:0 4px;}
+.toast.success{border-left:3px solid var(--green);}
+.toast.warning{border-left:3px solid var(--amber);}
+.toast.error  {border-left:3px solid var(--rose);}
+.toast.info   {border-left:3px solid var(--sky);}
+
+/* ── 12. TIMELINE ── */
+.timeline{display:flex;flex-direction:column;}
+.timeline-item{display:flex;gap:16px;padding-bottom:20px;position:relative;}
+.timeline-item:not(:last-child)::after{content:'';position:absolute;
+  left:15px;top:32px;width:1px;height:calc(100% - 10px);background:var(--divider);}
+.timeline-dot{width:30px;height:30px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;font-size:13px;flex-shrink:0;
+  border:2px solid var(--divider);background:var(--card);}
+.timeline-dot.success{border-color:var(--green);background:var(--green-dim);}
+.timeline-dot.warning{border-color:var(--amber);background:var(--amber-dim);}
+.timeline-dot.danger {border-color:var(--rose); background:var(--rose-dim);}
+.timeline-dot.accent {border-color:var(--accent);background:var(--accent-dim);}
+.timeline-content{flex:1;padding-top:4px;}
+.timeline-title{font-size:13px;font-weight:600;color:var(--text);}
+.timeline-time{font-size:11px;color:var(--text-3);font-family:'DM Mono',monospace;margin-top:2px;}
+.timeline-desc{font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.5;}
+
+/* ── 13. TABS ── */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--divider);margin-bottom:20px;}
+.tab{padding:10px 18px;font-size:13px;font-weight:600;color:var(--text-3);
+  cursor:pointer;border-bottom:2px solid transparent;transition:var(--trans);}
+.tab:hover{color:var(--text-2);}
+.tab.active{color:var(--accent-2);border-bottom-color:var(--accent);}
+.tab-panel{display:none;font-size:13px;color:var(--text-2);line-height:1.7;}
+.tab-panel.active{display:block;animation:fadeIn .2s ease;}
+
+/* ── 14. STAGE HERO ── */
+.stage-hero{background:linear-gradient(135deg,var(--accent-dim),transparent);
+  border:1px solid var(--card-border);border-radius:var(--radius);
+  padding:24px 28px;display:flex;align-items:center;gap:20px;
+  position:relative;overflow:hidden;}
+.stage-hero::before{content:'';position:absolute;right:-40px;top:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:var(--accent-dim);pointer-events:none;}
+.stage-hero-num{width:56px;height:56px;border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),#4f46e5);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Mono',monospace;font-size:22px;font-weight:500;
+  color:#fff;flex-shrink:0;box-shadow:0 0 24px var(--accent-glow);}
+.stage-hero-info h2{font-size:20px;font-weight:700;}
+.stage-hero-info p{font-size:13px;color:var(--text-2);margin-top:4px;}
+
+/* ── 15. STATS ROW ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.stat-mini{background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius-sm);padding:14px 16px;text-align:center;}
+.stat-mini .val{font-size:20px;font-weight:700;font-family:'DM Mono',monospace;}
+.stat-mini .lbl{font-size:11px;color:var(--text-3);margin-top:4px;}
+
+/* ── 16. CARDS ── */
+.card{background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:20px;transition:var(--trans);}
+.card:hover{border-color:rgba(99,102,241,.3);box-shadow:var(--shadow);}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.card-title{font-size:14px;font-weight:600;}
+.card-sub{font-size:11px;color:var(--text-3);margin-top:2px;}
+
+/* ── 17. LAYOUT TEMPLATES ── */
+.lt-preview{border:1px solid var(--card-border);border-radius:var(--radius);
+  overflow:hidden;background:var(--bg-2);}
+.lt-header{height:48px;background:var(--card);border-bottom:1px solid var(--divider);
+  display:flex;align-items:center;padding:0 16px;gap:12px;}
+.lt-sidebar{width:180px;background:var(--card);border-right:1px solid var(--divider);
+  padding:12px 8px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;}
+.lt-body{flex:1;padding:16px;overflow:hidden;}
+.lt-nav-dot{width:8px;height:8px;border-radius:50%;}
+.lt-nav-link{height:28px;border-radius:5px;background:var(--bg-3);}
+.lt-nav-link.active{background:var(--accent-dim);}
+.lt-block{border-radius:6px;background:var(--bg-3);}
+.lt-flex{display:flex;}
+.lt-row{display:flex;gap:8px;margin-bottom:8px;}
+.lt-label{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--text-3);margin-bottom:6px;}
+
+/* ── 18. RATING STARS ── */
+.rating-wrap{display:flex;gap:4px;align-items:center;}
+.star{font-size:16px;cursor:pointer;transition:var(--trans);}
+.star.filled{color:var(--amber);}
+.star.empty{color:var(--bg-4);}
+
+/* ── 19. TOOLTIPS ── */
+.tooltip-wrap{position:relative;display:inline-block;}
+.tooltip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:var(--bg-4);color:var(--text);font-size:11px;font-weight:500;
+  padding:6px 10px;border-radius:6px;white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity .15s;border:1px solid var(--divider);z-index:100;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);}
+.tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:5px solid transparent;border-top-color:var(--bg-4);}
+.tooltip-wrap:hover .tooltip{opacity:1;}
+
+/* ── 20. AVATAR GROUP ── */
+.avatar-group{display:flex;}
+.avatar-item{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;margin-left:-8px;flex-shrink:0;}
+.avatar-item:first-child{margin-left:0;}
+.avatar-count{background:var(--bg-3);color:var(--text-2);font-size:11px;}
+
+/* ── Utilities ── */
+.spacer{flex:1;}
+.gap-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.text-accent{color:var(--accent-2);}
+.text-green{color:var(--green);}
+.text-amber{color:var(--amber);}
+.text-rose{color:var(--rose);}
+.text-muted{color:var(--text-3);}
+.mono{font-family:'DM Mono',monospace;}
+.fw-7{font-weight:700;}
+.divider{border:none;border-top:1px solid var(--divider);}
+
+/* ── Animations ── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInBg{from{opacity:0;}to{opacity:1;}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92);}to{opacity:1;transform:scale(1);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.6;transform:scale(.85);}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+</style>
+</head>
+<body>
+
+<!-- ════════ TOP NAV ════════ -->
+<nav class="kit-topbar">
+  <div class="kit-logo">Procure<span>Flow</span> · UI Kit</div>
+  <nav class="kit-nav">
+    <a href="#colors" class="active">Colors</a>
+    <a href="#typography">Typography</a>
+    <a href="#buttons">Buttons</a>
+    <a href="#badges">Badges</a>
+    <a href="#forms">Forms</a>
+    <a href="#kpi">KPI Cards</a>
+    <a href="#tables">Tables</a>
+    <a href="#progress">Progress</a>
+    <a href="#accordion">Accordion</a>
+    <a href="#modals">Modals</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#tabs">Tabs</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#components">Components</a>
+    <a href="#layouts">Layouts</a>
+  </nav>
+  <div class="kit-topbar-right">
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3)">
+      <div class="live-dot"></div>UI Kit v1.0
+    </div>
+    <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+  </div>
+</nav>
+
+<!-- ════════ PAGE ════════ -->
+<div class="kit-page">
+
+  <!-- Hero -->
+  <div style="text-align:center;padding:48px 0 56px;border-bottom:1px solid var(--divider);margin-bottom:56px">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:var(--accent-dim);
+      border:1px solid rgba(99,102,241,.3);border-radius:20px;padding:5px 14px;
+      font-size:11px;font-weight:700;color:var(--accent-2);letter-spacing:.8px;
+      text-transform:uppercase;margin-bottom:18px">⚡ ProcureFlow Design System</div>
+    <h1 style="font-size:44px;font-weight:700;letter-spacing:-1.2px;margin-bottom:12px;
+      background:linear-gradient(135deg,var(--text) 40%,var(--accent-2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+      UI Component Library
+    </h1>
+    <p style="font-size:16px;color:var(--text-2);max-width:540px;margin:0 auto;line-height:1.7">
+      Every reusable element, token, layout template, and interactive component from the ProcureFlow dashboard — copy-paste ready.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+      <div style="padding:8px 16px;background:var(--card);border:1px solid var(--card-border);
+        border-radius:var(--radius-sm);font-size:12px;font-weight:600">
+        <span class="text-accent">20</span> <span class="text-muted">Component Sections</span>
+      </div>
+      <div style="padding:8px 16px;background:var(--card);border:1px solid var(--card-border);
+        border-radius:var(--radius-sm);font-size:12px;font-weight:600">
+        <span style="color:var(--green)">DM Sans</span> <span class="text-muted">+ DM Mono</span>
+      </div>
+      <div style="padding:8px 16px;background:var(--card);border:1px solid var(--card-border);
+        border-radius:var(--radius-sm);font-size:12px;font-weight:600">
+        <span style="color:var(--amber)">Dark</span> <span class="text-muted">& Light themes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 1. COLOUR PALETTE ═══════════ -->
+  <div class="kit-section" id="colors">
+    <div class="kit-section-title">01 — Design Tokens</div>
+    <h2 class="kit-section-heading">Colour Palette</h2>
+    <p class="kit-section-desc">All colours are CSS custom properties. Swap themes by setting <code style="font-family:'DM Mono',monospace;background:var(--accent-dim);color:var(--accent-2);padding:2px 6px;border-radius:4px">data-theme="light"</code> on the <code style="font-family:'DM Mono',monospace;background:var(--accent-dim);color:var(--accent-2);padding:2px 6px;border-radius:4px">&lt;html&gt;</code> element.</p>
+    <div class="palette-grid">
+      <div class="swatch" style="background:#6366f1">--accent</div>
+      <div class="swatch" style="background:#818cf8">--accent-2</div>
+      <div class="swatch" style="background:#22d3a5">--green</div>
+      <div class="swatch" style="background:#f59e0b">--amber</div>
+      <div class="swatch" style="background:#f43f5e">--rose</div>
+      <div class="swatch" style="background:#38bdf8">--sky</div>
+      <div class="swatch" style="background:#8b5cf6">--violet</div>
+      <div class="swatch" style="background:var(--bg-4);color:var(--text-2)">--bg-4</div>
+      <div class="swatch" style="background:var(--bg-3);color:var(--text-2)">--bg-3</div>
+      <div class="swatch" style="background:var(--bg-2);color:var(--text-2)">--bg-2</div>
+      <div class="swatch" style="background:var(--card);color:var(--text-2);border:1px solid var(--card-border)">--card</div>
+      <div class="swatch" style="background:var(--text);color:var(--bg)">--text</div>
+      <div class="swatch" style="background:var(--text-2);color:var(--bg)">--text-2</div>
+      <div class="swatch" style="background:var(--text-3);color:var(--bg)">--text-3</div>
+      <div class="swatch" style="background:#f97316">--orange</div>
+      <div class="swatch" style="background:#14b8a6">--teal</div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 2. TYPOGRAPHY ═══════════ -->
+  <div class="kit-section" id="typography">
+    <div class="kit-section-title">02 — Foundations</div>
+    <h2 class="kit-section-heading">Typography Scale</h2>
+    <p class="kit-section-desc">Two typefaces — <strong>DM Sans</strong> for UI text and <strong>DM Mono</strong> for data, IDs, and code.</p>
+    <div class="demo-card">
+      <div class="demo-card-label">Type scale <code>DM Sans + DM Mono</code></div>
+      <div class="demo-body">
+        <div class="type-row"><div class="type-meta">32px / 700</div><div class="type-s1">Dashboard Overview</div></div>
+        <div class="type-row"><div class="type-meta">24px / 700</div><div class="type-s2">Stage 6 — Purchase Orders</div></div>
+        <div class="type-row"><div class="type-meta">20px / 600</div><div class="type-s3">Vendor Scorecard</div></div>
+        <div class="type-row"><div class="type-meta">16px / 600</div><div class="type-s4">Revenue This Month</div></div>
+        <div class="type-row"><div class="type-meta">14px / 500</div><div class="type-s5">Real-time procurement pipeline monitoring across all 21 stages.</div></div>
+        <div class="type-row"><div class="type-meta">13px body</div><div class="type-s6">Detailed breakdown of purchase opportunities, vendor ratings, and shipping SLAs.</div></div>
+        <div class="type-row"><div class="type-meta">12px muted</div><div class="type-s7">Last updated: March 23, 2026 at 14:32 UTC</div></div>
+        <div class="type-row"><div class="type-meta">11px caps</div><div class="type-s8">Procurement Stages</div></div>
+        <div class="type-row"><div class="type-meta">DM Mono 13px</div><div class="type-s9">$284,190.00 &nbsp;·&nbsp; #PO-7842 &nbsp;·&nbsp; VND-012</div></div>
+        <div class="type-row"><div class="type-meta">DM Mono accent</div><div class="type-s10">4.72 ★ &nbsp;·&nbsp; 73.4% &nbsp;·&nbsp; S21</div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 3. BUTTONS ═══════════ -->
+  <div class="kit-section" id="buttons">
+    <div class="kit-section-title">03 — Actions</div>
+    <h2 class="kit-section-heading">Buttons</h2>
+    <p class="kit-section-desc">Six semantic variants, three sizes, icon-only, and disabled states. All use the <code style="font-family:'DM Mono',monospace;background:var(--accent-dim);color:var(--accent-2);padding:2px 6px;border-radius:4px">.btn</code> base class.</p>
+
+    <div class="demo-card">
+      <div class="demo-card-label">Variants <code>.btn-{variant}</code></div>
+      <div class="demo-body demo-row">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-success">✓ Success</button>
+        <button class="btn btn-warning" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,.3)">⚠ Warning</button>
+        <button class="btn btn-danger">✕ Danger</button>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-card-label">Sizes <code>.btn-lg · .btn · .btn-sm · .btn-xs</code></div>
+      <div class="demo-body demo-row" style="align-items:flex-end">
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary btn-xs">XS</button>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-card-label">Icon buttons & disabled</div>
+      <div class="demo-body demo-row">
+        <button class="btn btn-primary btn-icon">＋</button>
+        <button class="btn btn-ghost btn-icon">⬇</button>
+        <button class="btn btn-ghost btn-icon">⋯</button>
+        <button class="btn btn-danger btn-icon">🗑</button>
+        <button class="btn btn-primary" style="margin-left:8px">⬇ Export CSV</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+        <button class="btn btn-ghost" disabled>Disabled Ghost</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 4. BADGES ═══════════ -->
+  <div class="kit-section" id="badges">
+    <div class="kit-section-title">04 — Status</div>
+    <h2 class="kit-section-heading">Badges & Status Pills</h2>
+    <p class="kit-section-desc">Inline status indicators used across tables, cards, and nav items.</p>
+    <div class="demo-card">
+      <div class="demo-card-label">Variants <code>.badge-{variant}</code></div>
+      <div class="demo-body demo-row">
+        <span class="badge badge-success">✓ Fulfilled</span>
+        <span class="badge badge-warning">⏳ Pending</span>
+        <span class="badge badge-danger">✕ Cancelled</span>
+        <span class="badge badge-info">ℹ In Transit</span>
+        <span class="badge badge-purple">★ Preferred</span>
+        <span class="badge badge-neutral">Draft</span>
+        <span class="badge badge-violet">S21 Live</span>
+      </div>
+    </div>
+    <div class="demo-card">
+      <div class="demo-card-label">With dot indicator <code>.badge-dot</code></div>
+      <div class="demo-body demo-row">
+        <span class="badge badge-success badge-dot">Active</span>
+        <span class="badge badge-warning badge-dot">Processing</span>
+        <span class="badge badge-danger badge-dot">Error</span>
+        <span class="badge badge-info badge-dot">Syncing</span>
+        <span class="badge badge-neutral badge-dot">Offline</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 5. FORMS ═══════════ -->
+  <div class="kit-section" id="forms">
+    <div class="kit-section-title">05 — Input Controls</div>
+    <h2 class="kit-section-heading">Forms & Inputs</h2>
+    <p class="kit-section-desc">Full set of form elements styled to match the ProcureFlow theme — all accessible and keyboard-navigable.</p>
+
+    <div class="demo-card">
+      <div class="demo-card-label">Text inputs — states</div>
+      <div class="demo-body">
+        <div class="input-row" style="margin-bottom:14px">
+          <div class="form-group">
+            <label class="form-label">Default Input</label>
+            <input class="input" type="text" placeholder="Enter vendor name…"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Focused (click to see)</label>
+            <input class="input" type="text" placeholder="Click me…"/>
+          </div>
+        </div>
+        <div class="input-row" style="margin-bottom:14px">
+          <div class="form-group">
+            <label class="form-label">Error State</label>
+            <input class="input error" type="text" value="invalid@"/>
+            <div class="form-error">⚠ Enter a valid email address</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Success State</label>
+            <input class="input success" type="text" value="VND-012"/>
+            <div style="font-size:11px;color:var(--green);margin-top:2px">✓ Vendor ID verified</div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">With icon</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔍</span>
+            <input class="input" type="text" placeholder="Search vendors, SKUs, PO numbers…"/>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">Input Group</label>
+          <div class="input-group">
+            <input class="input" type="text" placeholder="Enter amount" style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+            <button class="btn btn-primary" style="border-radius:0 var(--radius-sm) var(--radius-sm) 0;flex-shrink:0">Apply</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">Textarea</label>
+          <textarea class="input" placeholder="Add procurement notes or comments…"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Select Dropdown</label>
+          <select class="input">
+            <option>All Categories</option>
+            <option>Send to vendor</option>
+            <option>Audio</option>
+            <option>Wearables</option>
+            <option>Accessories</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-card" style="margin-top:16px">
+      <div class="demo-card-label">Checkboxes, Radios & Toggles</div>
+      <div class="demo-body" style="display:flex;gap:32px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label class="checkbox-wrap"><input type="checkbox" checked/> Approve PO</label>
+          <label class="checkbox-wrap"><input type="checkbox"/> Send to vendor</label>
+          <label class="checkbox-wrap"><input type="checkbox" checked/> Auto-notify</label>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label class="radio-wrap"><input type="radio" name="priority" checked/> High Priority</label>
+          <label class="radio-wrap"><input type="radio" name="priority"/> Medium Priority</label>
+          <label class="radio-wrap"><input type="radio" name="priority"/> Low Priority</label>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <label class="toggle-wrap" style="cursor:pointer">
+            <label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label>
+            <span style="font-size:13px;color:var(--text-2)">Auto-refresh data</span>
+          </label>
+          <label class="toggle-wrap" style="cursor:pointer">
+            <label class="toggle"><input type="checkbox"/><span class="toggle-slider"></span></label>
+            <span style="font-size:13px;color:var(--text-2)">Desktop notifications</span>
+          </label>
+          <label class="toggle-wrap" style="cursor:pointer">
+            <label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label>
+            <span style="font-size:13px;color:var(--text-2)">Compact mode</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 6. KPI CARDS ═══════════ -->
+  <div class="kit-section" id="kpi">
+    <div class="kit-section-title">06 — Dashboard</div>
+    <h2 class="kit-section-heading">KPI Cards</h2>
+    <p class="kit-section-desc">Metric cards with top-accent stripe, icon, trend badge and sub-label. Use <code style="font-family:'DM Mono',monospace;background:var(--accent-dim);color:var(--accent-2);padding:2px 6px;border-radius:4px">.c-{color}</code> for stripe colour.</p>
+    <div class="kpi-grid">
+      <div class="kpi-card c-accent">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--accent-dim)">📦</div>
+          <span class="kpi-badge badge-up">↑ 12.4%</span>
+        </div>
+        <div class="kpi-value">$284K</div>
+        <div class="kpi-label">Total PO Value</div>
+        <div class="kpi-sub">134 purchase orders YTD</div>
+      </div>
+      <div class="kpi-card c-green">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--green-dim)">📈</div>
+          <span class="kpi-badge badge-up">↑ 8.1%</span>
+        </div>
+        <div class="kpi-value">$48.2K</div>
+        <div class="kpi-label">Revenue Today</div>
+        <div class="kpi-sub">1,214 active listings</div>
+      </div>
+      <div class="kpi-card c-amber">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--amber-dim)">⏳</div>
+          <span class="kpi-badge badge-down">↓ 3.2%</span>
+        </div>
+        <div class="kpi-value">37</div>
+        <div class="kpi-label">Pending POs</div>
+        <div class="kpi-sub">Awaiting approval</div>
+      </div>
+      <div class="kpi-card c-violet">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--violet-dim)">⭐</div>
+          <span class="kpi-badge badge-up">↑ 0.14</span>
+        </div>
+        <div class="kpi-value">73.4%</div>
+        <div class="kpi-label">Buy Box Win Rate</div>
+        <div class="kpi-sub">Across all channels</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 7. DATA TABLE ═══════════ -->
+  <div class="kit-section" id="tables">
+    <div class="kit-section-title">07 — Data</div>
+    <h2 class="kit-section-heading">Data Table</h2>
+    <p class="kit-section-desc">Scrollable table with sticky header, hover rows, monospace data cells, badge status, and action buttons.</p>
+    <div class="table-card">
+      <div class="table-card-header">
+        <div><div class="card-title">Purchase Orders</div><div class="card-sub">134 orders · YTD</div></div>
+        <div style="display:flex;gap:8px">
+          <input class="input" style="width:200px;padding:7px 12px" placeholder="🔍 Search…"/>
+          <button class="btn btn-primary btn-sm">⬇ Export</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>PO Number</th><th>Vendor</th><th>Category</th>
+              <th>Amount</th><th>Date</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">#PO-7842</td><td>TechDeals LLC</td><td>Electronics</td>
+              <td class="mono" style="color:var(--green);font-weight:700">$18,400</td>
+              <td class="mono">Mar 22, 2026</td>
+              <td><span class="badge badge-success">✓ Fulfilled</span></td>
+              <td><button class="btn btn-ghost btn-xs">View</button></td>
+            </tr>
+            <tr>
+              <td class="mono">#PO-7841</td><td>AudioParts Ltd.</td><td>Audio</td>
+              <td class="mono" style="color:var(--amber);font-weight:700">$6,200</td>
+              <td class="mono">Mar 21, 2026</td>
+              <td><span class="badge badge-warning">⏳ Pending</span></td>
+              <td><button class="btn btn-primary btn-xs">Approve</button></td>
+            </tr>
+            <tr>
+              <td class="mono">#PO-7839</td><td>iWholesale Co.</td><td>Electronics</td>
+              <td class="mono" style="color:var(--green);font-weight:700">$32,100</td>
+              <td class="mono">Mar 19, 2026</td>
+              <td><span class="badge badge-info">🚚 In Transit</span></td>
+              <td><button class="btn btn-ghost btn-xs">Track</button></td>
+            </tr>
+            <tr>
+              <td class="mono">#PO-7835</td><td>BudgetTech Ltd.</td><td>Accessories</td>
+              <td class="mono" style="color:var(--rose);font-weight:700">$1,850</td>
+              <td class="mono">Mar 15, 2026</td>
+              <td><span class="badge badge-danger">✕ Cancelled</span></td>
+              <td><button class="btn btn-ghost btn-xs">Reopen</button></td>
+            </tr>
+            <tr>
+              <td class="mono">#PO-7830</td><td>WearTech Supply</td><td>Wearables</td>
+              <td class="mono" style="color:var(--green);font-weight:700">$9,750</td>
+              <td class="mono">Mar 10, 2026</td>
+              <td><span class="badge badge-purple">★ Preferred</span></td>
+              <td><button class="btn btn-ghost btn-xs">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 8. PROGRESS BARS ═══════════ -->
+  <div class="kit-section" id="progress">
+    <div class="kit-section-title">08 — Indicators</div>
+    <h2 class="kit-section-heading">Progress Bars</h2>
+    <p class="kit-section-desc">Gradient-filled progress bars in six colour variants. Heights from 4px to 10px.</p>
+    <div class="demo-card">
+      <div class="demo-card-label">Colour variants with labels</div>
+      <div class="demo-body">
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Buy Box Win Rate</span><span>73%</span></div>
+          <div class="progress-bar"><div class="progress-fill pf-accent" style="width:73%"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Inventory Health</span><span>91%</span></div>
+          <div class="progress-bar"><div class="progress-fill pf-green" style="width:91%"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Invoice Collection</span><span>62%</span></div>
+          <div class="progress-bar"><div class="progress-fill pf-amber" style="width:62%"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Return Rate</span><span>28%</span></div>
+          <div class="progress-bar"><div class="progress-fill pf-rose" style="width:28%"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Shipping Coverage</span><span>84%</span></div>
+          <div class="progress-bar"><div class="progress-fill pf-sky" style="width:84%"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Vendor Compliance</span><span>97%</span></div>
+          <div class="progress-bar"><div class="progress-fill pf-violet" style="width:97%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 9. ACCORDION ═══════════ -->
+  <div class="kit-section" id="accordion">
+    <div class="kit-section-title">09 — Disclosure</div>
+    <h2 class="kit-section-heading">Accordion</h2>
+    <p class="kit-section-desc">Animated expand/collapse panels. Click a header to toggle. Only one open at a time (or allow multiple — controlled by JS).</p>
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header open" onclick="toggleAccordion(this)">
+          <span>📋 What is a Purchase Order (PO)?</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body open">
+          <div class="accordion-body-inner">
+            A Purchase Order is a formal document issued by a buyer to a seller, indicating the types, quantities, and agreed prices for products or services. In ProcureFlow, POs are created at Stage 6 after successful negotiation and move through payment, pickup, and delivery stages.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>🏆 How is the Buy Box Win Rate calculated?</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            The Buy Box Win Rate measures how often your product listing is featured in the primary purchase button on marketplaces like Amazon. It is influenced by pricing competitiveness, seller rating, fulfillment method, and inventory availability. ProcureFlow tracks this in Stage 16.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>⭐ What determines a Vendor's rating tier?</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Vendors are scored across 5 dimensions: Quality / Condition, On-Time Delivery, Pricing / Value, Communication, and Compliance. The composite score (0–5) determines their tier: <strong style="color:var(--green)">Preferred (≥4.5★)</strong>, <strong style="color:var(--amber)">Conditional (3–4.5★)</strong>, <strong style="color:var(--rose)">Under Review (2–3★)</strong>, or <strong style="color:var(--text-3)">Blacklisted (&lt;2★)</strong>.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>🔁 How does the returns process work?</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Returns (Stage 20) are initiated by customers and routed through inspection, restocking or disposal, refund processing, and vendor chargeback where applicable. ProcureFlow tracks return root causes (Damaged, Wrong Item, Not As Described, Changed Mind, Other) to feed back into procurement decisions.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 10. MODALS ═══════════ -->
+  <div class="kit-section" id="modals">
+    <div class="kit-section-title">10 — Overlays</div>
+    <h2 class="kit-section-heading">Popup Modals</h2>
+    <p class="kit-section-desc">Backdrop-blurred overlays in three sizes. Triggered by JS — press <kbd style="background:var(--bg-3);border:1px solid var(--divider);border-radius:4px;padding:2px 6px;font-size:11px">Esc</kbd> to close any open modal.</p>
+    <div class="demo-card">
+      <div class="demo-card-label">Modal triggers</div>
+      <div class="demo-body demo-row">
+        <button class="btn btn-primary" onclick="openModal('modal-default')">Default Modal</button>
+        <button class="btn btn-ghost" onclick="openModal('modal-form')">Form Modal</button>
+        <button class="btn btn-ghost" onclick="openModal('modal-confirm')">Confirm Dialog</button>
+        <button class="btn btn-ghost" onclick="openModal('modal-lg')">Large Modal</button>
+        <button class="btn btn-danger" onclick="openModal('modal-alert')">Alert Modal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Default -->
+  <div class="modal-overlay" id="modal-default">
+    <div class="modal">
+      <div class="modal-header">
+        <div><h2>Vendor Detail</h2><p>VND-012 · TechDeals LLC · USA</p></div>
+        <button class="modal-close" onclick="closeModal('modal-default')">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px">
+          <div style="text-align:center;padding:14px;background:var(--bg-3);border-radius:10px">
+            <div style="font-size:26px;font-weight:700;color:var(--green);font-family:'DM Mono',monospace">★ 4.92</div>
+            <div style="font-size:11px;color:var(--text-3);margin-top:4px">Overall Score</div>
+          </div>
+          <div style="text-align:center;padding:14px;background:var(--bg-3);border-radius:10px">
+            <div style="font-size:26px;font-weight:700;color:var(--green);font-family:'DM Mono',monospace">98%</div>
+            <div style="font-size:11px;color:var(--text-3);margin-top:4px">On-Time Delivery</div>
+          </div>
+          <div style="text-align:center;padding:14px;background:var(--bg-3);border-radius:10px">
+            <div style="font-size:26px;font-weight:700;color:var(--accent-2);font-family:'DM Mono',monospace">38</div>
+            <div style="font-size:11px;color:var(--text-3);margin-top:4px">POs This Year</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:130px;font-size:12px;color:var(--text-2)">Quality</span><div style="flex:1;height:6px;background:var(--bg-3);border-radius:99px"><div style="height:100%;width:98%;background:var(--green);border-radius:99px"></div></div><span class="mono" style="color:var(--green);font-weight:700;width:30px">4.9</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:130px;font-size:12px;color:var(--text-2)">Pricing / Value</span><div style="flex:1;height:6px;background:var(--bg-3);border-radius:99px"><div style="height:100%;width:92%;background:var(--green);border-radius:99px"></div></div><span class="mono" style="color:var(--green);font-weight:700;width:30px">4.6</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:130px;font-size:12px;color:var(--text-2)">Communication</span><div style="flex:1;height:6px;background:var(--bg-3);border-radius:99px"><div style="height:100%;width:96%;background:var(--green);border-radius:99px"></div></div><span class="mono" style="color:var(--green);font-weight:700;width:30px">4.8</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:130px;font-size:12px;color:var(--text-2)">Compliance</span><div style="flex:1;height:6px;background:var(--bg-3);border-radius:99px"><div style="height:100%;width:100%;background:var(--green);border-radius:99px"></div></div><span class="mono" style="color:var(--green);font-weight:700;width:30px">5.0</span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-default')">Close</button>
+        <button class="btn btn-primary">Edit Vendor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Form -->
+  <div class="modal-overlay" id="modal-form">
+    <div class="modal">
+      <div class="modal-header">
+        <div><h2>Create Purchase Order</h2><p>Fill in PO details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-form')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-row">
+          <div class="form-group"><label class="form-label">Vendor</label>
+            <select class="input"><option>TechDeals LLC</option><option>AudioParts Ltd.</option><option>iWholesale Co.</option></select></div>
+          <div class="form-group"><label class="form-label">Category</label>
+            <select class="input"><option>Electronics</option><option>Audio</option><option>Wearables</option></select></div>
+        </div>
+        <div class="input-row">
+          <div class="form-group"><label class="form-label">PO Amount ($)</label>
+            <input class="input" type="number" placeholder="0.00"/></div>
+          <div class="form-group"><label class="form-label">Expected Delivery</label>
+            <input class="input" type="date"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label>
+          <textarea class="input" placeholder="Add any special instructions…"></textarea></div>
+        <label class="checkbox-wrap" style="margin-top:4px">
+          <input type="checkbox" checked/> Send notification to vendor on create
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-form')">Cancel</button>
+        <button class="btn btn-primary">Create PO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm -->
+  <div class="modal-overlay" id="modal-confirm">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div><h2>Confirm Action</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-confirm')">×</button>
+      </div>
+      <div class="modal-body" style="text-align:center;padding:32px 24px">
+        <div style="font-size:42px;margin-bottom:12px">🗑</div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:8px">Delete Vendor?</div>
+        <div style="font-size:13px;color:var(--text-2);line-height:1.6">This will permanently remove <strong>BudgetTech Ltd.</strong> and all associated records. This action cannot be undone.</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-confirm')">Cancel</button>
+        <button class="btn btn-danger">Delete Vendor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Large -->
+  <div class="modal-overlay" id="modal-lg">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Pipeline Overview</h2><p>All 21 procurement stages at a glance</p></div>
+        <button class="modal-close" onclick="closeModal('modal-lg')">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div style="padding:14px;background:var(--bg-3);border-radius:10px;border-left:3px solid var(--accent)">
+            <div class="mono" style="font-size:10px;color:var(--text-3)">S1–S5</div>
+            <div style="font-weight:600;margin-top:4px">Pre-Procurement</div>
+            <div style="font-size:12px;color:var(--text-2);margin-top:4px">Request → Evaluation → Negotiation</div>
+          </div>
+          <div style="padding:14px;background:var(--bg-3);border-radius:10px;border-left:3px solid var(--amber)">
+            <div class="mono" style="font-size:10px;color:var(--text-3)">S6–S12</div>
+            <div style="font-weight:600;margin-top:4px">Ordering & Logistics</div>
+            <div style="font-size:12px;color:var(--text-2);margin-top:4px">PO → Payment → Pickup → Delivery</div>
+          </div>
+          <div style="padding:14px;background:var(--bg-3);border-radius:10px;border-left:3px solid var(--green)">
+            <div class="mono" style="font-size:10px;color:var(--text-3)">S13–S21</div>
+            <div style="font-weight:600;margin-top:4px">Sales & Fulfilment</div>
+            <div style="font-size:12px;color:var(--text-2);margin-top:4px">Listing → Selling → Returns → Rating</div>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:16px;background:var(--bg-3);border-radius:10px">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase">Stage Conversion Snapshot</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;width:100px;color:var(--text-2)">S2 → S3</span><div style="flex:1;height:5px;background:var(--bg-4);border-radius:99px"><div style="height:100%;width:95%;background:var(--green);border-radius:99px"></div></div><span class="mono" style="font-size:11px;color:var(--text-3);width:32px">95%</span></div>
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;width:100px;color:var(--text-2)">S3 → S4</span><div style="flex:1;height:5px;background:var(--bg-4);border-radius:99px"><div style="height:100%;width:72%;background:var(--amber);border-radius:99px"></div></div><span class="mono" style="font-size:11px;color:var(--text-3);width:32px">72%</span></div>
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;width:100px;color:var(--text-2)">S5 → S6</span><div style="flex:1;height:5px;background:var(--bg-4);border-radius:99px"><div style="height:100%;width:61%;background:var(--amber);border-radius:99px"></div></div><span class="mono" style="font-size:11px;color:var(--text-3);width:32px">61%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-lg')">Close</button>
+        <button class="btn btn-primary">Open Pipeline Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Alert -->
+  <div class="modal-overlay" id="modal-alert">
+    <div class="modal modal-sm">
+      <div class="modal-header" style="border-bottom-color:var(--rose-dim)">
+        <div><h2 style="color:var(--rose)">⚠ Critical Alert</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-alert')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-danger">
+          <span class="alert-icon">🚨</span>
+          <div><div class="alert-title">3 Overdue Invoices</div><div class="alert-desc">Invoices #INV-0091, #INV-0087, and #INV-0082 are more than 90 days past due. Immediate action required.</div></div>
+        </div>
+        <div style="font-size:13px;color:var(--text-2);margin-top:12px;line-height:1.6">
+          Total overdue value: <strong style="color:var(--rose);font-family:'DM Mono',monospace">$43,200</strong>. Escalation emails have been queued but not yet sent.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-alert')">Dismiss</button>
+        <button class="btn btn-danger">Escalate Now</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 11. ALERTS ═══════════ -->
+  <div class="kit-section" id="alerts">
+    <div class="kit-section-title">11 — Feedback</div>
+    <h2 class="kit-section-heading">Alerts, Toasts & Notifications</h2>
+    <p class="kit-section-desc">Inline alerts for contextual feedback. Toasts for transient status messages.</p>
+    <div class="demo-card">
+      <div class="demo-card-label">Inline alert variants</div>
+      <div class="demo-body">
+        <div class="alert alert-success"><span class="alert-icon">✅</span><div><div class="alert-title">PO Approved</div><div class="alert-desc">Purchase Order #PO-7842 has been approved and sent to TechDeals LLC.</div></div></div>
+        <div class="alert alert-warning"><span class="alert-icon">⚠️</span><div><div class="alert-title">Stock Running Low</div><div class="alert-desc">iPhone 15 Pro Max inventory is at 12 units — below the 20-unit reorder threshold.</div></div></div>
+        <div class="alert alert-danger"><span class="alert-icon">🚨</span><div><div class="alert-title">Payment Failed</div><div class="alert-desc">Invoice #INV-0091 payment of $14,200 failed. Please update payment details.</div></div></div>
+        <div class="alert alert-info"><span class="alert-icon">ℹ️</span><div><div class="alert-title">Scheduled Maintenance</div><div class="alert-desc">The dashboard will be unavailable on Saturday, April 5 from 02:00–04:00 UTC.</div></div></div>
+        <div class="alert alert-purple" style="margin-bottom:0"><span class="alert-icon">⭐</span><div><div class="alert-title">New Vendor Tier Achieved</div><div class="alert-desc">WearTech Supply has been promoted to Preferred tier with a score of 4.85★.</div></div></div>
+      </div>
+    </div>
+    <div class="demo-card" style="margin-top:16px">
+      <div class="demo-card-label">Toast notifications (click to trigger)</div>
+      <div class="demo-body demo-row">
+        <button class="btn btn-success" onclick="showToast('success','✅','PO Approved','Purchase Order #PO-7842 approved.')">Success Toast</button>
+        <button class="btn btn-warning" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,.3)" onclick="showToast('warning','⚠️','Low Stock','iPhone 15 below reorder threshold.')">Warning Toast</button>
+        <button class="btn btn-danger" onclick="showToast('error','🚨','Payment Failed','Invoice #INV-0091 payment failed.')">Error Toast</button>
+        <button class="btn btn-ghost" onclick="showToast('info','ℹ️','Sync Complete','All data refreshed successfully.')">Info Toast</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 12. TABS ═══════════ -->
+  <div class="kit-section" id="tabs">
+    <div class="kit-section-title">12 — Navigation</div>
+    <h2 class="kit-section-heading">Tabs</h2>
+    <p class="kit-section-desc">Underline-style tab navigation with animated content switching.</p>
+    <div class="demo-card">
+      <div class="demo-card-label">Tab panel with content</div>
+      <div class="demo-body">
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab(this,'tab1')">Overview</div>
+          <div class="tab" onclick="switchTab(this,'tab2')">Orders</div>
+          <div class="tab" onclick="switchTab(this,'tab3')">Invoices</div>
+          <div class="tab" onclick="switchTab(this,'tab4')">Returns</div>
+        </div>
+        <div id="tab1" class="tab-panel active">
+          <p>The <strong>Overview</strong> tab shows a high-level summary of your procurement pipeline. Revenue this month is <span style="color:var(--green);font-weight:700;font-family:'DM Mono',monospace">$284K</span> across 134 purchase orders, with a Buy Box win rate of <span style="color:var(--accent-2);font-weight:700">73.4%</span> across all channels.</p>
+        </div>
+        <div id="tab2" class="tab-panel">
+          <p>The <strong>Orders</strong> tab lists all purchase orders in real time. 37 orders are currently <span style="color:var(--amber);font-weight:600">pending</span> approval, 82 have been <span style="color:var(--green);font-weight:600">fulfilled</span>, and 9 have been <span style="color:var(--rose);font-weight:600">cancelled</span> this month.</p>
+        </div>
+        <div id="tab3" class="tab-panel">
+          <p>The <strong>Invoices</strong> tab tracks all billing. Total invoiced this month: <span style="color:var(--text);font-weight:700;font-family:'DM Mono',monospace">$618K</span>. Outstanding: <span style="color:var(--amber);font-weight:700">$94K</span>. Overdue (&gt;30 days): <span style="color:var(--rose);font-weight:700">$43K</span>.</p>
+        </div>
+        <div id="tab4" class="tab-panel">
+          <p>The <strong>Returns</strong> tab manages customer-initiated returns at Stage 20. This month: 148 returns logged, 92 restocked, 38 disposed, $18.4K total refund value issued.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 13. TIMELINE ═══════════ -->
+  <div class="kit-section" id="timeline">
+    <div class="kit-section-title">13 — History</div>
+    <h2 class="kit-section-heading">Timeline</h2>
+    <p class="kit-section-desc">Vertical event log with coloured dot indicators and connector lines.</p>
+    <div class="demo-card">
+      <div class="demo-card-label">PO lifecycle timeline</div>
+      <div class="demo-body">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot success">✓</div>
+            <div class="timeline-content">
+              <div class="timeline-title">PO #7842 Created</div>
+              <div class="timeline-time">Mar 22, 2026 · 09:14 UTC</div>
+              <div class="timeline-desc">Purchase order raised for 50× iPhone 15 Pro Max from TechDeals LLC. Total value: $18,400.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot accent">📋</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Awaiting Approval</div>
+              <div class="timeline-time">Mar 22, 2026 · 09:15 UTC</div>
+              <div class="timeline-desc">PO submitted for manager approval. Notification sent to procurement lead.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot success">✓</div>
+            <div class="timeline-content">
+              <div class="timeline-title">PO Approved</div>
+              <div class="timeline-time">Mar 22, 2026 · 11:42 UTC</div>
+              <div class="timeline-desc">Approved by A. Fletcher. Payment instruction issued to accounts payable.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot warning">🚚</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Shipment Dispatched</div>
+              <div class="timeline-time">Mar 23, 2026 · 08:00 UTC</div>
+              <div class="timeline-desc">Carrier: FedEx Priority. Tracking: 7489234789. ETA: Mar 25.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color:var(--divider)">⏳</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Awaiting Delivery</div>
+              <div class="timeline-time">Expected Mar 25, 2026</div>
+              <div class="timeline-desc">Items expected at warehouse. BOL and inspection checklist prepared.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 14. MISC COMPONENTS ═══════════ -->
+  <div class="kit-section" id="components">
+    <div class="kit-section-title">14 — Components</div>
+    <h2 class="kit-section-heading">Misc Components</h2>
+    <p class="kit-section-desc">Rating stars, tooltips, avatar groups, stage hero, stat mini-grid and more.</p>
+
+    <div style="display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-bottom:16px">
+      <div class="demo-card" style="margin:0">
+        <div class="demo-card-label">Rating stars (interactive)</div>
+        <div class="demo-body">
+          <div class="rating-wrap" id="star-rating">
+            <span class="star filled" onclick="setRating(1)">★</span>
+            <span class="star filled" onclick="setRating(2)">★</span>
+            <span class="star filled" onclick="setRating(3)">★</span>
+            <span class="star filled" onclick="setRating(4)">★</span>
+            <span class="star empty" onclick="setRating(5)">★</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:8px">Click to set rating</div>
+        </div>
+      </div>
+      <div class="demo-card" style="margin:0">
+        <div class="demo-card-label">Avatar group</div>
+        <div class="demo-body">
+          <div class="avatar-group">
+            <div class="avatar-item" style="background:linear-gradient(135deg,#6366f1,#4f46e5)">AF</div>
+            <div class="avatar-item" style="background:linear-gradient(135deg,#22d3a5,#10b981)">SK</div>
+            <div class="avatar-item" style="background:linear-gradient(135deg,#f59e0b,#f97316)">MR</div>
+            <div class="avatar-item" style="background:linear-gradient(135deg,#38bdf8,#0ea5e9)">PL</div>
+            <div class="avatar-item avatar-count">+4</div>
+          </div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:8px">8 team members</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-card-label">Tooltips (hover to reveal)</div>
+      <div class="demo-body demo-row" style="padding:32px 24px">
+        <div class="tooltip-wrap">
+          <button class="btn btn-ghost">Hover me ↑</button>
+          <div class="tooltip">🏆 Buy Box Win Rate: 73.4%</div>
+        </div>
+        <div class="tooltip-wrap">
+          <span class="badge badge-warning">⏳ Pending</span>
+          <div class="tooltip">Awaiting manager approval</div>
+        </div>
+        <div class="tooltip-wrap">
+          <span class="badge badge-success">★ 4.92</span>
+          <div class="tooltip">Preferred Vendor Tier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-card" style="margin-top:16px">
+      <div class="demo-card-label">Stage hero banner</div>
+      <div class="demo-body" style="padding:0">
+        <div class="stage-hero" style="border-radius:0;border:none;margin:0">
+          <div class="stage-hero-num">06</div>
+          <div class="stage-hero-info">
+            <h2>Purchase Orders</h2>
+            <p>Formalise procurement after successful negotiation — create, approve, and track POs through to fulfilment.</p>
+          </div>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="background:var(--bg-4);border:1px solid var(--divider);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:600;color:var(--text-2)">Negotiation</span>
+            <span style="color:var(--accent-3)">→</span>
+            <span style="border:1px solid var(--accent);color:var(--accent-2);background:var(--accent-dim);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:600">Purchase Order</span>
+            <span style="color:var(--accent-3)">→</span>
+            <span style="border:1px solid rgba(34,211,165,.3);color:var(--green);background:var(--green-dim);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:600">Payment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-card" style="margin-top:16px">
+      <div class="demo-card-label">Stats mini-grid</div>
+      <div class="demo-body" style="padding:16px">
+        <div class="stats-row">
+          <div class="stat-mini"><div class="val" style="color:var(--accent-2)">134</div><div class="lbl">Total POs</div></div>
+          <div class="stat-mini"><div class="val" style="color:var(--amber)">37</div><div class="lbl">Pending</div></div>
+          <div class="stat-mini"><div class="val" style="color:var(--green)">82</div><div class="lbl">Fulfilled</div></div>
+          <div class="stat-mini"><div class="val" style="color:var(--rose)">9</div><div class="lbl">Cancelled</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin:48px 0"/>
+
+  <!-- ═══════════ 15. LAYOUT TEMPLATES ═══════════ -->
+  <div class="kit-section" id="layouts">
+    <div class="kit-section-title">15 — Templates</div>
+    <h2 class="kit-section-heading">Ready-to-Use Layout Templates</h2>
+    <p class="kit-section-desc">Copy-paste HTML shells for the most common dashboard patterns.</p>
+
+    <!-- Template 1: Sidebar + Content -->
+    <div class="demo-card">
+      <div class="demo-card-label">Template 1 — Sidebar + Content (Dashboard Layout)</div>
+      <div class="demo-body">
+        <div class="lt-preview" style="height:220px;display:flex;flex-direction:column">
+          <div class="lt-header">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--accent)"></div>
+            <div style="font-size:10px;font-weight:700;color:var(--text-2)">ProcureFlow</div>
+            <div style="flex:1"></div>
+            <div style="width:60px;height:10px;background:var(--bg-3);border-radius:5px"></div>
+            <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#4f46e5)"></div>
+          </div>
+          <div style="display:flex;flex:1;overflow:hidden">
+            <div class="lt-sidebar">
+              <div class="lt-label">Navigation</div>
+              <div class="lt-nav-link active" style="height:22px;margin-bottom:4px"></div>
+              <div class="lt-nav-link" style="height:22px;margin-bottom:4px"></div>
+              <div class="lt-nav-link" style="height:22px;margin-bottom:4px"></div>
+              <div class="lt-nav-link" style="height:22px;margin-bottom:4px"></div>
+              <div class="lt-nav-link" style="height:22px"></div>
+            </div>
+            <div class="lt-body">
+              <div class="lt-label">KPI Cards</div>
+              <div class="lt-row">
+                <div class="lt-block" style="flex:1;height:48px"></div>
+                <div class="lt-block" style="flex:1;height:48px"></div>
+                <div class="lt-block" style="flex:1;height:48px"></div>
+                <div class="lt-block" style="flex:1;height:48px"></div>
+              </div>
+              <div class="lt-label">Charts</div>
+              <div class="lt-row">
+                <div class="lt-block" style="flex:2;height:64px"></div>
+                <div class="lt-block" style="flex:1;height:64px"></div>
+				  <div class="lt-block" style="flex:2;height:64px"></div>
+                <div class="lt-block" style="flex:1;height:64px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details style="margin-top:14px">
+          <summary style="cursor:pointer;font-size:12px;color:var(--accent-2);font-weight:600;user-select:none;padding:6px 0">View HTML snippet ▾</summary>
+          <pre style="margin-top:10px;padding:16px;background:var(--bg-3);border-radius:var(--radius-sm);font-family:'DM Mono',monospace;font-size:11px;color:var(--text-2);overflow-x:auto;line-height:1.7">&lt;body data-theme="dark"&gt;
+  &lt;aside id="sidebar"&gt;
+    &lt;div class="sidebar-logo"&gt;…&lt;/div&gt;
+    &lt;nav class="sidebar-nav"&gt;
+      &lt;a class="nav-item active" href="index.html"&gt;
+        &lt;span class="nav-icon"&gt;📊&lt;/span&gt;
+        &lt;span class="nav-label"&gt;Dashboard&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;div class="sidebar-footer"&gt;…&lt;/div&gt;
+  &lt;/aside&gt;
+  &lt;div id="main"&gt;
+    &lt;header id="topbar"&gt;…&lt;/header&gt;
+    &lt;div id="content"&gt;
+      &lt;!-- PAGE CONTENT HERE --&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;</pre>
+        </details>
+      </div>
+    </div>
+	  
+<!-- ════════ SHOW DETAILS ════════ -->	  
+	 <details style="margin-top:14px">
+			  <summary class="btn btn-ghost">Detail</summary>
+				  <pre>
+				  	<div class="stats-row">
+						<div class="stat-mini">
+							<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+						</div>
+						<div class="stat-mini">
+							<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+						</div>
+					</div>
+				  </pre>
+			</details>
+<!-- ════════ END ════════ -->
+
+
+	  
+	  
+<!-- ════════ SHOW DETAILS ════════ -->	 
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Stage Dwell Time</div><div class="chart-sub">Average hours items spend per stage</div></div></div>
+          	
+			<details style="margin-top:14px">
+			  <summary class="btn btn-primary">Detail</summary>
+				  <pre>
+				  	<div class="stats-row">
+						<div class="stat-mini">
+							<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+						</div>
+						<div class="stat-mini">
+							<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+						</div>
+					</div>
+				  </pre>
+			</details>
+			
+        </div>	  
+<!-- ════════ END ════════ -->	  
+	  
+
+	  
+	  
+	  
+	  
+    <!-- Template 2: KPI + Chart grid -->
+    <div class="demo-card" style="margin-top:16px">
+      <div class="demo-card-label">Template 2 — KPI Grid + Chart Row</div>
+      <div class="demo-body">
+        <div class="lt-preview" style="padding:14px">
+          <div class="lt-label">KPI row (4 columns)</div>
+          <div class="lt-row">
+            <div class="lt-block" style="flex:1;height:56px;border-top:2px solid var(--accent)"></div>
+            <div class="lt-block" style="flex:1;height:56px;border-top:2px solid var(--green)"></div>
+            <div class="lt-block" style="flex:1;height:56px;border-top:2px solid var(--amber)"></div>
+            <div class="lt-block" style="flex:1;height:56px;border-top:2px solid var(--rose)"></div>
+          </div>
+          <div class="lt-label" style="margin-top:6px">Chart grid (2 columns)</div>
+          <div class="lt-row">
+            <div class="lt-block" style="flex:1;height:72px"></div>
+            <div class="lt-block" style="flex:1;height:72px"></div>
+			<div class="lt-block" style="flex:1;height:72px"></div>
+            <div class="lt-block" style="flex:1;height:72px"></div>  
+          </div>
+        </div>
+        <details style="margin-top:14px">
+          <summary style="cursor:pointer;font-size:12px;color:var(--accent-2);font-weight:600;user-select:none;padding:6px 0">View HTML snippet ▾</summary>
+          <pre style="margin-top:10px;padding:16px;background:var(--bg-3);border-radius:var(--radius-sm);font-family:'DM Mono',monospace;font-size:11px;color:var(--text-2);overflow-x:auto;line-height:1.7">&lt;!-- KPI GRID --&gt;
+&lt;div class="kpi-grid"&gt;
+  &lt;div class="kpi-card c-accent"&gt;
+    &lt;div class="kpi-top"&gt;
+      &lt;div class="kpi-icon"&gt;📦&lt;/div&gt;
+      &lt;span class="kpi-badge badge-up"&gt;↑ 12%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="kpi-value"&gt;$284K&lt;/div&gt;
+    &lt;div class="kpi-label"&gt;Total PO Value&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- repeat for each card --&gt;
+&lt;/div&gt;
+
+&lt;!-- CHART GRID --&gt;
+&lt;div class="chart-grid-2"&gt;
+  &lt;div class="chart-card"&gt;
+    &lt;div class="chart-header"&gt;…&lt;/div&gt;
+    &lt;div class="chart-wrap"&gt;&lt;canvas id="myChart"&gt;&lt;/canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="chart-card"&gt;…&lt;/div&gt;
+&lt;/div&gt;</pre>
+        </details>
+      </div>
+    </div>
+
+    <!-- Template 3: Toolbar + Table -->
+    <div class="demo-card" style="margin-top:16px">
+      <div class="demo-card-label">Template 3 — Search Toolbar + Data Table</div>
+      <div class="demo-body">
+        <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+          <input class="input" style="width:220px;padding:7px 12px" placeholder="🔍 Search…"/>
+          <select class="input" style="width:140px;padding:7px 12px"><option>All Tiers</option></select>
+          <select class="input" style="width:140px;padding:7px 12px"><option>All Categories</option></select>
+          <div style="flex:1"></div>
+          <button class="btn btn-primary btn-sm">⬇ Export</button>
+          <button class="btn btn-ghost btn-sm">＋ Add</button>
+        </div>
+        <div class="lt-preview">
+          <div style="padding:10px 16px;border-bottom:1px solid var(--divider);display:flex;align-items:center;gap:8px">
+            <div style="width:80px;height:8px;background:var(--bg-3);border-radius:4px"></div>
+            <div style="flex:1"></div>
+            <div style="width:50px;height:8px;background:var(--accent-dim);border-radius:4px"></div>
+          </div>
+          <div style="padding:10px 16px;border-bottom:1px solid var(--divider);display:flex;gap:12px">
+            <div style="width:60px;height:6px;background:var(--bg-3);border-radius:3px"></div>
+            <div style="width:100px;height:6px;background:var(--bg-3);border-radius:3px"></div>
+            <div style="width:70px;height:6px;background:var(--bg-3);border-radius:3px"></div>
+            <div style="width:50px;height:6px;background:var(--green-dim);border-radius:3px"></div>
+          </div>
+          <div style="padding:10px 16px;display:flex;gap:12px">
+            <div style="width:60px;height:6px;background:var(--bg-3);border-radius:3px"></div>
+            <div style="width:100px;height:6px;background:var(--bg-3);border-radius:3px"></div>
+            <div style="width:70px;height:6px;background:var(--bg-3);border-radius:3px"></div>
+            <div style="width:50px;height:6px;background:var(--amber-dim);border-radius:3px"></div>
+          </div>
+        </div>
+        <details style="margin-top:14px">
+          <summary style="cursor:pointer;font-size:12px;color:var(--accent-2);font-weight:600;user-select:none;padding:6px 0">View HTML snippet ▾</summary>
+          <pre style="margin-top:10px;padding:16px;background:var(--bg-3);border-radius:var(--radius-sm);font-family:'DM Mono',monospace;font-size:11px;color:var(--text-2);overflow-x:auto;line-height:1.7">&lt;!-- TOOLBAR --&gt;
+&lt;div class="toolbar"&gt;
+  &lt;input class="search-input" placeholder="🔍 Search…"/&gt;
+  &lt;select class="input"&gt;…&lt;/select&gt;
+  &lt;div class="spacer"&gt;&lt;/div&gt;
+  &lt;button class="btn btn-primary"&gt;⬇ Export&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- TABLE --&gt;
+&lt;div class="table-card"&gt;
+  &lt;div class="table-card-header"&gt;
+    &lt;h3&gt;Vendors&lt;/h3&gt;
+    &lt;span class="badge badge-purple"&gt;30 records&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="table-scroll"&gt;
+    &lt;table class="data-table"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Score&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;TechDeals LLC&lt;/td&gt;&lt;td&gt;★ 4.92&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </details>
+      </div>
+    </div>
+
+    <!-- Template 4: Settings card grid -->
+    <div class="demo-card" style="margin-top:16px">
+      <div class="demo-card-label">Template 4 — Settings 2-Column Card Grid</div>
+      <div class="demo-body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="background:var(--bg-3);border-radius:var(--radius-sm);padding:16px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px">🎨 Appearance</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label class="toggle-wrap"><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label><span style="font-size:12px;color:var(--text-2)">Dark Mode</span></label>
+            <label class="toggle-wrap"><label class="toggle"><input type="checkbox"/><span class="toggle-slider"></span></label><span style="font-size:12px;color:var(--text-2)">Compact Mode</span></label>
+          </div>
+        </div>
+        <div style="background:var(--bg-3);border-radius:var(--radius-sm);padding:16px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px">📊 Dashboard</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label class="toggle-wrap"><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label><span style="font-size:12px;color:var(--text-2)">Show KPI Labels</span></label>
+            <label class="toggle-wrap"><label class="toggle"><input type="checkbox"/><span class="toggle-slider"></span></label><span style="font-size:12px;color:var(--text-2)">Auto Refresh</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Template 5: Stage page hero + stats -->
+    <div class="demo-card" style="margin-top:16px">
+      <div class="demo-card-label">Template 5 — Stage Page (Hero + Stats + Grid)</div>
+      <div class="demo-body" style="padding:0">
+        <div style="padding:16px">
+          <div class="stage-hero" style="margin-bottom:14px">
+            <div class="stage-hero-num">08</div>
+            <div class="stage-hero-info">
+              <h2>Payment Processing</h2>
+              <p>Execute and track vendor payments after PO fulfilment, with reconciliation and audit trail.</p>
+            </div>
+          </div>
+          <div class="stats-row" style="margin-bottom:14px">
+            <div class="stat-mini"><div class="val text-accent">$481K</div><div class="lbl">Paid MTD</div></div>
+            <div class="stat-mini"><div class="val" style="color:var(--amber)">$94K</div><div class="lbl">Outstanding</div></div>
+            <div class="stat-mini"><div class="val" style="color:var(--rose)">$43K</div><div class="lbl">Overdue</div></div>
+            <div class="stat-mini"><div class="val" style="color:var(--green)">77.8%</div><div class="lbl">Collection Rate</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+	
+	
+	
+  <!-- Footer -->
+  <div style="text-align:center;padding:40px 0 0;border-top:1px solid var(--divider);margin-top:32px">
+    <div style="font-size:13px;color:var(--text-3)">
+      ProcureFlow UI Kit · Built with <span style="color:var(--rose)">♥</span> using DM Sans + DM Mono
+    </div>
+    <div style="font-size:11px;color:var(--text-3);margin-top:6px">
+      20 component sections · Dark & Light themes · Copy-paste HTML/CSS
+    </div>
+  </div>
+
+</div><!-- /kit-page -->
+
+<!-- ════════ TOAST CONTAINER ════════ -->
+<div id="toast-container"></div>
+
+<!-- ════════ JAVASCRIPT ════════ -->
+<script>
+// ── Theme toggle ──
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('theme-toggle').textContent = isDark ? '☀' : '☾';
+}
+
+// ── Active nav highlight on scroll ──
+const sections = document.querySelectorAll('.kit-section, [id]');
+const navLinks = document.querySelectorAll('.kit-nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('[id]').forEach(el => {
+    if (window.scrollY >= el.offsetTop - 80) current = el.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+
+// ── Accordion ──
+function toggleAccordion(header) {
+  const isOpen = header.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.accordion-header').forEach(h => {
+    h.classList.remove('open');
+    h.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    header.classList.add('open');
+    header.nextElementSibling.classList.add('open');
+  }
+}
+
+// ── Modals ──
+function openModal(id) {
+  const overlay = document.getElementById(id);
+  overlay.style.display = 'flex';
+  requestAnimationFrame(() => overlay.classList.add('open'));
+}
+function closeModal(id) {
+  const overlay = document.getElementById(id);
+  overlay.classList.remove('open');
+  setTimeout(() => overlay.style.display = 'none', 200);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => {
+      m.classList.remove('open');
+      setTimeout(() => m.style.display = 'none', 200);
+    });
+  }
+});
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal(overlay.id);
+  });
+});
+
+// ── Tabs ──
+function switchTab(tabEl, panelId) {
+  tabEl.closest('.demo-body').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tabEl.closest('.demo-body').querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  tabEl.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ── Toast ──
+function showToast(type, icon, title, msg) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="toast-icon">${icon}</span>
+    <div><div style="font-weight:700;font-size:13px">${title}</div>
+    <div style="font-size:12px;color:var(--text-2);margin-top:2px">${msg}</div></div>
+    <button class="toast-close" onclick="this.closest('.toast').remove()">×</button>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+
+// ── Star rating ──
+function setRating(n) {
+  const stars = document.querySelectorAll('#star-rating .star');
+  stars.forEach((s, i) => {
+    s.className = i < n ? 'star filled' : 'star empty';
+  });
+}
+</script>
+</body>
+</html>

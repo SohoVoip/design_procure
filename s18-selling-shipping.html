@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>s18-Selling & Shipping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Sell<span>Us</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-Purchased-bill.html">
+		<span class="material-icons" title="Purchased Bill">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Purchased Bill</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <a class="nav-item" href="Purchase-tracking.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Purchase Tracking</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	   
+	  	<a class="nav-item" href="generate-reports.html">
+			<span class="material-icons" title="report">analytics</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Generate Reports</span>
+		</a>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">done_all</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+	  
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  
+	  
+	  <div class="sidebar-section-label text-accent">PRODUCT UPGRADE</div>
+	  	<a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a> 
+
+		<a class="nav-item" href="s26-refurbished-inventory.html">
+		  <span class="material-icons" title="Upgraded-Inventory">build</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Upgraded-Inventory</span>
+		</a>
+
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+	  
+	  
+	  	</div>
+	
+	
+	  
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+	
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">S18 — Orders & Shipping</div>
+      <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Orders & Shipping</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+	<!--<div class="demo">
+	<div class="demo-lbl type-s7" style="color:var(--accent-2)">Select Store</div>
+		<div class="demo-body">
+      		<div class="form-group"><label class="form-label">Channel</label><select class="input"><option>Namo</option><option>Nexhi</option><option>SohoVoip</option><option>Parts4Pc</option><option>Cables4Computer</option><option>Racks4Server</option><option>Batteries4Laptop</option><option>Amazon</option><option>EBay</option><option>Walmart</option><option>Rekuten</option><option>IMS</option><option>Amazon Canada</option><option>Amazon UK</option><option>Vendor Express</option><option>Amazon Mexico</option><option>Bonanza</option><option>Back Market</option><option>NewEgg</option></select></div>
+		</div>
+	</div>-->
+	  
+	   <div class="stats-row">
+        <div class="stat-mini"><div class="val text-green">64</div><div class="lbl">Total Orders</div></div>
+        <div class="stat-mini"><div class="val text-rose">18</div><div class="lbl">Send PO</div></div>
+        <div class="stat-mini"><div class="val text-sky">39</div><div class="lbl">Shipped Completed</div></div>
+        <div class="stat-mini"><div class="val text-rose">7</div><div class="lbl">Over Due Orders</div></div>
+      </div>
+	  
+	   <!-- Charts Row -->
+      <div class="chart-grid-2" style="margin-bottom:16px">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div><div class="chart-title">Orders by Channel</div><div class="chart-sub">Sales comparison across all channels</div></div>
+          </div>
+          <div class="chart-wrap"><canvas id="chartVRDist"></canvas></div>
+        </div>
+		  
+        <div class="chart-card">
+          <div class="chart-header">
+            <div><div class="chart-title">Order Status</div><div class="chart-sub">Monitor order by status </div></div>
+            <div class="chart-legend">
+              	<div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>Send PO</div>
+				<div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>PO Sent</div>
+              
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chartVRTop"></canvas></div>
+        </div>
+      </div>
+
+     
+	  
+	  
+     
+      <div class="toolbar">
+        <input class="search-input" placeholder="🔍  Track order or shipment..."/>
+        <button class="btn btn-primary" onclick="openModal('modal-order')">Create Order</button>
+       <select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
+			<option>Filter</option><option>Send PO</option><option>Channel</option><option>Carrier</option><option>Shipped</option>
+		  	</select>
+        <div class="spacer"></div>
+        <span class="badge badge-warning">22 Needs Action</span>
+      </div>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Order #</th><th>BCode</th><th>Customer</th><th>Product</th><th>Qty</th><th>Price</th><th>Channel</th><th>Carrier</th><th>Tracking</th><th>Shipped Date</th><th>Label</th><th>Status</th><th></th><th></th><th></th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="mono">#ORD-8841</td><td><img src="https://placehold.co/30x30" width="30px" height="30px" class="rounded"></td><td>Richard</td><td>Rugged Laptops</td><td><span class="badge badge-success">5</span></td><td>#2221</td><td>Amazon</td><td>--</td><td class="mono text-sky">--</td><td><span class="badge badge-success">12 Dec</span></td><td><button class="btn btn-ghost btn-sm">Generate</button></td><td><a href="s18-selling-shipping-sendpo.html"><button  class="btn btn-sm btn-ghost">New</button></a></td><td></td><td><a href="#"><i class="fa fa-arrow-right fa-lg fa-fw text-sky" aria-hidden="true"></i></a></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order')"></i></td><td><i class="fa fa-trash-o fa-lg fa-fw"></i></td></tr>
+				
+              <tr><td class="mono">#ORD-8840</td><td><img src="https://placehold.co/30x30" width="30px" height="30px" class="rounded"></td><td>Mary Johnson</td><td>MacBook Air M2</td><td><span class="badge badge-success">5</span></td><td>#209</td><td>eBay</td><td>--</td><td class="mono text-amber">--</td><td><span class="badge badge-danger">7 Dec</span></td><td><button class="btn btn-ghost btn-sm">Generate</button></td><td><a href="s18-selling-shipping-sendpo.html"><button  class="btn btn-sm btn-warning">Send PO</button></a></td><td></td><td><a href="#"><i class="fa fa-arrow-right fa-lg fa-fw text-sky" aria-hidden="true"></i></a></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order')"></i></td><td><i class="fa fa-trash-o fa-lg fa-fw"></i></td></tr>
+				
+              <tr><td class="mono">#ORD-8839</td><td><img src="https://placehold.co/30x30" width="30px" height="30px" class="rounded"></td><td>Bob Lee</td><td>Samsung S24 Ultra</td><td><span class="badge badge-success">5</span></td><td>#199</td><td>Walmart</td><td>--</td><td class="mono text-sky">--</td><td><span class="badge badge-danger">6 Dec</span></td><td><span class="badge badge-success">Generated</span></td><td><a href="s18-selling-shipping-sendpo.html"><button  class="btn btn-sm btn-success">PO Sent</button></a></td><td><span style="padding:10px;"><i class="fa fa-file-pdf-o fa-lg" onclick="openModal('modal-order')"></i></span></td><td><a href="not-required/s18-selling-shipping-step-1.html"><i class="fa fa-arrow-right fa-lg fa-fw text-sky" aria-hidden="true"></i></a></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order')"></i></td><td><i class="fa fa-trash-o fa-lg fa-fw"></i></td></tr>
+				
+              <tr><td class="mono">#ORD-8838</td><td><img src="https://placehold.co/30x30" width="30px" height="30px" class="rounded"></td><td>Sara P.</td><td>AirPods Pro 2nd Gen</td><td><span class="badge badge-success">5</span></td><td>#599</td><td>Amazon</td><td>USPS</td><td class="mono text-amber">1R2RF23423</td><td><span class="badge badge-danger">6 Dec</span></td><td><span class="badge badge-success">Generated</span></td><td><a href="s18-selling-shipping-sendpo.html"><button class="btn btn-sm btn-success">Shipped</button></a></td><td></td><td><a href="not-required/s18-selling-shipping-step-1.html"><i class="fa fa-arrow-right fa-lg fa-fw text-sky" aria-hidden="true"></i></a></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order')"></i></td><td><i class="fa fa-trash-o fa-lg fa-fw"></i></td></tr>
+				
+              <tr><td class="mono">#ORD-8835</td><td><img src="https://placehold.co/30x30" width="30px" height="30px" class="rounded"></td><td>TechCorp Inc.</td><td>iPad Pro 12.9" x5</td><td><span class="badge badge-success">5</span></td><td>#1299</td><td>Shopify</td><td>Standard Ground</td><td class="mono text-sky">FEDX18844229</td><td><span class="badge badge-danger">2 Dec</span></td><td><span class="badge badge-success">Generated</span></td><td><a href="s18-selling-shipping-sendpo.html"><button class="btn btn-sm btn-success">Shipped</button></a></td><td></td><td><a href="not-required/s18-selling-shipping-step-1.html"><i class="fa fa-arrow-right fa-lg fa-fw text-sky" aria-hidden="true"></i></a></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order')"></i></td><td><i class="fa fa-trash-o fa-lg fa-fw"></i></td>
+				</tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+	
+  <!-- ALL MODALS Form -->
+	
+  <!-- Create Order Modal: Form -->
+  <div class="modal-overlay" id="modal-order">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Create Order</h2><p>Fill in Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-order')">×</button>
+      </div>
+      <div class="modal-body">
+		    <!---->
+			  <div class="table-card">
+				<div class="table-scroll">
+				  <table class="data-table">
+					<thead><tr><th>Order #</th><th>BCode</th><th>Customer</th><th>Product</th><th>Qty</th><th>Price</th><th>Channel</th><th>Carrier</th><th>Tracking</th><th>Delivery Date</th><th>Delivery Age</th><th>Label</th><th>Status</th><th></th></tr></thead>
+					<tbody>
+					  <tr><td class="mono">#ORD-8841</td><td><img src="https://placehold.co/30x30" width="30px" height="30px" class="rounded"></td><td>Richard</td><td>Rugged Laptops</td><td><span class="badge badge-success">5</span></td><td>#2221</td><td>Amazon</td><td>--</td><td class="mono text-sky">--</td><td>24 Sep</td><td><span class="badge badge-success">2Days</span></td><td><button class="btn btn-ghost btn-sm">Generate</button></td><td><button onclick="openModal('modal-checklist')"  class="btn btn-sm btn-ghost">New</button></td><td><i class="fa fa-trash-o fa-lg fa-fw"></i></td></tr>
+					</tbody>
+				  </table>
+				</div>
+			</div>
+		  <!---->
+		  
+		  
+		    <div class="divider-line"></div>
+		  
+		  	 <div class="form-group"><label class="form-label">Vendor</label><select class="input"><option>Nexhi</option><option>Parts4pc</option><option>Cables4Computer</option><option>racks4server</option><option>soho-voip</option></select></div> 
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px">
+			
+			<div class="form-group"><label class="form-label">#Item No</label><input class="input" type="text" placeholder="#Item-1234"/></div>
+			<div class="form-group"><label class="form-label">Product Title</label><input class="input" type="text" placeholder="HP Elite laptop"/></div>
+			<div class="form-group"><label class="form-label">Cost/u</label><input class="input" type="text" placeholder="#399"/></div>
+			<div class="form-group"><label class="form-label">Qty</label><input class="input" type="text" placeholder="123"/></div>
+			<div class="form-group"><label class="form-label">Selling Price</label><input class="input" type="text" placeholder="$499"/></div>
+			<div class="form-group"><label class="form-label">Channel</label><input class="input" type="text" placeholder="Ebay"/></div>
+			<div class="form-group"><label class="form-label">Carrier</label><input class="input" type="text" placeholder="Standard Ground"/></div>
+			<div class="form-group"><label class="form-label">Tracking</label><input class="input" type="text" placeholder="--"/></div>
+			<div class="form-group"><label class="form-label">Delivery Date</label><input class="input" type="text" placeholder="Expected Delivery Date"/></div>
+			<div class="form-group"><label class="form-label">Label</label><input class="input" type="text" placeholder="--"/></div>
+			<div class="form-group"><label class="form-label">Status</label><select class="input"><option>New</option><option>Send PO</option><option>PO Sent</option><option>Shipped</option></select></div>
+         </div><!--input-row-end-->
+		 
+		  
+		
+		  
+		
+		  
+		  
+          </div><!--modal-body-->
+		  
+      <div class="modal-footer">
+		  <button class="btn btn-ghost">+Add Item</button>
+        <button class="btn btn-primary" onclick="openModal('modal-billingaddress')">Continue</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	  	
+	
+	
+	
+	<!--BillingAddress Modal--> 
+	 <!-- Create Order Modal: Form -->
+  <div class="modal-overlay" id="modal-billingaddress">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Billing & Shipping Address </h2><p>Fill in the details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-billingaddress')">×</button>
+      </div>
+      <div class="modal-body">
+		  	  
+        <div class="kit-section" id="tables">
+		<div class="demo">
+					<div class="demo-lbl type-s7" style="color:var(--accent-2)">Bill Address</div>
+					<div class="demo-body">
+						 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px">
+							<div class="form-group"><label class="form-label">First Name</label><input class="input" type="text" placeholder="First Name"/></div>
+							<div class="form-group"><label class="form-label">Last Name</label><input class="input" type="text" placeholder="Last Name"/></div>
+							<div class="form-group"><label class="form-label">Company</label><input class="input" type="text" placeholder="Company"/></div>
+							<div class="form-group"><label class="form-label">Email:</label><input class="input" type="text" placeholder="Email"/></div>
+							<div class="form-group"><label class="form-label">Ph:</label><input class="input" type="text" placeholder="Phone Number"/></div>
+							<div class="form-group"><label class="form-label">Fax:</label><input class="input" type="text" placeholder="Fax Number"/></div>
+							<div class="form-group"><label class="form-label">Address</label><input class="input" type="text" placeholder="address"/></div>
+							<div class="form-group"><label class="form-label">City</label><input class="input" type="text" placeholder="City"/></div>
+							<div class="form-group"><label class="form-label">State</label><input class="input" type="text" placeholder="State"/></div>
+							<div class="form-group"><label class="form-label">Zipcode</label><input class="input" type="text" placeholder="Zip Code"/></div>
+						</div>
+					</div>
+			  	</div>
+
+		<div class="demo" ><div class="demo-lbl type-s7" style="color:var(--accent-2)" >Shipping Address</div>
+				<div class="demo-body">
+					<label class="checkbox-wrap">
+          				<input type="checkbox" checked/> Same as Billing Address
+        			</label>
+					<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px">
+						<div class="form-group"><label class="form-label">First Name</label><input class="input" type="text" placeholder="First Name"/></div>
+						<div class="form-group"><label class="form-label">Last Name</label><input class="input" type="text" placeholder="Last Name"/></div>
+						<div class="form-group"><label class="form-label">Company</label><input class="input" type="text" placeholder="Company"/></div>
+						<div class="form-group"><label class="form-label">Email:</label><input class="input" type="text" placeholder="Email"/></div>
+						<div class="form-group"><label class="form-label">Ph:</label><input class="input" type="text" placeholder="Phone Number"/></div>
+						<div class="form-group"><label class="form-label">Fax:</label><input class="input" type="text" placeholder="Fax Number"/></div>
+						<div class="form-group"><label class="form-label">Address</label><input class="input" type="text" placeholder="address"/></div>
+						<div class="form-group"><label class="form-label">City</label><input class="input" type="text" placeholder="City"/></div>
+						<div class="form-group"><label class="form-label">State</label><input class="input" type="text" placeholder="State"/></div>
+						<div class="form-group"><label class="form-label">Zipcode</label><input class="input" type="text" placeholder="Zip Code"/></div>
+					</div>
+
+				</div>
+			  </div>
+		
+		<div class="demo">
+			   <div class="demo-lbl type-s7" style="color:var(--accent-2)">Handling & Tax charges for Zipcode<span class="badge badge-success" >"95035"</span></div>
+				<div class="demo-body">
+					<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+						<div class="form-group"><label class="form-label">Handling</label><input class="input" type="text" placeholder="$0.00"/></div>
+
+						<div class="form-group"><label class="form-label">Tax</label><input class="input" type="text" placeholder="$0.00"/></div>
+					</div>
+					<div class="table-card" style="margin-top:20px;">
+					<div class="table-scroll">
+					  <table class="data-table">
+						<thead><tr><th>Ship Type</th><th>Actual Charges</th><th>Estimated</th></tr></thead>
+						<tbody>
+							<tr>
+								<td class="mono">Standard Shipping</td>
+								<td class="mono">$19.99</td>
+								<td class="mono"><input class="input" type="text" placeholder="$0.00"/></td>
+							</tr>
+						  </tbody>
+						</table>
+					</div>
+					</div>
+			</div>
+		</div>
+		 
+          </div><!--modal-body-->
+		  
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-billingaddress')">Cancel</button>
+        <button class="btn btn-primary" onclick="openModal('modal-orderinfo')">Next</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	
+	
+	
+	
+	<!--ORDER INFO Modal-->
+	
+	 <div class="modal-overlay" id="modal-orderinfo">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Order Information </h2><p>Fill in the details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-orderinfo')">×</button>
+      </div>
+      	<div class="modal-body">
+		  	  
+        	<div class="demo-body">
+						 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+							<div class="form-group"><label class="form-label">Select Channel</label><select class="input"><option>Amazon</option><option>EBay</option><option>Walmart</option><option>Rekuten</option><option>IMS</option><option>Amazon Canada</option><option>Amazon UK</option><option>Vendor Express</option><option>Amazon Mexico</option><option>Nexhi</option><option>Bonanza</option><option>Back Market</option><option>NewEgg</option><option>Net Terms</option><option>Credit Card</option><option>Free Shipping</option></select></div>
+							 <div class="form-group"><label class="form-label">Order By</label><input class="input" type="text" placeholder="Amazon"/></div>
+							<div class="form-group"><label class="form-label">Cust PO Number</label><input class="input" type="text" placeholder="AutoGenenrate / from amazon"/></div>
+							<div class="form-group"><label class="form-label">PO Date</label><input class="input" type="text" placeholder="Current Date"/></div>
+							<div class="form-group"><label class="form-label">Commission</label><input class="input" type="text" placeholder="$0.00"/></div>
+							<div class="form-group"><label class="form-label">Sales Executive</label><input class="input" type="text" placeholder="Sales Representative"/></div>
+							
+						</div>
+						
+						<div class="form-group" style="margin-top:10px;"><label class="form-label">Comments</label><textarea class="input" placeholder="Add notes&#8230;"></textarea></div>
+						
+						<div class="form-group" style="padding:5px 5px;">
+							<label class="form-label">Registered Customer</label><input class="input" type="text" placeholder="online@parts4pc.com"/></div>
+					
+						
+						<div class="form-group" style="padding:5px 5px;"><label class="chk"><input type="checkbox" checked/>Send Registration Mail to Customer</label></div>
+						<div class="form-group"style="padding:5px 5px;"><label class="chk"><input type="checkbox" checked/>Send Notification to Customer</label>
+						</div> 
+					
+						
+					</div>
+		
+          </div><!--modal-body-->
+		  
+      <div class="modal-footer">
+        <a href="s18-selling-shipping.html"><button class="btn btn-ghost">Cancel</button></a>
+        <a href="s18-selling-shipping.html"><button class="btn btn-primary">Save Order</button></a>
+      </div>
+    </div>
+  </div><!--modal-body-->  
+	  
+	 
+	  
+	  
+	<!--Check List Modal-->  
+	
+	<!-- Create Order Modal: Form -->
+  <div class="modal-overlay" id="modal-checklist">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Order Verification</h2><p>Pre-ship checklist for the Order</p></div>
+        <button class="modal-close" onclick="closeModal('modal-checklist')">×</button>
+      </div>
+      <div class="modal-body">
+		  	  
+        <div class="steps">
+						  <div class="step-col"><div class="step-circle done">&#10003;</div><div class="step-lbl">Verification</div></div>
+						  <div class="step-line done"></div>
+						  <div class="step-col"><div class="step-circle done">&#10003;</div><div class="step-lbl">Testing</div></div>
+						  <div class="step-line done"></div>
+						  <div class="step-col"><div class="step-circle active">3</div><div class="step-lbl active">Approved</div></div>
+						  <div class="step-line"></div>
+						  <div class="step-col"><div class="step-circle">4</div><div class="step-lbl">Ready to Ship</div></div>
+						  <div class="step-line"></div>
+						  <div class="step-col"><div class="step-circle">5</div><div class="step-lbl">Shipped</div></div>
+					</div>
+				<!---->
+		  
+          </div>
+		  
+		  
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-checklist')">Cancel</button>
+        <button class="btn btn-primary">Next</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	  	
+					 
+	
+<script src="assets/shared.js"></script>
+
+</body>
+</html>

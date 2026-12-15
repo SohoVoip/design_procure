@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>s18-Order Placed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Sell<span>Us</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-Purchased-bill.html">
+		<span class="material-icons" title="Purchased Bill">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Purchased Bill</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  
+	  	<a class="nav-item" href="generate-reports.html">
+			<span class="material-icons" title="report">person</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Generate Reports</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">person</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+		  
+	  <a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a>
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  	</div>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside>
+	
+	<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">Order Processing</div>
+      <div class="topbar-breadcrumb"><span>Placed on: 17 Sep</span><span class="sep">›</span><span>Amazon Order</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+     
+	 <div class="kit-section" id="cards">
+	  <div class="settings-card"><div class="settings-card-hdr"><h3>Order Timeline</h3></div><div style="display:flex;flex-direction:column;gap:12px">
+		  <div class="steps">
+			  <div class="step-col"><div class="step-circle active">&#10003;</div><div class="step-lbl active">Order Placed</div><div class="step-lbl">17 Sep 2026</div></div>
+			  <div class="step-line"></div>
+			  <div class="step-col"><div class="step-circle">2</div><div class="step-lbl active">Payment</div><div class="step-lbl">18 Sep 2026</div></div>
+			  <div class="step-line"></div>
+			  <div class="step-col"><div class="step-circle">3</div><div class="step-lbl">Verifying & Packaging</div><div class="step-lbl">19 Sep 2026</div></div>
+			  <div class="step-line"></div>
+			  <div class="step-col"><div class="step-circle">4</div><div class="step-lbl">Shipped</div><div class="step-lbl">20 Sep 2026</div></div>
+			  <div class="step-line"></div>
+			  <div class="step-col"><div class="step-circle">5</div><div class="step-lbl">Delivered</div><div class="step-lbl">24 Sep 2026</div></div>
+			</div>
+		</div>
+	</div>
+</div>  
+
+<!-- ═══════════ 2Columns ═══════════ -->
+
+
+        <div class="stats-row" style="grid-template-columns:repeat(6,1fr)">
+		<div class="stat-mini"><div class="val text-green">Richard</div><div class="lbl">California-94999, US</div></div>	
+	 	<div class="stat-mini"><div class="val text-accent">ORD-1234</div><div class="lbl">17 Sep 2026</div></div>
+        <div class="stat-mini"><div class="val text-amber">$2221</div><div class="lbl">Value + Tax</div></div>
+        <div class="stat-mini"><div class="val text-green">5</div><div class="lbl">Units</div></div>
+        <div class="stat-mini"><div class="val text-rose">UPI</div><div class="lbl">Payment Mode</div></div>
+        <div class="stat-mini"><div class="val text-green">24 Sep</div><div class="lbl">Delivery Date</div></div>
+		</div>  
+  
+	  	  
+	<!--  
+	  
+	  
+	<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px">
+		
+		
+		<div class="demo"><div class="demo-lbl type-s7" style="color:var(--accent-2)">Bill From<div class="spacer"></div><span><i class="fa fa-pencil-square-o fa-lg fa-fw"></i></span></div>
+		<div class="demo-body">
+			<div class="type-s4">TechDeals LLC ·</div>
+			<div class="type-s6">1313 N Milpitas Blvd #285
+								Milpitas, CA 95035
+								United States</div>
+			<div class="type-s6">Phone: +1 408-834-4297</div>
+	  	</div>
+	  </div>
+		
+	  <div class="demo"><div class="demo-lbl type-s7" style="color:var(--accent-2)" >Bill To<div class="spacer"></div><span><i class="fa fa-pencil-square-o fa-lg fa-fw"></i></span></div>
+		<div class="demo-body">
+			
+              <div style="font-weight:600;color:var(--text)">Namosolutions</div>
+			<div class="type-s6">1313 N Milpitas Blvd #285
+			Milpitas, CA 95035
+			United States</div>
+			<div class="type-s6">Phone: +1 408-834-4297</div>
+			
+	  	</div>
+	  </div>
+		
+		
+		
+	</div>  --><!-- ═══════════ Kit-Section ═══════════ -->
+	
+	 
+	  
+	
+	
+<!-- ═══════════ DATA GRID ═══════════ -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Product</th><th>SKU</th><th>QTY</th><th>Unit Price</th><th>Tax</th><th>Amount</th><th></th></tr></thead>
+            <tbody>
+              	<tr>
+					<td>1</td><td>Dell Latitude 5480</td><td>234543</td><td>1</td><td>$400</td><td>2%</td><td>$450</td><td><span><i class="fa fa-pencil-square-o fa-lg fa-fw"></i></span></td>
+				</tr>
+				<tr>
+					<td>2</td><td>Dell Latitude 5424</td><td>456456</td><td>1</td><td>$400</td><td>2%</td><td>$500</td><td><span><i class="fa fa-pencil-square-o fa-lg fa-fw"></i></span></td>
+				</tr>
+				<tr>
+					<td>3</td><td>Dell Latitude 5050</td><td>345436</td><td>1</td><td>$400</td><td>2%</td><td>$500</td><td><span><i class="fa fa-pencil-square-o fa-lg fa-fw"></i></span></td>
+				</tr>
+				<tr>
+					<td>4</td><td>Dell Latitude 5473</td><td>567456</td><td>1</td><td>$400</td><td>2%</td><td>$550</td><td><span><i class="fa fa-pencil-square-o fa-lg fa-fw"></i></span></td>
+				</tr>
+				<tr>
+					<td>5</td><td>Dell Latitude 5423</td><td>567456</td><td>1</td><td>$400</td><td>2%</td><td>$550</td><td><span><i class="fa fa-pencil-square-o fa-lg fa-fw"></i></span></td>
+				</tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<!--DATA GRID-END-->
+		<div class="demo"><div class="demo-lbl type-s7" style="color:var(--accent-2)" >Generate Lable<div class="spacer"></div></div>
+		<div class="demo-body col-center">
+			<div class="type-s4" style="font-weight:600;color:var(--text)">RCH-1232-3233-3432</div>
+			<div class="flex"><button class="btn btn-ghost">Regenerate</button><button class="btn btn-ghost">Print</button></div>
+			
+	  	</div>
+		</div>
+	  
+	  
+	<div class="demo">
+			<div class="demo-row">
+				<div class="spacer"></div>
+				<button class="btn btn-ghost"><span><i class="fa fa-download fa-lg" aria-hidden="true"></i></span></button>
+				<a href="s18-selling-shipping.html"><button class="btn btn-ghost">Save as Draft</button></a>
+				<a href="s18-selling-shipping-payment.html"><button class="btn btn-primary">Confirm Order</button></a>
+			</div>
+		</div>
+	  
+
+	  
+<!--MODELS-->  
+	  
+	  
+
+	  
+
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+
+</body>
+</html>

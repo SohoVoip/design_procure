@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Procure<span>Flow</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-invoices.html">
+		<span class="material-icons" title="Invoice">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Invoices</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	  
+    <a class="nav-item" href="s13-product-pickup-bol.html">
+		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
+      <span class="stage-num">S13</span>
+      <span class="nav-label">Product Pickup (BOL)</span>
+    </a>
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">person</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+		  
+	  <a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a>
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  	</div>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Overview</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+     <!-- <div class="page-header">
+        <h1>Procurement & eCommerce Dashboard</h1>
+        <p>Real-time overview across procurement pipeline and multi-channel sales operations.</p>
+      </div>
+-->
+      <!-- KPI CARDS: Row 1 -->
+      <div class="kpi-grid">
+        <div class="kpi-card c-accent">
+          <div class="kpi-top">
+            <div class="kpi-icon" style="background:var(--accent-dim)">🎯</div>
+            <div class="kpi-badge badge-up">↑ 18%</div>
+          </div>
+          <div class="kpi-value" style="color:var(--accent-2)">248</div>
+          <div class="kpi-label">Total Purchase Opportunities</div>
+          <div class="kpi-sub">42 new this week</div>
+        </div>
+        <div class="kpi-card c-amber">
+          <div class="kpi-top">
+            <div class="kpi-icon" style="background:var(--amber-dim)">⏳</div>
+            <div class="kpi-badge badge-warning">→ 3 urgent</div>
+          </div>
+          <div class="kpi-value" style="color:var(--amber)">37</div>
+          <div class="kpi-label">Pending Purchase Orders</div>
+          <div class="kpi-sub">$142K total value</div>
+        </div>
+        <div class="kpi-card c-green">
+          <div class="kpi-top">
+            <div class="kpi-icon" style="background:var(--green-dim)">🏦</div>
+            <div class="kpi-badge badge-up">↑ 7%</div>
+          </div>
+          <div class="kpi-value" style="color:var(--green)">$1.84M</div>
+          <div class="kpi-label">Inventory Value</div>
+          <div class="kpi-sub">4,218 SKUs tracked</div>
+        </div>
+        <div class="kpi-card c-sky">
+          <div class="kpi-top">
+            <div class="kpi-icon" style="background:var(--sky-dim)">📋</div>
+            <div class="kpi-badge badge-up">↑ 5%</div>
+          </div>
+          <div class="kpi-value" style="color:var(--sky)">1,492</div>
+          <div class="kpi-label">Active Listings</div>
+          <div class="kpi-sub">Across 6 platforms</div>
+        </div>
+      </div>
+
+      <!-- KPI CARDS: Row 2 -->
+      <div class="kpi-grid" style="margin-bottom:22px">
+        <div class="kpi-card c-violet">
+          <div class="kpi-top">
+            <div class="kpi-icon" style="background:rgba(139,92,246,0.15)">🛒</div>
+            <div class="kpi-badge badge-up">↑ 12%</div>
+          </div>
+          <div class="kpi-value" style="color:#a78bfa">184</div>
+          <div class="kpi-label">Orders Today</div>
+          <div class="kpi-sub">+22 vs yesterday</div>
+        </div>
+        <div class="kpi-card c-green">
+          <div class="kpi-top">
+            <div class="kpi-icon" style="background:var(--green-dim)">💰</div>
+            <div class="kpi-badge badge-up">↑ 9%</div>
+          </div>
+          <div class="kpi-value" style="color:var(--green)">$28,640</div>
+          <div class="kpi-label">Revenue Today</div>
+          <div class="kpi-sub">MTD: $618,240</div>
+        </div>
+        <div class="kpi-card c-teal">
+          <div class="kpi-top">
+            <div class="kpi-icon" style="background:rgba(20,184,166,0.15)">🏆</div>
+            <div class="kpi-badge badge-neutral">→ Stable</div>
+          </div>
+          <div class="kpi-value" style="color:#2dd4bf">73.4%</div>
+          <div class="kpi-label">BuyBox Win Rate</div>
+          <div class="kpi-sub">Target: 75% | −1.6pts</div>
+        </div>
+        <div class="kpi-card c-amber">
+          <div class="kpi-top">
+            <div class="kpi-icon" style="background:var(--amber-dim)">⭐</div>
+            <div class="kpi-badge badge-up">↑ 0.2</div>
+          </div>
+          <div class="kpi-value" style="color:var(--amber)">4.72</div>
+          <div class="kpi-label">Vendor Rating Score</div>
+          <div class="kpi-sub">Avg of 86 vendors</div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 1 -->
+      <div class="chart-grid-2" style="margin-bottom:16px">
+        <!-- Monthly Revenue Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Monthly Revenue</div>
+              <div class="chart-sub">2025–2026 · Net Revenue vs COGS</div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Revenue</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Profit</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chartRevenue"></canvas></div>
+        </div>
+
+        <!-- Purchase Opps vs Approved -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Opportunities vs Approved</div>
+              <div class="chart-sub">Monthly qualification rate</div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#818cf8"></div>Incoming</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Approved</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--rose)"></div>Rejected</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chartOpps"></canvas></div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 2 -->
+      <div class="chart-grid-2">
+        <!-- Top Selling Products -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Top Selling Products</div>
+              <div class="chart-sub">Units sold this month</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chartProducts"></canvas></div>
+        </div>
+
+        <!-- Vendor Performance -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Vendor Performance</div>
+              <div class="chart-sub">Score vs On-Time Delivery %</div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Rating</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>On-Time%</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chartVendor"></canvas></div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW: Recent Activity + Pipeline Summary -->
+      <div class="chart-grid-2" style="margin-top:16px">
+        <div class="table-card">
+          <div class="table-card-header">
+            <h3>Recent Transactions</h3>
+            <span class="badge badge-info">Live Feed</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr>
+                <th>Order ID</th><th>Product</th><th>Channel</th><th>Amount</th><th>Status</th>
+              </tr></thead>
+              <tbody>
+                <tr><td class="mono">#ORD-8841</td><td>iPhone 14 Pro 256GB</td><td>Amazon</td><td class="mono text-green">$1,249</td><td><span class="badge badge-success">Shipped</span></td></tr>
+                <tr><td class="mono">#ORD-8840</td><td>MacBook Air M2</td><td>eBay</td><td class="mono text-green">$1,099</td><td><span class="badge badge-info">Processing</span></td></tr>
+                <tr><td class="mono">#ORD-8839</td><td>Samsung S24 Ultra</td><td>Walmart</td><td class="mono text-green">$899</td><td><span class="badge badge-success">Delivered</span></td></tr>
+                <tr><td class="mono">#ORD-8838</td><td>AirPods Pro 2nd Gen</td><td>Amazon</td><td class="mono text-green">$229</td><td><span class="badge badge-warning">Pending</span></td></tr>
+                <tr><td class="mono">#ORD-8837</td><td>iPad Pro 12.9"</td><td>Shopify</td><td class="mono text-green">$799</td><td><span class="badge badge-danger">Return</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-card-header">
+            <h3>Pipeline Stage Summary</h3>
+            <span class="badge badge-purple">14 Stages</span>
+          </div>
+          <div style="padding:12px 16px; display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <span style="font-size:12px;color:var(--text-2)">S1–S4 · Procurement</span>
+                <span style="font-size:12px;font-family:'DM Mono',monospace;color:var(--accent-2)">68 active</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill pf-accent" style="width:68%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <span style="font-size:12px;color:var(--text-2)">S5–S8 · Acquisition</span>
+                <span style="font-size:12px;font-family:'DM Mono',monospace;color:var(--green)">41 active</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill pf-green" style="width:41%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <span style="font-size:12px;color:var(--text-2)">S9–S11 · eCommerce</span>
+                <span style="font-size:12px;font-family:'DM Mono',monospace;color:var(--amber)">112 active</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill pf-amber" style="width:82%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <span style="font-size:12px;color:var(--text-2)">S12–S14 · Fulfillment</span>
+                <span style="font-size:12px;font-family:'DM Mono',monospace;color:var(--sky)">184 active</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:75%;background:linear-gradient(90deg,#0ea5e9,var(--sky))"></div></div>
+            </div>
+            <hr class="divider-line"/>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px">
+              <div style="text-align:center;padding:10px;background:var(--bg-3);border-radius:8px">
+                <div style="font-size:18px;font-weight:700;color:var(--green);font-family:'DM Mono',monospace">96.2%</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:2px">Order Fulfillment Rate</div>
+              </div>
+              <div style="text-align:center;padding:10px;background:var(--bg-3);border-radius:8px">
+                <div style="font-size:18px;font-weight:700;color:var(--accent-2);font-family:'DM Mono',monospace">2.3 days</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:2px">Avg Procurement Cycle</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+	  
+	  
+<!--SALE CHANNELS-->
+<div class="kit-section">	  
+<div>
+	<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:10px;">
+         
+		<div class="stat-mini" style="text-align:center" >
+          <div style="font-size:22px;margin-bottom:4px">🟠</div>
+          <div class="val text-amber" style="font-size:16px">624</div>
+          <div class="lbl">Amazon</div>
+        </div>
+        <div class="stat-mini" style="text-align:center">
+          <div style="font-size:22px;margin-bottom:4px">🔵</div>
+          <div class="val" style="font-size:16px;color:#60a5fa">312</div>
+          <div class="lbl">eBay</div>
+        </div>
+        <div class="stat-mini " style="text-align:center">
+          <div style="font-size:22px;margin-bottom:4px">🟡</div>
+          <div class="val text-amber" style="font-size:16px">198</div>
+          <div class="lbl">Walmart</div>
+        </div>
+        <div class="stat-mini" style="text-align:center">
+          <div style="font-size:22px;margin-bottom:4px">🟢</div>
+          <div class="val text-green" style="font-size:16px">184</div>
+          <div class="lbl">Shopify</div>
+        </div>
+        <div class="stat-mini" style="text-align:center">
+          <div style="font-size:22px;margin-bottom:4px">🟣</div>
+          <div class="val text-accent" style="font-size:16px">98</div>
+          <div class="lbl">NewEgg</div>
+        </div>
+		<div class="stat-mini" style="text-align:center">
+          <div style="font-size:22px;margin-bottom:4px">🟠</div>
+          <div class="val text-accent" style="font-size:16px">98</div>
+          <div class="lbl">BackMarket</div>
+        </div>
+		<div class="stat-mini" style="text-align:center">
+          <div style="font-size:22px;margin-bottom:4px">🔵</div>
+          <div class="val text-accent" style="font-size:16px">98</div>
+          <div class="lbl">GovDeals</div>
+        </div>
+        <div class="stat-mini" style="text-align:center">
+          <div style="font-size:22px;margin-bottom:4px">⚪</div>
+          <div class="val" style="font-size:16px;color:var(--text-2)">76</div>
+          <div class="lbl">Other</div>
+        </div>
+      </div>
+</div>
+ 
+</div><!--SALES CHANNEL GRID-END-->
+	  	  
+	  
+	  
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  setTimeout(() => { chartDefaults(); initDashboardCharts(); }, 80);
+});
+</script>
+</body>
+</html>

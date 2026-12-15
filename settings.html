@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Procure<span>Flow</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-invoices.html">
+		<span class="material-icons" title="Invoice">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Invoices</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	  
+    <a class="nav-item" href="s13-product-pickup-bol.html">
+		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
+      <span class="stage-num">S13</span>
+      <span class="nav-label">Product Pickup (BOL)</span>
+    </a>
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">person</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+		  
+	  <a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a>
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  	</div>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">Settings</div>
+      <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Dashboard Preferences</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+      <div class="page-header" style="margin-bottom:28px">
+        <h1>Settings</h1>
+        <p>Customize your ProcureFlow dashboard experience</p>
+      </div>
+
+      <!-- Settings Grid -->
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1000px">
+
+        <!-- ── APPEARANCE ── -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:18px">🎨</span>
+              <h2>Appearance</h2>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-label">Theme</div>
+            <div style="display:flex;gap:10px;margin-top:10px">
+              <button class="theme-btn" onclick="setTheme('dark')" id="theme-dark" style="background:var(--accent-dim);color:var(--accent-2);border:1px solid var(--accent)">
+                <span style="font-size:20px">🌙</span> Dark
+              </button>
+              <button class="theme-btn" onclick="setTheme('light')" id="theme-light" style="background:var(--card);color:var(--text-2);border:1px solid var(--divider)">
+                <span style="font-size:20px">☀️</span> Light
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-group" style="margin-top:20px">
+            <div class="settings-label">Font Size</div>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+              <button class="btn btn-ghost" style="padding:8px 12px" onclick="decreaseFontSize()">−</button>
+              <div style="flex:1;text-align:center">
+                <span style="font-family:'DM Mono',monospace;font-weight:600;font-size:15px;color:var(--text)" id="fontSizeDisplay">100%</span>
+              </div>
+              <button class="btn btn-ghost" style="padding:8px 12px" onclick="increaseFontSize()">+</button>
+            </div>
+            <div style="margin-top:12px;padding:12px;background:var(--bg-3);border-radius:8px;text-align:center">
+              <span style="font-size:12px;color:var(--text-2)">Current: <span id="fontSizeValue" style="font-weight:600;font-family:'DM Mono',monospace">14px</span></span>
+            </div>
+            <button class="btn btn-ghost" style="margin-top:10px;width:100%;justify-content:center" onclick="resetFontSize()">Reset to Default</button>
+          </div>
+        </div>
+
+        <!-- ── DISPLAY ── -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:18px">📊</span>
+              <h2>Display</h2>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <label class="settings-toggle">
+              <input type="checkbox" id="compactMode" onchange="toggleCompactMode()" style="cursor:pointer"/>
+              <span style="margin-left:10px">Compact Mode</span>
+            </label>
+            <p style="font-size:12px;color:var(--text-3);margin-top:6px">Reduce padding and spacing throughout the dashboard</p>
+          </div>
+
+          <div class="settings-group" style="margin-top:18px">
+            <label class="settings-toggle">
+              <input type="checkbox" id="animationsEnabled" checked onchange="toggleAnimations()" style="cursor:pointer"/>
+              <span style="margin-left:10px">Animations</span>
+            </label>
+            <p style="font-size:12px;color:var(--text-3);margin-top:6px">Enable smooth transitions and interactive effects</p>
+          </div>
+
+          <div class="settings-group" style="margin-top:18px">
+            <label class="settings-toggle">
+              <input type="checkbox" id="highContrast" onchange="toggleHighContrast()" style="cursor:pointer"/>
+              <span style="margin-left:10px">High Contrast</span>
+            </label>
+            <p style="font-size:12px;color:var(--text-3);margin-top:6px">Increase color contrast for better readability</p>
+          </div>
+        </div>
+
+        <!-- ── DASHBOARD ── -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:18px">📋</span>
+              <h2>Dashboard</h2>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <label class="settings-toggle">
+              <input type="checkbox" id="showKPILabels" checked onchange="toggleKPILabels()" style="cursor:pointer"/>
+              <span style="margin-left:10px">Show KPI Labels</span>
+            </label>
+            <p style="font-size:12px;color:var(--text-3);margin-top:6px">Display detailed labels on KPI cards</p>
+          </div>
+
+          <div class="settings-group" style="margin-top:18px">
+            <label class="settings-toggle">
+              <input type="checkbox" id="autoRefresh" onchange="toggleAutoRefresh()" style="cursor:pointer"/>
+              <span style="margin-left:10px">Auto-Refresh Data</span>
+            </label>
+            <p style="font-size:12px;color:var(--text-3);margin-top:6px">Automatically refresh dashboard every 5 minutes</p>
+          </div>
+
+          <div class="settings-group" style="margin-top:18px">
+            <label class="settings-toggle">
+              <input type="checkbox" id="showNotifications" checked onchange="toggleNotifications()" style="cursor:pointer"/>
+              <span style="margin-left:10px">Desktop Notifications</span>
+            </label>
+            <p style="font-size:12px;color:var(--text-3);margin-top:6px">Receive alerts for important events</p>
+          </div>
+        </div>
+
+        <!-- ── DATA & PRIVACY ── -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:18px">🔐</span>
+              <h2>Data & Privacy</h2>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-label">Local Storage</div>
+            <p style="font-size:12px;color:var(--text-2);margin-top:6px">All preferences are saved locally in your browser</p>
+            <button class="btn btn-ghost" style="margin-top:10px;width:100%;justify-content:center" onclick="clearAllSettings()">Clear All Preferences</button>
+          </div>
+
+          <div class="settings-group" style="margin-top:18px">
+			 <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Application</div>
+            <div class="settings-label">Export Settings</div>
+            <p style="font-size:12px;color:var(--text-2);margin-top:6px">Download your settings as a JSON file</p>
+            <button class="btn btn-primary" style="margin-top:10px;width:100%;justify-content:center;gap:8px" onclick="exportSettings()">
+              ⬇ Export Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- ── ABOUT ── -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:18px">ℹ️</span>
+              <h2>About</h2>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="padding:12px;background:var(--bg-3);border-radius:8px">
+              <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Application</div>
+              <div style="font-weight:600;color:var(--text)">ProcureFlow Dashboard</div>
+            </div>
+            <div style="padding:12px;background:var(--bg-3);border-radius:8px">
+              <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Version</div>
+              <div style="font-weight:600;color:var(--text)">v1.0.0</div>
+            </div>
+            <div style="padding:12px;background:var(--bg-3);border-radius:8px">
+              <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Build Date</div>
+              <div style="font-weight:600;color:var(--text)" id="buildDate">March 2026</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+
+</body>
+</html>

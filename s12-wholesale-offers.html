@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>s12—Wholesale Offers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+	
+	
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Procure<span>Flow</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-invoices.html">
+		<span class="material-icons" title="Invoice">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Invoices</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	  
+    <a class="nav-item" href="s13-product-pickup-bol.html">
+		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
+      <span class="stage-num">S13</span>
+      <span class="nav-label">Product Pickup (BOL)</span>
+    </a>
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">person</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+		  
+	  <a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a>
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  	</div>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">Stage 12 — Wholesale Offers</div>
+      <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Wholesale Offers</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+      
+      <div class="stats-row" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-mini"><div class="val text-accent">278</div><div class="lbl">Active WS Offers</div></div>
+        <div class="stat-mini"><div class="val text-green">$184K</div><div class="lbl">WS Revenue MTD</div></div>
+        <div class="stat-mini"><div class="val text-amber">42</div><div class="lbl">B2B Clients</div></div>
+        <div class="stat-mini"><div class="val text-green">22.1%</div><div class="lbl">Avg WS Margin</div></div>
+        <div class="stat-mini"><div class="val text-sky">18</div><div class="lbl">Open Quote Requests</div></div>
+      </div>
+
+	  
+
+	  
+	   <div class="toolbar" style="margin-top:16px"  id="modals">
+        <input class="search-input" placeholder="🔍  Search PO number, vendor, product..."/>
+        <button class="btn btn-primary" onclick="openModal('modal-lot')">+ Create New Offer</button>
+        <button class="btn btn-ghost">Import excel</button>
+        <!--<select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
+          <option>All Status</option><option>Qty</option><option>Approved</option><option>Fulfilled</option><option>Cancelled</option>
+        </select>-->
+        <div class="spacer"></div>
+        <span class="badge badge-warning">37 Pending Approval</span>
+      </div>
+	  
+<!-- ═══════════ CARD-1 GRID ═══════════ -->
+	  <div class="stage-grid">
+		  
+        <div class="info-card">
+			
+          <div class="chart-header">
+			  <h2>LAPTOP MIX 10th Gen</h2>
+			  <div class="chart-legend"><div class="legend-item"><a href="s12-wholesale-offers-details.html" target="_parent"><button class="btn btn-ghost">Product Details<i class="fa fa-arrow-right"></i></button></a></div></div>
+		  </div>
+			
+          	<div class="chart-grid-2">
+				<div style="vertical-align:top;"><img src="https://placehold.co/100x150" width="100%" height="100%" class="rounded"></div>
+				<div style="line-height: 24px;">
+					
+					<div class="chart-title">LOT #4234122<span class="text-green" style="padding-left: 10px;">Open</span></div>
+					<div class="text-green">Saturday, April 5 / 02:00–04:00 UTC.</div>
+				
+					<table class="data-table">
+					<tr><td>No. Of Items</td><td>250</td></tr>
+					<tr><td>Lot Size</td><td>Medium</td></tr>
+					<tr><td>Condition</td><td>Good</td></tr>
+					<tr><td>Customer</td><td>WHOLESALE</td></tr>
+					<tr><td>Category</td><td>Laptop</td></tr>
+					</table>
+					
+					<div class="spacer"></div>
+					<div class="type-s4">Start <span class="badge badge-success type-s4">$5500</span></div>
+					<div class="text-accent">2 Submitted offers under review</div>
+					
+				</div>
+				
+			</div>
+			<div align="center"><button class="btn btn-primary" onclick="openModal('modal-offer')"  style="margin-top:10px;width:100%;justify-content:center">Make Offer</button></div>
+		</div>
+		<!--INFO-CARD-1-END-->
+		
+			
+		<!--INFO-CARD-2-->  
+		<div class="info-card">
+			
+          <div class="chart-header">
+			  <h2>LAPTOP MIX 10th Gen</h2>
+			  <div class="chart-legend"><div class="legend-item"><a href="s12-wholesale-offers-details.html" target="_parent"><button class="btn btn-ghost">Product Details<i class="fa fa-arrow-right"></i></button></a></div></div>
+		  </div>
+			
+          	<div class="chart-grid-2">
+				<div style="vertical-align:top;"><img src="https://placehold.co/100x150" width="100%" height="100%" class="rounded"></div>
+				<div style="line-height: 24px;">
+					
+					<div class="chart-title">LOT #4234122<span class="text-green" style="padding-left: 10px;">Open</span></div>
+					<div class="text-green">Saturday, April 5 / 02:00–04:00 UTC.</div>
+				
+					<table class="data-table">
+					<tr><td>No. Of Items</td><td>250</td></tr>
+					<tr><td>Lot Size</td><td>Medium</td></tr>
+					<tr><td>Condition</td><td>Good</td></tr>
+					<tr><td>Customer</td><td>WHOLESALE</td></tr>
+					<tr><td>Category</td><td>Laptop</td></tr>
+					</table>
+					
+					<div class="spacer"></div>
+					<div class="type-s4">Start <span class="badge badge-success type-s4">$5500</span></div>
+					<div class="text-accent">2 Submitted offers under review</div>
+					
+					
+				</div>
+				
+			</div>
+			<div align="center"><button class="btn btn-primary"  onclick="openModal('modal-offer')"  style="margin-top:10px;width:100%;justify-content:center">Make Offer</button></div>
+		</div>
+		<!--INFO-CARD-2-END-->
+		  
+		  
+		 
+		  
+      </div>
+<!-- ═══════════ CARD GRID END ═══════════ -->
+
+	  
+
+
+ <!-- OFFER Modal: Form -->
+  <div class="modal-overlay" id="modal-lot">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <div><h2>Create a Lot</h2><p>Create lot for the wholesale market</p></div>
+        <button class="modal-close" onclick="closeModal('modal-lot')">×</button>
+      </div>
+      <div class="modal-body">
+		  	  
+		  	<!--<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px"> </div>input-row-end-->
+					<div class="form-group"><label class="form-label">Lot Name</label><input class="input" type="text" placeholder="Name this lot"/></div>
+					<div class="form-group"><label class="form-label">Upload Excel</label>
+						<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/><div class="form-hint">Pick products for the stock inventory </div>
+					</div>
+		  		<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+					<div class="form-group"><label class="form-label">Minimum Bid</label><input class="input" type="text" placeholder="$2000"/></div>
+		  			<div class="form-group"><label class="form-label">Start Date</label><input class="input" type="date" placeholder="Start Date"/></div>
+					<div class="form-group"><label class="form-label">End Date</label><input class="input" type="date" placeholder="End Date"/></div>
+				</div><!--input-row-end-->
+		  
+		  <div class="divider-line"></div>
+		  
+				<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+					<div class="form-group"><label class="form-label">Category</label><input class="input" type="text" placeholder="laptops"/></div>
+					<div class="form-group" ><label class="form-label">Lot Size</label><select class="input"><option>Large</option><option>Medium</option><option>Small</option></select></div>
+					<div class="form-group" ><label class="form-label">Condition</label><select class="input"><option>Excellent</option><option>Good</option><option>Average</option></select></div>
+					<div class="form-group"><label class="form-label">Seller</label><input class="input" type="text" placeholder="Phone/Email"/></div>
+					
+			  </div><!--input-row-end-->
+		  
+		  		
+		  
+		  	<div class="divider-line"></div>
+		  
+					<div class="form-group"><label class="form-label">Add Photos</label>
+						<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+					</div>
+		  
+					<div class="form-group" style="padding-top:10px;"><label class="form-label">Message / Notes</label><textarea class="input" type="text" placeholder="Add any special instructions…"></textarea></div>
+		  	
+	</div>
+		  
+		   
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-lot')">Cancel</button>
+        <button class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	  
+	  	  
+	  
+	  
+	  
+	  
+	  
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+
+
+
+</body>
+</html>
