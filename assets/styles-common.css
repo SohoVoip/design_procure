@@ -156,13 +156,18 @@ canvas{display:block;width:100%!important;height:100%!important;}
 .badge-dot::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:middle;}
 
 /* ── 9. Data tables ── */
-.data-table{width:100%;border-collapse:collapse;}
+.data-table{width:100%;border-collapse:separate;border-spacing:0;}
 .data-table th{text-align:left;padding:10px 14px;font-size:11px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--divider);background-color: var(--bg-3);}
-.data-table thead{position: sticky;top:0px; z-index: 1;}
+.data-table thead{position: sticky;top:0px; z-index: 2;}
 .data-table td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--divider);color:var(--text);}
+/* ── sticky column ── */
+.data-table .sticky-col{position:sticky;left:var(--left,0);z-index:1;}
+.data-table td.sticky-col{background-color:var(--card);border-right: 1px solid var(--divider);}
+
 .data-table tr:last-child td{border-bottom:none;}
-.data-table tr:hover td{background:var(--divider);}
-.data-table tfoot{border-top: 1px solid var(--divider);color:var(--green);}
+.data-table tr:hover td{box-shadow:inset 0 0 0 100vmax var(--divider);}
+.data-table tfoot{color:var(--green);}
+.data-table tfoot td{border-top: 1px solid var(--divider);}
 .data-table .mono{font-family:'DM Mono',monospace;font-size:12px;}
 .inner-table td{padding:5px 5px;font-size:13px;}
 
@@ -453,23 +458,9 @@ hr.kit-hr{border:none;border-top:1px solid var(--divider);margin:72px 0;}
 .input-group .input{border-radius:var(--radius-sm) 0 0 var(--radius-sm);}
 .input-group .btn{border-radius:0 var(--radius-sm) var(--radius-sm) 0;flex-shrink:0;}
 textarea.input{resize:vertical;min-height:80px;line-height:1.55;}
-select.input{    box-sizing: border-box;
-    appearance: none;
-    -webkit-appearance: none;
+select.input{appearance: none;
     -moz-appearance: none;
-
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E");
-
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 12px;
-    padding-right: 30px;
-}
-option{
-  box-sizing: border-box;
-
-
-}
+    -webkit-appearance: none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23636788' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;}
 .input-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 .irow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 .checkbox-wrap,.radio-wrap{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--text-2);user-select:none;}
@@ -509,7 +500,7 @@ option{
 .acc-item:last-child{border-bottom:none;}
 .acc-hdr{display:flex;align-items:center;justify-content:flex-start; gap:30px; padding:15px 20px;cursor:pointer;background:var(--card);font-size:14px;font-weight:600;color:var(--text-2);transition:var(--trans);user-select:none;}
 .acc-hdr:hover{background:var(--divider);}
-.acc-hdr.open{color:var(--accent-2);background:var(--bg-2);}
+.acc-hdr.open{color:var(--accent-2);background:var(--accent-glow);}
 .acc-ico{font-size:20px;transition:transform .25s;color:var(--text-3);}
 .acc-hdr.open .acc-ico{transform:rotate(45deg);color:var(--accent-2);}
 .acc-body{max-height:0;overflow:hidden;transition:max-height .32s ease;}
@@ -853,8 +844,18 @@ select {
     appearance: none;
     -moz-appearance: none;
     -webkit-appearance: none;
+background: var(--input-bg);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-family: DM Sans,sans-serif;
+  font-size: 13px;
+  color: var(--text-2);
+  outline: none;
+  transition: var(--trans);
+  cursor: pointer;
 
 }
 :not(div.modal-body) > form {
    padding:24px;
-}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+}
