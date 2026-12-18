@@ -479,6 +479,7 @@
 </div>
  
 </div><!--TOP-STOCK-END-->
+  
 
 		<div class="kpi-card c-sky inv-smart-card">
 			<div class="settings-card-hdr"><span class="material-icons" style="font-size:17px">auto_awesome</span><h3>Smart Inventory Search</h3></div>
@@ -493,8 +494,7 @@
 
 	   <div class="toolbar" style="margin-top:16px"  id="modals">
         <input class="search-input" placeholder="🔍  Search PO number, vendor, product..."/>
-        <button class="btn btn-primary" onclick="openModal('modal-Inventory')">+ Add Product</button>
-        <button class="btn btn-ghost" type="button" onclick="toggleExcelUploadCard(true)"><span class="material-icons">upload_file</span> Upload Excel</button>
+        <button class="btn btn-primary" type="button" onclick="toggleExcelUploadCard(true)"><span class="material-icons">upload_file</span> Upload Excel</button><button class="btn btn-ghost" onclick="openModal('modal-Inventory')">+ Add Product</button>
 		<a href="generate-reports.html"><button class="btn btn-ghost">Generate Reports</button></a>
     <button class="btn btn-ghost" data-action="toggle-filter"><span class="material-icons">filter_list</span>Advanced Filter</button>
         
@@ -503,8 +503,11 @@
         </select>-->
         <div class="spacer"></div>
 
-        <span class="badge badge-success">Total Products : 134345</span>
+        <span class="badge badge-danger">New Lot: 4</span>
+		   <span class="badge badge-success">Total Products : 134345</span>
       </div>
+	  
+	  
       <div class="toolbar" id="invFilterBar">
           <select id="f_category" aria-label="Category"></select>
           <select id="f_brand" aria-label="Brand"></select>
@@ -514,23 +517,24 @@
           </select>
           <button class="btn btn-ghost btn-sm" data-action="clear-filters">Clear filters</button>
         </div>
+	  
+<!-- UPLOAD MODAL -->	  
 <div class="excel-upload-card" id="excelUploadCard" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="excelUploadTitle">
   <div class="excel-upload-modal">
   <div class="modal-header">
     <div>
-      <h2 id="excelUploadTitle">LOT Upload Excel / CSV File</h2>
+      <h2 id="excelUploadTitle">Upload LOT Excel / CSV File</h2>
       <p>Add a lot name and choose the Excel or CSV file you want to upload.</p>
     </div>
     <button type="button" class="modal-close" onclick="toggleExcelUploadCard(false)" aria-label="Close">×</button>
   </div>
   <div class="excel-upload-body">
-    <div class="excel-sample-download" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;margin-bottom:18px;border:1px dashed var(--divider);border-radius:10px;background:#1a2044;">
-      <div>
-        <strong style="display:block;margin-bottom:4px;">Download the sample file</strong>
-        <span class="text-muted" style="font-size:12px;">Use this reference template, add your product details, and then upload the completed file.</span>
-      </div>
-      <button type="button" class="btn btn-ghost" id="excelSampleDownload"><span class="material-icons">download</span> Download Sample </button>
-    </div>
+    
+	  <div class="demo" style="padding: 20px;" align="center"><span style="padding:10px;"><i class="fa fa-camera fa-4x" aria-hidden="true"></i></span>
+		  <p>Take Picture</p>
+	  </div>
+	  
+	  
     <div class="form-group" style="margin-bottom:14px;">
       <label class="form-label" for="excelLotName">File / Lot Name</label>
       <input type="text" id="excelLotName" class="input" placeholder="Enter a name for this lot (optional)">
@@ -538,38 +542,51 @@
     <input type="file" id="excelUploadInput" accept=".xlsx,.xls,.xlsm,.csv" hidden>
     <button type="button" class="upload-zone" id="excelSelectFile" aria-label="Select Excel or CSV file">
       <div class="uz-icon">📊</div>
-      <div class="uz-text"><strong>Select Excel / CSV File</strong><br><span id="excelSelectedFile">Click here to browse or drag &amp; drop your file</span></div>
+      <div class="uz-text"><strong>Upload Excel File</strong><br><span id="excelSelectedFile">Click here to browse or drag &amp; drop your file</span></div>
       <div class="uz-hint">Accepted formats: XLSX, XLS, XLSM and CSV. First row should contain column headers.</div>
     </button>
+	  
     <div class="excel-upload-actions">
-      <button type="button" class="btn btn-ghost" onclick="toggleExcelUploadCard(false)">Cancel</button>
-      <button type="button" class="btn btn-primary" id="excelUploadSubmit"><span class="material-icons">cloud_upload</span> Upload</button>
+		<button type="button" class="btn btn-ghost" id="excelSampleDownload"><span class="material-icons">download</span> Download Sample Template </button>
+		<div class="spacer"></div>
+      	<button type="button" class="btn btn-ghost" onclick="toggleExcelUploadCard(false)">Cancel</button>
+      	<button type="button" class="btn btn-primary" id="excelUploadSubmit"><span class="material-icons">cloud_upload</span> Upload</button>
     </div>
+	  
     <div id="excelUploadMessage" class="text-muted" role="status" aria-live="polite"></div>
   </div>
   </div>
 </div>
 
-<!-- 10 ACCORDION -->
+	  
+<!-- Kit-Section ACCORDION -->
 <div class="kit-section" id="accordion">
 
-	<div class="kit-eyebrow">Stock Visibility By Lot </div>
-	
+
   <div class="acc">
-	  
+	  <div class="table-card-header"><h3>Stock Lots Visibility</h3><span class="badge badge-success">5 New</span></div>
     <div class="acc-item">
-	<div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span class="">22 Sep</span><span class="text-muted">|</span><span>L300926-A</span><span class="text-muted">|</span><span>HP Laptops</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span></div>
+	<div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></span><span class="text-muted">|</span><span class="">22 Sep</span><span class="text-muted">|</span><span>L300926-A</span><span class="text-muted">|</span><span>HP Laptops</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span><span class="text-muted">|</span>
+		<div class="av-group">
+			<a href="s15-product-listing.html"><div class="av av-sm" style="background:#f59e0b">AZ</div></a>
+			<a href="s15-product-listing.html"><div class="av av-sm" style="background:#3D820D">EB</div></a>
+			<a href="s15-product-listing.html"><div class="av av-sm" style="background:#0071F3">WM</div></a>
+		</div>
+	</div>
+		
 		<div class="acc-body">
 			<div class="acc-inner">
 	<!-- ═══════════ DATA GRID ═══════════ -->
       <div class="table-card">
         <div class="table-scroll">
           <table class="data-table">
-            <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>ASIN</th><th>SKU</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
+            <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th class="sticky-col" >Product/Title</th><th>Category</th><th>ASIN</th><th class="sticky-col" style="--left:110px;" >SKU</th><th class="sticky-col" style="--left:190px;">Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
             <tbody>
               	<tr>
-					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA1</td><td>HP-Touchscreen</td><td>Laptop</td>
-					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA1</td>
+					<td class="sticky-col">HP-Touchscreen</td>
+					<td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
@@ -578,14 +595,14 @@
 					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
 					<td><span class="badge badge-success">Active</span></td>
-					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
 					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
 				</tr>
 				
 				<tr>
-					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA2</td><td>HP-Touchscreen</td><td>Laptop</td>
-					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA2</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
@@ -594,15 +611,15 @@
 					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
 					<td><span class="badge badge-success">Active</span></td>
-					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
 					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
 				</tr>
 				
 				
 				<tr>
-					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA3</td><td>HP-Touchscreen</td><td>Laptop</td>
-					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA3</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
@@ -611,13 +628,13 @@
 					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
 					<td><span class="badge badge-success">Active</span></td>
-					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
 					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
 				</tr>
 				<tr>
-					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td>HP-Touchscreen</td><td>Laptop</td>
-					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
@@ -626,7 +643,7 @@
 					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
 					<td><span class="badge badge-success">Active</span></td>
-					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
 					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
 				</tr>
@@ -641,32 +658,84 @@
 		</div><!-- acc-body -->
 	  </div><!-- acc-item -->
 	  
-    <div class="acc-item"><div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span>16 Aug</span><span class="text-muted"><span class="text-muted">|</span></span><span>L300926-B</span><span class="text-muted"><span class="text-muted">|</span></span><span>Dell Lattitude Regged</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span></div>
+    <div class="acc-item"><div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></span><span class="text-muted">|</span><span>16 Aug</span><span class="text-muted"><span class="text-muted">|</span></span><span>L300926-B</span><span class="text-muted"><span class="text-muted">|</span></span><span>Dell Lattitude Regged</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span></div>
 		<div class="acc-body">
 			<div class="acc-inner">
 			<!-- ═══════════ DATA GRID ═══════════ -->
 			  <div class="table-card">
 				<div class="table-scroll">
 				  <table class="data-table">
-					<thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>ASIN</th><th>SKU</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
-					<tbody>
-						<tr>
-							<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LB1</td><td>HP-Touchscreen</td><td>Laptop</td>
-							<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge badge-success">A</span></td><td>$800</td>
-							<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
-							<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
-							<td><span class="badge badge-success">Active</span></td>
-							<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
-							<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
-							<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
-						</tr>
-					</tbody>
-				  </table>
+            <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th class="sticky-col" >Product/Title</th><th>Category</th><th>ASIN</th><th class="sticky-col" style="--left:110px;" >SKU</th><th class="sticky-col" style="--left:190px;">Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
+            <tbody>
+              	<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA1</td>
+					<td class="sticky-col">HP-Touchscreen</td>
+					<td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA2</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+				
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA3</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+			
+            </tbody>
+          </table>
 				</div>
 			  </div>
 			<!--DATA GRID-END-->
@@ -675,31 +744,83 @@
 		</div><!-- acc-body -->
 	  </div><!-- acc-item -->
 	  
-    <div class="acc-item"><div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span>20 Jul</span><span class="text-muted">|</span><span>L300926-C</span><span class="text-muted">|</span><span>Microsoft Surface Pro</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span></div>
+    <div class="acc-item"><div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></span><span class="text-muted">|</span><span>20 Jul</span><span class="text-muted">|</span><span>L300926-C</span><span class="text-muted">|</span><span>Microsoft Surface Pro</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span></div>
 		<div class="acc-body"><div class="acc-inner">
 			<!-- ═══════════ DATA GRID ═══════════ -->
 			  <div class="table-card">
 				<div class="table-scroll">
 				  <table class="data-table">
-					<thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>ASIN</th><th>SKU</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
-					<tbody>
-						<tr>
-							<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LC1</td><td>HP-Touchscreen</td><td>Laptop</td>
-							<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge badge-success">A</span></td><td>$800</td>
-							<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
-							<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
-							<td><span class="badge badge-success">Active</span></td>
-							<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
-							<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
-							<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
-						</tr>
-					</tbody>
-				  </table>
+            <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th class="sticky-col" >Product/Title</th><th>Category</th><th>ASIN</th><th class="sticky-col" style="--left:110px;" >SKU</th><th class="sticky-col" style="--left:190px;">Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
+            <tbody>
+              	<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA1</td>
+					<td class="sticky-col">HP-Touchscreen</td>
+					<td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA2</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+				
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA3</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+			
+            </tbody>
+          </table>
 				</div>
 			  </div>
 			<!--DATA GRID-END-->
@@ -708,31 +829,83 @@
 		</div><!-- acc-body -->
 	  </div><!-- acc-item -->
 	  
-    <div class="acc-item"><div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span>22 Jun</span><span class="text-muted">|</span><span>L300926-D</span><span class="text-muted">|</span><span>Mix Brand Laptops</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span></div>
+    <div class="acc-item"><div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></span><span class="text-muted">|</span><span>22 Jun</span><span class="text-muted">|</span><span>L300926-D</span><span class="text-muted">|</span><span>Mix Brand Laptops</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span></div>
 		<div class="acc-body"><div class="acc-inner">
 			<!-- ═══════════ DATA GRID ═══════════ -->
 			  <div class="table-card">
 				<div class="table-scroll">
 				  <table class="data-table">
-					<thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>ASIN</th><th>SKU</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
-					<tbody>
-						<tr>
-							<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LD1</td><td>HP-Touchscreen</td><td>Laptop</td>
-							<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge badge-success">A</span></td><td>$800</td>
-							<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
-							<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
-							<td><span class="badge badge-success">Active</span></td>
-							<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
-							<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
-							<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
-						</tr>
-					</tbody>
-				  </table>
+            <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th class="sticky-col" >Product/Title</th><th>Category</th><th>ASIN</th><th class="sticky-col" style="--left:110px;" >SKU</th><th class="sticky-col" style="--left:190px;">Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
+            <tbody>
+              	<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA1</td>
+					<td class="sticky-col">HP-Touchscreen</td>
+					<td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA2</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+				
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA3</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+			
+            </tbody>
+          </table>
 				</div>
 			  </div>
 			<!--DATA GRID-END-->
@@ -740,31 +913,83 @@
 		</div><!-- acc-body -->
 	  </div><!-- acc-item -->
 	  
-    <div class="acc-item"><div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span>22 May</span><span class="text-muted">|</span><span>L300926-E</span><span class="text-muted">|</span><span>Panasonic FZ</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span></div>
+    <div class="acc-item"><div class="acc-hdr" onclick="toggleAcc(this)"><span class="acc-ico">+</span><span><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></span><span class="text-muted">|</span><span>22 May</span><span class="text-muted">|</span><span>L300926-E</span><span class="text-muted">|</span><span>Panasonic FZ</span><span class="text-muted">|</span><span>Qty: 123</span><span class="text-muted">|</span><span>Sold: 53</span><span class="text-muted">|</span><span>Cost: $2253</span><span class="text-muted">|</span><span class="badge badge-success" >Products Listed : 60</span><span class="text-muted">|</span><span class="badge badge-danger">Not Listed: 10</span></div>
 		<div class="acc-body"><div class="acc-inner">
 			<!-- ═══════════ DATA GRID ═══════════ -->
 			  <div class="table-card">
 				<div class="table-scroll">
 				  <table class="data-table">
-					<thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>ASIN</th><th>SKU</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
-					<tbody>
-						<tr>
-							<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LE1</td><td>HP-Touchscreen</td><td>Laptop</td>
-							<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
-							<td><span class="badge badge-success">A</span></td><td>$800</td>
-							<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
-							<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
-							<td><span class="badge badge-success">Active</span></td>
-							<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
-							<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
-							<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
-						</tr>
-					</tbody>
-				  </table>
+            <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th class="sticky-col" >Product/Title</th><th>Category</th><th>ASIN</th><th class="sticky-col" style="--left:110px;" >SKU</th><th class="sticky-col" style="--left:190px;">Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
+            <tbody>
+              	<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA1</td>
+					<td class="sticky-col">HP-Touchscreen</td>
+					<td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA2</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+				
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA3</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				<tr>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
+					<td><span class="badge badge-success">Active</span></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
+					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
+				</tr>
+				
+			
+            </tbody>
+          </table>
 				</div>
 			  </div>
 			<!--DATA GRID-END-->
@@ -774,20 +999,37 @@
 	  </div><!-- acc-item -->
 	  
   </div>
+</div><!-- Kit-Section End -->
+	  
+	  
+	  
 
- </div>
-  
-<div class="kit-section">
-	 <div class="kit-eyebrow">Individual product</div>
-  <!-- ═══════════ DATA GRID ═══════════ -->
-      <div class="table-card">
-        <div class="table-scroll">
+
+
+
+
+<!-- 11 TABS -->
+<div class="kit-section" id="tabs">
+  <div class="demo">
+	  	
+	  <div class="demo-body">
+		<div class="tab-bar">
+		  <div class="tab-btn on" onclick="swTab(this,'t1')"><h4>Individual Items</h4></div>
+		  <div class="tab-btn" onclick="swTab(this,'t2')"><h4>Upgraded Items</h4></div>
+		  <div class="tab-btn" onclick="swTab(this,'t3')"><h4>Dismantle Items</h4></div>
+		</div>
+		  
+    <div id="t1" class="tab-panel on">
+		<!-- ═══════════ INDIVIDUAL PRODUCTS DATA GRID ═══════════ -->  
+		<div class="table-scroll">
           <table class="data-table">
-            <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>ASIN</th><th>SKU</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
+            <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th class="sticky-col" >Product/Title</th><th>Category</th><th>ASIN</th><th class="sticky-col" style="--left:110px;" >SKU</th><th class="sticky-col" style="--left:190px;">Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Listed On</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Min-BuyBox</th><th>Spec/Note</th><th>History</th><th>Status</th><th>ACTION</th><th>Location</th><th></th></tr></thead>
             <tbody>
               	<tr>
-					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA1</td><td>HP-Touchscreen</td><td>Laptop</td>
-					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA1</td>
+					<td class="sticky-col">HP-Touchscreen</td>
+					<td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
@@ -796,14 +1038,14 @@
 					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
 					<td><span class="badge badge-success">Active</span></td>
-					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
 					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
 				</tr>
 				
 				<tr>
-					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA2</td><td>HP-Touchscreen</td><td>Laptop</td>
-					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA2</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
@@ -812,15 +1054,15 @@
 					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
 					<td><span class="badge badge-success">Active</span></td>
-					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
 					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
 				</tr>
 				
 				
 				<tr>
-					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA3</td><td>HP-Touchscreen</td><td>Laptop</td>
-					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA3</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
@@ -829,13 +1071,13 @@
 					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
 					<td><span class="badge badge-success">Active</span></td>
-					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
 					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
 				</tr>
 				<tr>
-					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td>HP-Touchscreen</td><td>Laptop</td>
-					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
+					<td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td class="sticky-col">HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td class="sticky-col" style="--left:110px;">SKU1234</td><td class="sticky-col" style="--left:190px;">SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td><td><span class="badge badge-success">5</span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
 					<td><span class="badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
@@ -844,7 +1086,7 @@
 					<td>$750</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
 					<td><span class="badge badge-success">Active</span></td>
-					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>List product</option><option>Repair</option><option>Upgrade</option><option>Dismantal</option></select></td>
+					<td><select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:4px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Move to</option><option>Wholesale</option><option>Retail</option><option>Upgrade</option><option>Dismantal</option></select></td>
 					<td><button class="btn btn-ghost"><i class="fa fa-location-arrow fa-lg fa-fw" onclick="openModal('modal-location')" aria-hidden="true"></i></button></td>
 					<td><i class="fa fa-pencil-square-o  fa-lg fa-fw" onclick="openModal('modal-Inventory')"></i></td>
 				</tr>
@@ -853,15 +1095,12 @@
             </tbody>
           </table>
         </div>
-      </div>
-</div>
-
-	  
-<div class="kit-section">
-	 <!-- ═══════════ DATA GRID ═══════════ -->
-      <div class="table-card">
-		   <div class="table-card-header"><h3>Upgraded products </h3><span class="badge badge-success">5 New</span></div>
-        <div class="table-scroll">
+      
+	</div><!--Tab-1-End-->
+		  
+    <div id="t2" class="tab-panel">
+		<!-- ═══════════ UPGRADED PRODUCTS DATA GRID ═══════════ -->	  
+		<div class="table-scroll">
           <table class="data-table">
             <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>ASIN</th><th>SKU</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Cost</th><th>Upgraded</th><th>Stages</th><th>Upgraded cost</th><th>Spec/Note</th><th>Action</th><th></th></tr></thead>
             <tbody>
@@ -917,11 +1156,79 @@
             </tbody>
           </table>
         </div>
-      </div>
-  
-</div>
-	  
+      
+	</div><!--Tab-2-End-->
+		  
+    <div id="t3" class="tab-panel">
+		<!-- ═══════════ DISMANTLE PRODUCTS DATA GRID ═══════════ -->	  
+		<div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>ASIN</th><th>SKU</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Cost</th><th>Upgraded</th><th>Stages</th><th>Upgraded cost</th><th>Spec/Note</th><th>Action</th><th></th></tr></thead>
+            <tbody>
+              	
+				<tr>
+					<td>1day</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td>HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>512gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-List')"><span class="text-sky">2 upgrades</span></button></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')"><span class="text-sky">Process</span></button></td>
+					<td><span class="badge badge-success">$1000</span></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><button class="btn btn-primary btn-sm">Sync to Stock</button></td>
+					<td><a href="s25-product-upgrade-Step-1.html"><button class="btn btn-ghost btn-sm">View</button></a></td>
+				</tr>
+				
+				<tr>
+					<td>1day</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td>HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>512gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-List')"><span class="text-sky">2 upgrades</span></button></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')"><span class="text-sky">Process</span></button></td>
+					<td><span class="badge badge-success">$1000</span></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><a href="s25-product-upgrade-Step-1.html"><button class="btn btn-ghost btn-sm">View</button></a></td>
+				</tr>
+				
+				<tr>
+					<td>1day</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td>HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>512gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-List')"><span class="text-sky">2 upgrades</span></button></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')"><span class="text-sky">Process</span></button></td>
+					<td><span class="badge badge-success">$1000</span></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><a href="s25-product-upgrade-Step-1.html"><button class="btn btn-ghost btn-sm">View</button></a></td>
+				</tr>
 
+            </tbody>
+          </table>
+        </div>
+      
+	</div><!--Tab-3-End-->
+		  
+    
+		  
+  	</div><!--demo-body-->
+	</div><!--demo-->
+</div><!--Kit-->
+<hr class="kit-hr"/>	  
+	  
+	  
+	  
   </div><!-- /content -->
 </div><!-- /main -->
 	
@@ -971,7 +1278,7 @@
 		 	<div class="divider-line"></div>
 		  	<div class="form-group"><label class="form-label">Location</label><select class="input"><option>WH-A01</option><option>WH-B01</option><option>WH-C01</option></select></div>
 		  	<div class="form-group"><label class="form-label">Location Notes</label><textarea class="input" placeholder="Add any special instructions…"></textarea></div>
-		  	<div class="form-group"><label class="form-label">Save this product to</label><select class="input"><option>Product Listing</option><option>Wholesale Offer</option><option>Retail Offer</option><option>Upgrade Stock</option><option>Repair Stock</option><option>Requirement Request</option></select></div>
+		  	<div class="form-group"><label class="form-label">Save this product to</label><select class="input"><option>Wholesale </option><option>Retail</option><option>Upgrade</option></select></div>
           </div>
 		  
 		  
@@ -1806,5 +2113,5 @@ function toggleAcc(h){
   });
 })();
 </script>
-\n</body>
+</body>
 </html>
