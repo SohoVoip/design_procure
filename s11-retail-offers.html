@@ -3,16 +3,33 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>s11—Retail Offers</title>
+<title>s11—Retail-Offers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" href="assets/styles-common.css"/>	
-<!--<link rel="stylesheet" href="assets/styles-common.css"/>	
 <!--<link rel="stylesheet" href="assets/styles.css"/>-->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+<style>
+
+/* Excel / CSV upload modal */
+#excelUploadCard{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(0,0,0,.66);backdrop-filter:blur(3px);overflow-y:auto}
+#excelUploadCard.is-open{display:flex!important}
+.excel-upload-modal{width:min(620px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:var(--card-bg, var(--surface, #18202d));border:1px solid var(--divider);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+.excel-upload-card .modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px;border-bottom:1px solid var(--divider)}
+.excel-upload-card .modal-header h2{margin:0;font-size:19px}
+.excel-upload-card .modal-header p{margin:5px 0 0;color:var(--text-2);font-size:12px}
+.excel-upload-card .modal-close{flex:none}
+.excel-upload-body{padding:20px 22px}
+.excel-upload-card .upload-zone{width:100%;box-sizing:border-box;cursor:pointer;color:var(--text-2);font:inherit;text-align:center;background:var(--input-bg);border:1px dashed var(--divider);border-radius:var(--radius-sm);padding:22px 14px}
+.excel-upload-card .upload-zone:hover,.excel-upload-card .upload-zone.drag-over{border-color:var(--accent-2);background:var(--amber-dim)}
+.excel-upload-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+#excelUploadMessage{font-size:12px;margin-top:10px}
+@media(max-width:600px){#excelUploadCard{padding:10px}.excel-upload-card .modal-header{padding:16px}.excel-upload-body{padding:16px}.excel-upload-actions{justify-content:stretch}.excel-upload-actions .btn{flex:1}}
+</style>
 </head>
 <body>
 
@@ -25,7 +42,7 @@
         <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
       </svg>
     </div>
-    <div class="logo-text">Procure<span>Flow</span></div>
+    <div class="logo-text">Sell<span>Us</span></div>
   </div>
 
   <div class="sidebar-nav">
@@ -69,10 +86,10 @@
       <span class="nav-label">Purchase Orders</span>
       <span class="nav-badge">37</span>
     </a>
-    <a class="nav-item" href="s7-invoices.html">
-		<span class="material-icons" title="Invoice">receipt_long</span>
+    <a class="nav-item" href="s7-Purchased-bill.html">
+		<span class="material-icons" title="Purchased Bill">receipt_long</span>
       <span class="stage-num">S7</span>
-      <span class="nav-label">Invoices</span>
+      <span class="nav-label">Purchased Bill</span>
       <span class="nav-badge">14</span>
     </a>
     <a class="nav-item" href="s8-payment-processing.html">
@@ -92,12 +109,7 @@
       <span class="stage-num">S10</span>
       <span class="nav-label">Product Delivery</span>
     </a>
-	  
-    <a class="nav-item" href="s13-product-pickup-bol.html">
-		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
-      <span class="stage-num">S13</span>
-      <span class="nav-label">Product Pickup (BOL)</span>
-    </a>
+	
     <a class="nav-item" href="s14-receiving-verification.html">
 		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
       <span class="stage-num">S14</span>
@@ -146,12 +158,26 @@
 		  <span class="nav-label">Sales Statements</span>
 		</a>
 	  
+	  <a class="nav-item" href="Purchase-tracking.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Purchase Tracking</span>
+		</a>
+	  
 	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	   
+	  	<a class="nav-item" href="generate-reports.html">
+			<span class="material-icons" title="report">analytics</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Generate Reports</span>
+		</a>
+	  
 	  	<a class="nav-item" href="s26-employee.html">
-			<span class="material-icons" title="Employee">person</span>
+			<span class="material-icons" title="Employee">done_all</span>
 		  <span class="stage-num">S26</span>
 		  <span class="nav-label">Sale Channels</span>
 		</a>
+	  
 	  	<a class="nav-item" href="s27-Auctions.html">
 			<span class="material-icons" title="Auctions">gavel</span>
 		  <span class="stage-num">S27</span>
@@ -162,12 +188,33 @@
 		  <span class="stage-num">S19</span>
 		  <span class="nav-label">Customer Feedback</span>
 		</a>
-		  
-	  <a class="nav-item" href="s25-product-upgrade.html">
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  
+	  
+	  <div class="sidebar-section-label text-accent">PRODUCT UPGRADE</div>
+	  	<a class="nav-item" href="s25-product-upgrade.html">
 		  <span class="material-icons" title="Product Upgrade">build</span>
 		  <span class="stage-num">S25</span>
 		  <span class="nav-label">Product Upgrade</span>
+		</a> 
+
+		<a class="nav-item" href="s26-upgraded-product-inventory.html">
+		  <span class="material-icons" title="Upgraded-Inventory">build</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Upgraded-Inventory</span>
 		</a>
+
 	  
 	  <a class="nav-item" href="s29-tasks.html">
 		  <span class="material-icons" title="Task List">assignment_turned_in</span>
@@ -175,17 +222,12 @@
 		  <span class="nav-label">Task List</span>
 		</a>
 	  
-		<a class="nav-item" href="s21-vendor-rating.html">
-			<span class="material-icons" title="Vendor Rating">star</span>
-		  <span class="stage-num">S21</span>
-		  <span class="nav-label">Vendor Rating</span>
-		</a>
-	  	<a class="nav-item" href="s28-user-management.html">
-			<span class="material-icons" title="User Management">interests</span>
-		  <span class="stage-num">S28</span>
-		  <span class="nav-label">User Management</span>
-		</a>
+	  
+	  
 	  	</div>
+	
+	
+	  
 
   <div class="sidebar-footer">
     <a class="nav-item" href="settings.html">
@@ -207,7 +249,7 @@
       </svg>
     </button>
     <div>
-      <div class="topbar-title">Stage 11 — Retail Offers</div>
+      <div class="topbar-title">S11 — Retail Offers</div>
       <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Retail Offers</span></div>
     </div>
     <div class="topbar-right">
@@ -228,85 +270,174 @@
   <!-- CONTENT -->
   <div id="content">
 
+	    
       <div class="stats-row" style="grid-template-columns:repeat(5,1fr)">
-        <div class="stat-mini"><div class="val text-accent">1,214</div><div class="lbl">Active Retail Offers</div></div>
-        <div class="stat-mini"><div class="val text-green">73.4%</div><div class="lbl">Buy Box Win Rate</div></div>
-        <div class="stat-mini"><div class="val text-amber">$1,184</div><div class="lbl">Avg Offer Price</div></div>
-        <div class="stat-mini"><div class="val text-green">28.4%</div><div class="lbl">Avg Gross Margin</div></div>
-        <div class="stat-mini"><div class="val text-rose">88</div><div class="lbl">Suppressed Listings</div></div>
-      </div>
-      <div class="stage-grid" style="margin-top:16px">
-        <div class="chart-card">
-          <div class="chart-header"><div><div class="chart-title">Revenue by Retail Channel</div><div class="chart-sub">This month in $K</div></div></div>
-          <div class="chart-wrap"><canvas id="chartRetailRev"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-header"><div><div class="chart-title">Offer Price vs Buy Box Gap</div><div class="chart-sub">Distribution of price competitiveness</div></div></div>
-          <div class="chart-wrap"><canvas id="chartBBGap"></canvas></div>
-        </div>
-      </div>
-      <!-- Channel strip -->
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0">
-        <div class="kpi-card c-amber" style="padding:14px 18px">
-          <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">Amazon</div>
-          <div style="font-size:22px;font-weight:700;font-family:'DM Mono',monospace;color:var(--amber)">624</div>
-          <div style="font-size:11px;color:var(--text-2);margin-top:4px">Active · 76% BB win</div>
-          <div class="progress-bar" style="margin-top:8px"><div class="progress-fill pf-amber" style="width:76%"></div></div>
-        </div>
-        <div class="kpi-card c-sky" style="padding:14px 18px">
-          <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">eBay</div>
-          <div style="font-size:22px;font-weight:700;font-family:'DM Mono',monospace;color:var(--sky)">312</div>
-          <div style="font-size:11px;color:var(--text-2);margin-top:4px">Active · Retail + Auction</div>
-          <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:68%;background:linear-gradient(90deg,#0ea5e9,var(--sky))"></div></div>
-        </div>
-        <div class="kpi-card c-green" style="padding:14px 18px">
-          <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">Walmart</div>
-          <div style="font-size:22px;font-weight:700;font-family:'DM Mono',monospace;color:var(--green)">198</div>
-          <div style="font-size:11px;color:var(--text-2);margin-top:4px">Active · Marketplace</div>
-          <div class="progress-bar" style="margin-top:8px"><div class="progress-fill pf-green" style="width:62%"></div></div>
-        </div>
-        <div class="kpi-card c-violet" style="padding:14px 18px">
-          <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">Shopify</div>
-          <div style="font-size:22px;font-weight:700;font-family:'DM Mono',monospace;color:#a78bfa">184</div>
-          <div style="font-size:11px;color:var(--text-2);margin-top:4px">Active · DTC Store</div>
-          <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:58%;background:linear-gradient(90deg,#8b5cf6,#a78bfa)"></div></div>
-        </div>
-      </div>
-      <div class="toolbar">
-        <input class="search-input" placeholder="🔍  Search ASIN, SKU, product name..."/>
-        <button class="btn btn-primary">+ New Retail Offer</button>
-        <button class="btn btn-ghost">Bulk Reprice</button>
-        <select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
-          <option>All Channels</option><option>Amazon</option><option>eBay</option><option>Walmart</option><option>Shopify</option>
-        </select>
-        <div class="spacer"></div>
-        <span class="badge badge-danger">88 Suppressed</span>
-      </div>
-      <div class="table-card">
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead><tr><th>SKU</th><th>Product</th><th>Channel</th><th>Our Price</th><th>BB Price</th><th>Margin</th><th>Stock</th><th>BB Status</th><th>Listing</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">SKU-4481</td><td>iPhone 14 Pro 256GB</td><td>Amazon</td><td class="mono">$1,099</td><td class="mono text-green">$1,099</td><td class="text-green fw-7">27.4%</td><td>18</td><td><span class="badge badge-success">🏆 Won</span></td><td><span class="badge badge-success">Active</span></td></tr>
-              <tr><td class="mono">SKU-4480</td><td>AirPods Pro 2nd Gen</td><td>Amazon</td><td class="mono">$219</td><td class="mono text-amber">$214</td><td class="text-amber fw-7">19.8%</td><td>42</td><td><span class="badge badge-danger">Lost</span></td><td><span class="badge badge-success">Active</span></td></tr>
-              <tr><td class="mono">SKU-4479</td><td>MacBook Air M2 13"</td><td>eBay</td><td class="mono">$949</td><td class="mono text-green">$949</td><td class="text-green fw-7">28.1%</td><td>7</td><td><span class="badge badge-success">🏆 Won</span></td><td><span class="badge badge-success">Active</span></td></tr>
-              <tr><td class="mono">SKU-4478</td><td>Samsung S24 Ultra</td><td>Walmart</td><td class="mono">$849</td><td class="mono text-amber">$839</td><td class="text-green fw-7">26.8%</td><td>22</td><td><span class="badge badge-warning">Tied</span></td><td><span class="badge badge-success">Active</span></td></tr>
-              <tr><td class="mono">SKU-4477</td><td>iPad Pro 11" M2</td><td>Shopify</td><td class="mono">$799</td><td class="mono">—</td><td class="text-green fw-7">31.2%</td><td>12</td><td><span class="badge badge-neutral">N/A</span></td><td><span class="badge badge-success">Active</span></td></tr>
-              <tr><td class="mono">SKU-4476</td><td>Apple Watch Series 9</td><td>Amazon</td><td class="mono">$329</td><td class="mono text-rose">—</td><td class="text-rose fw-7">8.2%</td><td>0</td><td><span class="badge badge-danger">Suppressed</span></td><td><span class="badge badge-danger">OOS</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="stat-mini"><div class="val text-accent">278</div><div class="lbl">Active Offers</div></div>
+        <div class="stat-mini"><div class="val text-green">$184K</div><div class="lbl">Revenue</div></div>
+        <div class="stat-mini"><div class="val text-amber">42</div><div class="lbl">Total Offers</div></div>
+        <div class="stat-mini"><div class="val text-green">22.1%</div><div class="lbl">Avg Margin</div></div>
+        <div class="stat-mini"><div class="val text-sky">18</div><div class="lbl">Open Quote Requests</div></div>
       </div>
 
-  </div><!-- /content -->
+	  
+	  
+	  
+	  
+	   <div class="toolbar" style="margin-top:16px"  id="modals">
+        <input class="search-input" placeholder="🔍  Search Modal, vendor, Offer Name..."/>
+        <button class="btn btn-primary" onclick="openModal('modal-create-offer')">+ Create Offer</button>
+        <select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
+			<option>Filter</option><option>Open</option><option>Closed</option></select>
+		   
+        <div class="spacer"></div>
+
+        <span class="badge badge-success">Total Products : 134345</span>
+      </div>
+
+
+
+<!-- 17 CARDS -->
+<div class="kit-section" id="cards">
+<div class="g3" style="margin-bottom:14px">
+	
+	<!--CARD-START-->
+    <div class="card"><div class="card-img"><a href="s11-retail-offers-details.html" target="_parent"><img src="https://placehold.co/400x300?font=roboto" width="100%" height="100%" class="rounded"></a></div><div style="display: flex; flex-direction: row;"><span class="badge badge-purple" style="margin-bottom:8px">LOT-DELLi510G215</span><span class="badge badge-info" style="margin-bottom:8px">Laptops</span><div class="spacer"></div><span class="badge badge-success" style="margin-bottom:8px">Open</span></div><div class="card-title">Mixed Laptops i5 10Gen 16GB 256GB</div>
+		<div class="card-body">
+			<table class="data-table">
+            <tr><td>Qty</td><td>250</td></tr>
+            <tr><td>Lot Size</td><td>Medium</td></tr>
+            <tr><td>Condition</td><td>Used</td></tr>
+            <tr><td>Location</td><td>Milpitas, CA, USA</td></tr>
+            </table>
+		</div>
+	<div class="card-footer"><span class="fw-7 text-green type-s3">$2495</span><div class="spacer"></div><button class="btn btn-ghost" onclick="openModal('modal-offer')" >Buy Now</button><button class="btn btn-primary" onclick="openModal('modal-offer')" >Make offer</button></div>
+		<div class="text-accent" style="padding-top:20px;">Ends on Dec 29 / 02:00–04:00 UTC.</div>
+	</div>
+	<!--CARD-END-->
+	<!--CARD-START-->
+    <div class="card"><div class="card-img"><a href="s11-retail-offers-details.html" target="_parent"><img src="https://placehold.co/400x300?font=roboto" width="100%" height="100%" class="rounded"></a></div><div style="display: flex; flex-direction: row;"><span class="badge badge-purple" style="margin-bottom:8px">LOT-ZRAMDDR416G200</span><span class="badge badge-info" style="margin-bottom:8px">RAMs</span><div class="spacer"></div><span class="badge badge-success" style="margin-bottom:8px">Open</span></div><div class="card-title">Zion 16 GB 2666MHz DDR4 RAMS</div><div class="card-body"><div class="card-body">
+		  <table class="data-table">
+            <tr><td>Qty</td><td>250</td></tr>
+            <tr><td>Lot Size</td><td>Medium</td></tr>
+            <tr><td>Condition</td><td>Used</td></tr>
+            <tr><td>Location</td><td>Milpitas, CA, USA</td></tr>
+          </table>
+		</div></div><div class="card-footer"><span class="fw-7 text-green type-s3">$2599</span><div class="spacer"></div><button class="btn btn-ghost" onclick="openModal('modal-offer')" >Buy Now</button><button class="btn btn-primary" onclick="openModal('modal-offer')" >Make offer</button></div>
+		<div class="text-accent" style="padding-top:20px;">Ends on Dec 29 / 02:00–04:00 UTC.</div>
+	</div>
+	  
+    <div class="card"><div class="card-img"><a href="s11-retail-offers-details.html" target="_parent"><img src="https://placehold.co/400x300?font=roboto"  width="100%" height="100%" class="rounded"></a></div><div style="display: flex; flex-direction: row;"><span class="badge badge-purple" style="margin-bottom:8px">LOT-IOSWS945</span><span class="badge badge-info" style="margin-bottom:8px">Wearables</span><div class="spacer"></div><span class="badge badge-success" style="margin-bottom:8px">Open</span></div><div class="card-title">Apple Watch SE3 40mm</div><div class="card-body"><div class="card-body">
+            <table class="data-table">
+            <tr><td>Qty</td><td>100</td></tr>
+            <tr><td>Lot Size</td><td>Medium</td></tr>
+            <tr><td>Condition</td><td>Used</td></tr>
+            <tr><td>Location</td><td>Milpitas, CA, USA</td></tr>
+            </table>
+		</div></div><div class="card-footer"><span class="fw-7 text-green type-s3">$34349</span><div class="spacer"></div><button class="btn btn-ghost" onclick="openModal('modal-offer')" >Buy Now</button><button class="btn btn-primary" onclick="openModal('modal-offer')" >Make offer</button></div>
+		<div class="text-accent" style="padding-top:20px;">Ends on Dec 29 / 02:00–04:00 UTC.</div>
+	</div>
+	  <!--CARD-END-->
+
+	</div><!--G3-END-->
+	</div><!-- Kit-section -->	
+</div><!-- /content -->
 </div><!-- /main -->
+	
+	  
+<!-- CREATE RETAIL OFFER Modal: Form -->
+ <!-- OFFER Modal: Form -->
+  <div class="modal-overlay" id="modal-create-offer">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <div><h2>Create Retail Offer</h2><p>Create lot for the Retail market</p></div>
+        <button class="modal-close" onclick="closeModal('modal-create-offer')">×</button>
+      </div>
+      <div class="modal-body">
+		  
+		  	  <div class="form-group"><label class="form-label">Lot Name</label><input class="input" type="text" placeholder="Name this lot"/></div>
+		  
+		  	<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px"> 
+					<div class="form-group"><label class="form-label">Add Photos</label>
+						<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+					</div>
+					<div class="form-group"><label class="form-label">Upload Item List Excel</label>
+						<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/><div class="form-hint">Pick products for the stock inventory </div>
+					</div>
+			</div>
+		  
+		  		<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+					<div class="form-group"><label class="form-label">Minimum Bid</label><input class="input" type="text" placeholder="$2000"/></div>
+		  			<div class="form-group"><label class="form-label">Start Date</label><input class="input" type="date" placeholder="Start Date"/></div>
+					<div class="form-group"><label class="form-label">End Date</label><input class="input" type="date" placeholder="End Date"/></div>
+				</div><!--input-row-end-->
+		  
+		  <div class="divider-line"></div>
+		  
+				<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+					<div class="form-group"><label class="form-label">Category</label><input class="input" type="text" placeholder="laptops"/></div>
+					<div class="form-group" ><label class="form-label">Lot Size</label><select class="input"><option>Large</option><option>Medium</option><option>Small</option></select></div>
+					<div class="form-group" ><label class="form-label">Condition</label><select class="input"><option>Excellent</option><option>Good</option><option>Average</option></select></div>
+					<div class="form-group"><label class="form-label">Seller</label><input class="input" type="text" placeholder="Phone/Email"/></div>
+					
+			  </div><!--input-row-end-->
+		  
+		  		
+		  
+		  	<div class="divider-line"></div>
+		  
+				
+		  
+					<div class="form-group" style="padding-top:10px;"><label class="form-label">Message / Notes</label><textarea class="input" type="text" placeholder="Add any special instructions…"></textarea></div>
+		  	
+	</div>
+		  
+		   
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-create-offer')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('modal-create-offer')">Save</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+<!--INVENTORY MODAL-END-->
+	  
+<!-- OFFER Modal: Form -->
+  <div class="modal-overlay" id="modal-offer">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Make Offer</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-offer')">×</button>
+      </div>
+      <div class="modal-body">
+		  	  <h4 class="text-accent">LAPTOP MIX 6TH AND 7TH GEN · 250 items</h4>
+        
+		  	<div class="form-group"><label class="form-label">Your Offer USD</label><input class="input" type="text" placeholder="$5500"/></div>
+		  	<div class="chart-sub">Asking Price = $5500</div>
+		  
+		  	<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px">
+			<div class="form-group"><label class="form-label">Email Address</label><input class="input" type="email" placeholder="user@email.com"/></div>
+			<div class="form-group"><label class="form-label">Phone No.</label><input class="input" type="number" placeholder="xxxx"/></div>
+			<div class="form-group"><label class="form-label">Name</label><input class="input" type="text" placeholder="John"/></div>
+			<div class="form-group"><label class="form-label">Company</label><input class="input" type="text" placeholder="ABC"/></div>
+			</div><!--input-row-end-->
+		  	<div class="divider-line"></div>
+			<div class="form-group"><label class="form-label">Message / Notes</label><textarea class="input" type="text" placeholder="Add any special instructions…"></textarea></div>
+		  	
+		  	
+          </div>
+		  
+		   
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-offer')">Cancel</button>
+        <button class="btn btn-primary">Make Offer</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	  
+	  	  	  
+
+
 
 <script src="assets/shared.js"></script>
-<script>
-window.addEventListener('DOMContentLoaded', () => {
-  loadSettings();
-  setTimeout(() => { chartDefaults(); initRetailCharts(); }, 80);
-});
-</script>
+
 </body>
 </html>
