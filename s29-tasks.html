@@ -25,7 +25,7 @@
         <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
       </svg>
     </div>
-    <div class="logo-text">Procure<span>Flow</span></div>
+    <div class="logo-text">Sell<span>Us</span></div>
   </div>
 
   <div class="sidebar-nav">
@@ -69,10 +69,10 @@
       <span class="nav-label">Purchase Orders</span>
       <span class="nav-badge">37</span>
     </a>
-    <a class="nav-item" href="s7-invoices.html">
-		<span class="material-icons" title="Invoice">receipt_long</span>
+    <a class="nav-item" href="s7-Purchased-bill.html">
+		<span class="material-icons" title="Purchased Bill">receipt_long</span>
       <span class="stage-num">S7</span>
-      <span class="nav-label">Invoices</span>
+      <span class="nav-label">Purchased Bill</span>
       <span class="nav-badge">14</span>
     </a>
     <a class="nav-item" href="s8-payment-processing.html">
@@ -92,12 +92,7 @@
       <span class="stage-num">S10</span>
       <span class="nav-label">Product Delivery</span>
     </a>
-	  
-    <a class="nav-item" href="s13-product-pickup-bol.html">
-		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
-      <span class="stage-num">S13</span>
-      <span class="nav-label">Product Pickup (BOL)</span>
-    </a>
+	
     <a class="nav-item" href="s14-receiving-verification.html">
 		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
       <span class="stage-num">S14</span>
@@ -146,12 +141,25 @@
 		  <span class="nav-label">Sales Statements</span>
 		</a>
 	  
+	  <a class="nav-item" href="Purchase-tracking.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Purchase Tracking</span>
+		</a>
+	  
 	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	   
+	  	<a class="nav-item" href="generate-reports.html">
+			<span class="material-icons" title="report">analytics</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Generate Reports</span>
+		</a>
 	  	<a class="nav-item" href="s26-employee.html">
-			<span class="material-icons" title="Employee">person</span>
+			<span class="material-icons" title="Employee">done_all</span>
 		  <span class="stage-num">S26</span>
 		  <span class="nav-label">Sale Channels</span>
 		</a>
+	  
 	  	<a class="nav-item" href="s27-Auctions.html">
 			<span class="material-icons" title="Auctions">gavel</span>
 		  <span class="stage-num">S27</span>
@@ -162,12 +170,34 @@
 		  <span class="stage-num">S19</span>
 		  <span class="nav-label">Customer Feedback</span>
 		</a>
-		  
-	  <a class="nav-item" href="s25-product-upgrade.html">
+	  
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  
+	  
+	  <div class="sidebar-section-label text-accent">PRODUCT UPGRADE</div>
+	  	<a class="nav-item" href="s25-product-upgrade.html">
 		  <span class="material-icons" title="Product Upgrade">build</span>
 		  <span class="stage-num">S25</span>
 		  <span class="nav-label">Product Upgrade</span>
+		</a> 
+
+		<a class="nav-item" href="s25-product-upgrade-Step-4.html">
+		  <span class="material-icons" title="Upgraded-Inventory">build</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Upgraded-Inventory</span>
 		</a>
+
 	  
 	  <a class="nav-item" href="s29-tasks.html">
 		  <span class="material-icons" title="Task List">assignment_turned_in</span>
@@ -175,17 +205,12 @@
 		  <span class="nav-label">Task List</span>
 		</a>
 	  
-		<a class="nav-item" href="s21-vendor-rating.html">
-			<span class="material-icons" title="Vendor Rating">star</span>
-		  <span class="stage-num">S21</span>
-		  <span class="nav-label">Vendor Rating</span>
-		</a>
-	  	<a class="nav-item" href="s28-user-management.html">
-			<span class="material-icons" title="User Management">interests</span>
-		  <span class="stage-num">S28</span>
-		  <span class="nav-label">User Management</span>
-		</a>
+	  
+	  
 	  	</div>
+	
+	
+	  
 
   <div class="sidebar-footer">
     <a class="nav-item" href="settings.html">
@@ -195,7 +220,8 @@
       
     </a>
   </div>
-</aside>
+</aside><!-- ══════════ MAIN ══════════ -->
+	
 
 
 
@@ -266,8 +292,8 @@
 			
 			<!--<select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Status</option><option>To Do</option><option>Inprogress</option><option>Testing</option><option>Completed</option></select>
 			
-			<select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Priority</option><option>High</option><option>Medium</option><option>Low</option></select>-->
-			
+			<select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none"><option>Priority</option><option>High</option><option>Medium</option><option>Low</option></select>
+			-->
 			<div class="spacer"></div>
 			<span class="badge badge-danger">7 Need Attention</span>
 		  </div>
@@ -277,63 +303,77 @@
 		<div class="tab-bar">
 		  <div class="tab-btn on" onclick="swTab(this,'Todo')">To Do</div>
 		  <div class="tab-btn" onclick="swTab(this,'InProgress')">In Progress</div>
-		  <div class="tab-btn" onclick="swTab(this,'Testing')">Testing</div>
 		  <div class="tab-btn" onclick="swTab(this,'Completed')">Completed</div>
 		</div>
      <!--Tab-1--> 
 	<div id="Todo" class="tab-panel on">
-		<div class="table-card">
+		
+		
 			<div class="table-scroll">
-			  <table class="data-table">
-					<thead><tr><th>Created</th><th>Age</th><th>Photos</th><th>Product/Title</th><th>Model</th><th>Note</th><th>Assigned To</th><th>Priority</th><th>Status</th><th>Edit</th></tr></thead>
-					<tbody>
-						<tr>
-							<td>6 Jun</td><td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td>HP-Touchscreen</td>
-							<td>i5-5400</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
-							<td>Employee Name</td>
-							<td><span class="badge badge-danger">High</span></td>
-							<td>
-								<div class="steps">
-								  <div class="step-col"><div class="step-circle done">&#10003;</div><div class="step-lbl">ToDo</div></div>
-								  <div class="step-line done"></div>
-								  <div class="step-col"><div class="step-circle active">2</div><div class="step-lbl">InProgress</div></div>
-								  <div class="step-line"></div>
-								  <div class="step-col"><div class="step-circle">3</div><div class="step-lbl">Testing</div></div>
-								  <div class="step-line"></div>
-								  <div class="step-col"><div class="step-circle">4</div><div class="step-lbl">Completed</div></div>
-								</div>					
-							</td>
-							<td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-task')"></i></td>
-						</tr>
-
-					</tbody>
-				  </table>
+				 <table class="data-table">
+            <thead><tr><th>Priority</th><th>Photos</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>Estimated Date</th><th>Work</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Unit Price</th><th>Spec/Note</th><th>Assign To</th><th></th></tr></thead>
+            <tbody>
+              	
+				<tr>
+					<td><span class="badge badge-danger">High</span></td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td>LA-4</td><td>HP-Touchscreen</td><td>Laptop</td>
+					<td>22 Dec</td><td><span class="badge badge-info">Upgrade</span></td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><select class="input"><option>Assign to</option><option>Emp-A</option><option>Emp-B</option><option>Emp-C</option><option>Emp-D</option></select></td>
+					<td><a href="s25-product-upgrade-Step-1.html"><button class="btn btn-primary btn-sm">Start</button></a></td>
+				</tr>
+				
+				<tr>
+					<td><span class="badge badge-orange">Med</span></td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td>LA-4</td><td>HP-Touchscreen</td><td>Laptop</td>
+					<td>22 Dec</td><td><span class="badge badge-info">Repair</span></td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><select class="input"><option>Assign to</option><option>Emp-A</option><option>Emp-B</option><option>Emp-C</option><option>Emp-D</option></select></td>
+					<td><a href="s25-product-upgrade-Step-1.html"><button class="btn btn-primary btn-sm">Start</button></a></td>
+				</tr>
+				
+				<tr>
+					<td><span class="badge badge-info">Low</span></td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td>LA-4</td><td>HP-Touchscreen</td><td>Laptop</td>
+					<td>22 Dec</td><td><span class="badge badge-info">Repair</span></td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><select class="input"><option>Assign to</option><option>Emp-A</option><option>Emp-B</option><option>Emp-C</option><option>Emp-D</option></select></td>
+					<td><a href="s25-product-upgrade-Step-1.html"><button class="btn btn-primary btn-sm">Start</button></a></td>
+				</tr>
+			
+            </tbody>
+          </table>
 			</div>
-		</div><!--data-grid-end-->
-	</div>
+					
+
+	</div><!--TODO-end-->
 	 <!--Tab-2--> 
 	<div id="InProgress" class="tab-panel">
 		<div class="table-card">
 			<div class="table-scroll">
 			  <table class="data-table">
-					<thead><tr><th>Created</th><th>Age</th><th>Photos</th><th>Product/Title</th><th>Model</th><th>Note</th><th>Assigned To</th><th>Priority</th><th>Status</th><th>Edit</th></tr></thead>
+					<thead><tr><th>Created</th><th>Age</th><th>Photos</th><th>Product/Title</th><th>Model</th><th>Note</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Priority</th><th>Completed</th><th>Edit</th></tr></thead>
 					<tbody>
 						<tr>
 							<td>6 Jun</td><td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td>HP-Touchscreen</td>
 							<td>i5-5400</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
-							<td>Employee Name</td>
+							<td><span class="badge badge-success">15 Nov 15:30pm</span></td>
+							<td><span class="badge badge-success">15 Nov 17:30pm</span></td>
+							<td><span class="badge badge-success">2hrs</span></td>
 							<td><span class="badge badge-danger">High</span></td>
-							<td>
-								<div class="steps">
-								  <div class="step-col"><div class="step-circle done">&#10003;</div><div class="step-lbl">ToDo</div></div>
-								  <div class="step-line done"></div>
-								  <div class="step-col"><div class="step-circle active">2</div><div class="step-lbl">InProgress</div></div>
-								  <div class="step-line"></div>
-								  <div class="step-col"><div class="step-circle">3</div><div class="step-lbl">Testing</div></div>
-								  <div class="step-line"></div>
-								  <div class="step-col"><div class="step-circle">4</div><div class="step-lbl">Completed</div></div>
-								</div>					
-							</td>
+							<td><span class="badge badge-success">60%</span></td>
 							<td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-Upgrade')"></i></td>
 						</tr>
 
@@ -342,60 +382,23 @@
 			</div>
 		</div><!--data-grid-end-->
 	</div>
+	
 	<!--Tab-3-->   
-    <div id="Testing" class="tab-panel">
-		<div class="table-card">
-			<div class="table-scroll">
-			  <table class="data-table">
-					<thead><tr><th>Created</th><th>Age</th><th>Photos</th><th>Product/Title</th><th>Model</th><th>Note</th><th>Assigned To</th><th>Priority</th><th>Status</th><th>Edit</th></tr></thead>
-					<tbody>
-						<tr>
-							<td>6 Jun</td><td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td>HP-Touchscreen</td>
-							<td>i5-5400</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
-							<td>Employee Name</td>
-							<td><span class="badge badge-danger">High</span></td>
-							<td>
-								<div class="steps">
-								  <div class="step-col"><div class="step-circle done">&#10003;</div><div class="step-lbl">ToDo</div></div>
-								  <div class="step-line done"></div>
-								  <div class="step-col"><div class="step-circle active">2</div><div class="step-lbl">InProgress</div></div>
-								  <div class="step-line"></div>
-								  <div class="step-col"><div class="step-circle">3</div><div class="step-lbl">Testing</div></div>
-								  <div class="step-line"></div>
-								  <div class="step-col"><div class="step-circle">4</div><div class="step-lbl">Completed</div></div>
-								</div>					
-							</td>
-							<td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-Upgrade')"></i></td>
-						</tr>
-
-					</tbody>
-				  </table>
-			</div>
-		</div><!--data-grid-end-->
-	</div>
-	<!--Tab-4-->   
     <div id="Completed" class="tab-panel">
 		<div class="table-card">
 			<div class="table-scroll">
 			  <table class="data-table">
-					<thead><tr><th>Created</th><th>Age</th><th>Photos</th><th>Product/Title</th><th>Model</th><th>Note</th><th>Assigned To</th><th>Priority</th><th>Status</th><th>Edit</th></tr></thead>
+					<thead><tr><th>Created</th><th>Age</th><th>Photos</th><th>Product/Title</th><th>Model</th><th>Note</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Priority</th><th>Completed</th><th>Assign to</th><th>Edit</th></tr></thead>
 					<tbody>
 						<tr>
 							<td>6 Jun</td><td>31days</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td>HP-Touchscreen</td>
 							<td>i5-5400</td><td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
-							<td>Employee Name</td>
+							<td><span class="badge badge-success">15 Nov 15:30pm</span></td>
+							<td><span class="badge badge-success">15 Nov 17:30pm</span></td>
+							<td><span class="badge badge-success">2hrs</span></td>
 							<td><span class="badge badge-danger">High</span></td>
-							<td>
-								<div class="steps">
-								  <div class="step-col"><div class="step-circle done">&#10003;</div><div class="step-lbl">ToDo</div></div>
-								  <div class="step-line done"></div>
-								  <div class="step-col"><div class="step-circle active">2</div><div class="step-lbl">InProgress</div></div>
-								  <div class="step-line"></div>
-								  <div class="step-col"><div class="step-circle">3</div><div class="step-lbl">Testing</div></div>
-								  <div class="step-line"></div>
-								  <div class="step-col"><div class="step-circle">4</div><div class="step-lbl">Completed</div></div>
-								</div>					
-							</td>
+							<td><span class="badge badge-success">100%</span></td>
+							<td><select class="input"><option>Assign to</option><option>Emp-A</option><option>Emp-B</option><option>Emp-C</option><option>Emp-D</option></select></td>
 							<td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-Upgrade')"></i></td>
 						</tr>
 
