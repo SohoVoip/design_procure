@@ -13,6 +13,23 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 	
+<style>
+
+/* Excel / CSV upload modal */
+#excelUploadCard{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(0,0,0,.66);backdrop-filter:blur(3px);overflow-y:auto}
+#excelUploadCard.is-open{display:flex!important}
+.excel-upload-modal{width:min(620px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:var(--card-bg, var(--surface, #18202d));border:1px solid var(--divider);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+.excel-upload-card .modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px;border-bottom:1px solid var(--divider)}
+.excel-upload-card .modal-header h2{margin:0;font-size:19px}
+.excel-upload-card .modal-header p{margin:5px 0 0;color:var(--text-2);font-size:12px}
+.excel-upload-card .modal-close{flex:none}
+.excel-upload-body{padding:20px 22px}
+.excel-upload-card .upload-zone{width:100%;box-sizing:border-box;cursor:pointer;color:var(--text-2);font:inherit;text-align:center;background:var(--input-bg);border:1px dashed var(--divider);border-radius:var(--radius-sm);padding:22px 14px}
+.excel-upload-card .upload-zone:hover,.excel-upload-card .upload-zone.drag-over{border-color:var(--accent-2);background:var(--amber-dim)}
+.excel-upload-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+#excelUploadMessage{font-size:12px;margin-top:10px}
+@media(max-width:600px){#excelUploadCard{padding:10px}.excel-upload-card .modal-header{padding:16px}.excel-upload-body{padding:16px}.excel-upload-actions{justify-content:stretch}.excel-upload-actions .btn{flex:1}}
+</style>
 	
 </head>
 <body>
@@ -26,7 +43,7 @@
         <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
       </svg>
     </div>
-    <div class="logo-text">Procure<span>Flow</span></div>
+    <div class="logo-text">Sell<span>Us</span></div>
   </div>
 
   <div class="sidebar-nav">
@@ -70,10 +87,10 @@
       <span class="nav-label">Purchase Orders</span>
       <span class="nav-badge">37</span>
     </a>
-    <a class="nav-item" href="s7-invoices.html">
-		<span class="material-icons" title="Invoice">receipt_long</span>
+    <a class="nav-item" href="s7-Purchased-bill.html">
+		<span class="material-icons" title="Purchased Bill">receipt_long</span>
       <span class="stage-num">S7</span>
-      <span class="nav-label">Invoices</span>
+      <span class="nav-label">Purchased Bill</span>
       <span class="nav-badge">14</span>
     </a>
     <a class="nav-item" href="s8-payment-processing.html">
@@ -93,12 +110,7 @@
       <span class="stage-num">S10</span>
       <span class="nav-label">Product Delivery</span>
     </a>
-	  
-    <a class="nav-item" href="s13-product-pickup-bol.html">
-		<span class="material-icons" title="Product Pickup BOL">local_shipping</span>
-      <span class="stage-num">S13</span>
-      <span class="nav-label">Product Pickup (BOL)</span>
-    </a>
+	
     <a class="nav-item" href="s14-receiving-verification.html">
 		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
       <span class="stage-num">S14</span>
@@ -147,12 +159,25 @@
 		  <span class="nav-label">Sales Statements</span>
 		</a>
 	  
+	  <a class="nav-item" href="Purchase-tracking.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Purchase Tracking</span>
+		</a>
+	  
 	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	   
+	  	<a class="nav-item" href="generate-reports.html">
+			<span class="material-icons" title="report">analytics</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Generate Reports</span>
+		</a>
 	  	<a class="nav-item" href="s26-employee.html">
-			<span class="material-icons" title="Employee">person</span>
+			<span class="material-icons" title="Employee">done_all</span>
 		  <span class="stage-num">S26</span>
 		  <span class="nav-label">Sale Channels</span>
 		</a>
+	  
 	  	<a class="nav-item" href="s27-Auctions.html">
 			<span class="material-icons" title="Auctions">gavel</span>
 		  <span class="stage-num">S27</span>
@@ -163,12 +188,34 @@
 		  <span class="stage-num">S19</span>
 		  <span class="nav-label">Customer Feedback</span>
 		</a>
-		  
-	  <a class="nav-item" href="s25-product-upgrade.html">
+	  
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  
+	  
+	  <div class="sidebar-section-label text-accent">PRODUCT UPGRADE</div>
+	  	<a class="nav-item" href="s25-product-upgrade.html">
 		  <span class="material-icons" title="Product Upgrade">build</span>
 		  <span class="stage-num">S25</span>
 		  <span class="nav-label">Product Upgrade</span>
+		</a> 
+
+		<a class="nav-item" href="s25-product-upgrade-Step-4.html">
+		  <span class="material-icons" title="Upgraded-Inventory">build</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Upgraded-Inventory</span>
 		</a>
+
 	  
 	  <a class="nav-item" href="s29-tasks.html">
 		  <span class="material-icons" title="Task List">assignment_turned_in</span>
@@ -176,17 +223,12 @@
 		  <span class="nav-label">Task List</span>
 		</a>
 	  
-		<a class="nav-item" href="s21-vendor-rating.html">
-			<span class="material-icons" title="Vendor Rating">star</span>
-		  <span class="stage-num">S21</span>
-		  <span class="nav-label">Vendor Rating</span>
-		</a>
-	  	<a class="nav-item" href="s28-user-management.html">
-			<span class="material-icons" title="User Management">interests</span>
-		  <span class="stage-num">S28</span>
-		  <span class="nav-label">User Management</span>
-		</a>
+	  
+	  
 	  	</div>
+	
+	
+	  
 
   <div class="sidebar-footer">
     <a class="nav-item" href="settings.html">
@@ -197,6 +239,7 @@
     </a>
   </div>
 </aside><!-- ══════════ MAIN ══════════ -->
+	
 <div id="main">
 
   <!-- TOPBAR -->
@@ -207,7 +250,7 @@
       </svg>
     </button>
     <div>
-      <div class="topbar-title">Stage 12 — Wholesale Offers</div>
+      <div class="topbar-title">S12 — Wholesale Offers</div>
       <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Wholesale Offers</span></div>
     </div>
     <div class="topbar-right">
@@ -229,24 +272,23 @@
   <div id="content">
 
       
-      <div class="stats-row" style="grid-template-columns:repeat(5,1fr)">
-        <div class="stat-mini"><div class="val text-accent">278</div><div class="lbl">Active WS Offers</div></div>
-        <div class="stat-mini"><div class="val text-green">$184K</div><div class="lbl">WS Revenue MTD</div></div>
-        <div class="stat-mini"><div class="val text-amber">42</div><div class="lbl">B2B Clients</div></div>
-        <div class="stat-mini"><div class="val text-green">22.1%</div><div class="lbl">Avg WS Margin</div></div>
-        <div class="stat-mini"><div class="val text-sky">18</div><div class="lbl">Open Quote Requests</div></div>
+         
+      <div class="stats-row" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-mini"><div class="val text-green">28</div><div class="lbl">Active Offers</div></div>
+        <div class="stat-mini"><div class="val text-amber">5</div><div class="lbl">InActive Offers</div></div>
+        <div class="stat-mini"><div class="val text-rose">14</div><div class="lbl">Expired</div></div>
+        <div class="stat-mini"><div class="val text-sky">$45900</div><div class="lbl">Total Revenue</div></div>
       </div>
 
-	  
 
 	  
 	   <div class="toolbar" style="margin-top:16px"  id="modals">
         <input class="search-input" placeholder="🔍  Search PO number, vendor, product..."/>
-        <button class="btn btn-primary" onclick="openModal('modal-lot')">+ Create New Offer</button>
-        <button class="btn btn-ghost">Import excel</button>
-        <!--<select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
-          <option>All Status</option><option>Qty</option><option>Approved</option><option>Fulfilled</option><option>Cancelled</option>
-        </select>-->
+        <button class="btn btn-primary" onclick="openModal('modal-lot')">+ Create Offer</button>
+		   
+         <select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
+          <option>All Status</option><option>Open</option><option>Draft</option><option>Completed</option><option>Cancelled</option>
+        </select>
         <div class="spacer"></div>
         <span class="badge badge-warning">37 Pending Approval</span>
       </div>
@@ -256,16 +298,12 @@
 		  
         <div class="info-card">
 			
-          <div class="chart-header">
-			  <h2>LAPTOP MIX 10th Gen</h2>
-			  <div class="chart-legend"><div class="legend-item"><a href="s12-wholesale-offers-details.html" target="_parent"><button class="btn btn-ghost">Product Details<i class="fa fa-arrow-right"></i></button></a></div></div>
-		  </div>
-			
+         
           	<div class="chart-grid-2">
-				<div style="vertical-align:top;"><img src="https://placehold.co/100x150" width="100%" height="100%" class="rounded"></div>
+				<div style="vertical-align:top;"><a href="s12-wholesale-offers-details.html" target="_parent"><img src="https://placehold.co/200x300?font=roboto" width="100%" height="100%" class="rounded"></a></div>
 				<div style="line-height: 24px;">
 					
-					<div class="chart-title">LOT #4234122<span class="text-green" style="padding-left: 10px;">Open</span></div>
+					<div style="display: flex; flex-direction: row;"><span class="badge badge-purple" style="margin-bottom:8px">LOT-DELLi510G215</span><span class="badge badge-info" style="margin-bottom:8px">Laptops</span><span class="badge badge-success" style="margin-bottom:8px">Open</span></div><div class="type-s4">Mixed Laptops i5 10Gen 16GB 256GB</div>
 					<div class="text-green">Saturday, April 5 / 02:00–04:00 UTC.</div>
 				
 					<table class="data-table">
@@ -276,31 +314,33 @@
 					<tr><td>Category</td><td>Laptop</td></tr>
 					</table>
 					
-					<div class="spacer"></div>
+					
 					<div class="type-s4">Start <span class="badge badge-success type-s4">$5500</span></div>
+					
+					<div style="display: flex; flex-direction: row; gap:5px; padding:20px 0px;">
+					<button class="btn btn-primary" onclick="openModal('modal-offer')">Make Offer</button>
+					<button class="btn btn-ghost" onclick="openModal('modal-offer')">Buy Now</button>
+					<button class="btn btn-ghost" onclick="openModal('modal-offer')">Share</button>
+					</div>	
 					<div class="text-accent">2 Submitted offers under review</div>
 					
 				</div>
 				
 			</div>
-			<div align="center"><button class="btn btn-primary" onclick="openModal('modal-offer')"  style="margin-top:10px;width:100%;justify-content:center">Make Offer</button></div>
+			
 		</div>
 		<!--INFO-CARD-1-END-->
 		
 			
 		<!--INFO-CARD-2-->  
 		<div class="info-card">
-			
-          <div class="chart-header">
-			  <h2>LAPTOP MIX 10th Gen</h2>
-			  <div class="chart-legend"><div class="legend-item"><a href="s12-wholesale-offers-details.html" target="_parent"><button class="btn btn-ghost">Product Details<i class="fa fa-arrow-right"></i></button></a></div></div>
-		  </div>
+		
 			
           	<div class="chart-grid-2">
-				<div style="vertical-align:top;"><img src="https://placehold.co/100x150" width="100%" height="100%" class="rounded"></div>
+				<div style="vertical-align:top;"><a href="s12-wholesale-offers-details.html" target="_parent"><img src="https://placehold.co/200x300?font=roboto" width="100%" height="100%" class="rounded"></a></div>
 				<div style="line-height: 24px;">
 					
-					<div class="chart-title">LOT #4234122<span class="text-green" style="padding-left: 10px;">Open</span></div>
+					<div style="display: flex; flex-direction: row;"><span class="badge badge-purple" style="margin-bottom:8px">LOT-DELLi510G215</span><span class="badge badge-info" style="margin-bottom:8px">Laptops</span><span class="badge badge-success" style="margin-bottom:8px">Open</span></div><div class="type-s4">Mixed Laptops i5 10Gen 16GB 256GB</div>
 					<div class="text-green">Saturday, April 5 / 02:00–04:00 UTC.</div>
 				
 					<table class="data-table">
@@ -311,42 +351,318 @@
 					<tr><td>Category</td><td>Laptop</td></tr>
 					</table>
 					
-					<div class="spacer"></div>
 					<div class="type-s4">Start <span class="badge badge-success type-s4">$5500</span></div>
+					
+					
+					<div style="display: flex; flex-direction: row; gap:5px; padding:20px 0px;">
+					<button class="btn btn-primary" onclick="openModal('modal-offer')">Make Offer</button>
+					<button class="btn btn-ghost" onclick="openModal('modal-offer')">Buy Now</button>
+					<button class="btn btn-ghost" onclick="openModal('modal-offer')">Share</button>
+					</div>	
 					<div class="text-accent">2 Submitted offers under review</div>
-					
-					
 				</div>
 				
 			</div>
-			<div align="center"><button class="btn btn-primary"  onclick="openModal('modal-offer')"  style="margin-top:10px;width:100%;justify-content:center">Make Offer</button></div>
+			
 		</div>
 		<!--INFO-CARD-2-END-->
 		  
-		  
-		 
-		  
+  
       </div>
 <!-- ═══════════ CARD GRID END ═══════════ -->
 
-	  
 
+		<div class="table-card">
+				 <div class="table-card-header"><h3>Individual Items</h3></div>
+					<div class="table-scroll">
+					<div class="table-body">
+						
+				  	<table class="data-table">
+					<thead><tr><th></th><th>ID #</th><th>Product/Title</th><th>Category</th><th>Photos</th><th>ASIN</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Note</th></tr></thead>
+					<tbody>
+						<tr>
+							<td><input type="checkbox"/></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr><tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+
+					</tbody>
+				  </table>
+				</div>
+				</div>
+			
+				<div class="table-footer" align="right" style="padding:10px;">
+					<button class="btn btn-ghost" onclick="closeModal('modal-create-offer2')">Cancel</button>
+					<button class="btn btn-primary" onclick="openModal('modal-create-offer2')">Create Offer</button>
+			  	</div>
+			
+			  	</div>	 
+			
+		  	  
+	  
+	  
+	  
+	  	  
+
+
+	  
+	  
+	  
+	  
+	  
+	  
+	  
 
  <!-- OFFER Modal: Form -->
   <div class="modal-overlay" id="modal-lot">
     <div class="modal modal-xl">
       <div class="modal-header">
-        <div><h2>Create a Lot</h2><p>Create lot for the wholesale market</p></div>
+        <div><h2>Create Wholesale Offer</h2><p>Create lot for the wholesale market</p></div>
         <button class="modal-close" onclick="closeModal('modal-lot')">×</button>
       </div>
       <div class="modal-body">
-		  	  
-		  	<!--<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px"> </div>input-row-end-->
-					<div class="form-group"><label class="form-label">Lot Name</label><input class="input" type="text" placeholder="Name this lot"/></div>
-					<div class="form-group"><label class="form-label">Upload Excel</label>
-						<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/><div class="form-hint">Pick products for the stock inventory </div>
-					</div>
-		  		<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+		  
+		  	<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+				
+				<div class="form-group"><label class="form-label">Lot Name</label><input class="input" type="text" placeholder="Name this lot"/></div>
+				
+				<div class="form-group"><label class="form-label">Add Photos</label><input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/></div>
+			
+		  		<div class="form-group"><label class="form-label">Upload Item List Excel</label><input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/></div>
+		  </div>
+		  
+		   <div class="divider-line" align="center"></div>
+		  
+			<div class="form-group"><label class="form-label">Select Lot</label><select class="input"><option>Select Items from Retail Page</option><option>Lot-1</option><option>Lot-2</option><option>Lot-3</option></select>
+		  	</div>
+			  
+		  
+		  <div class="divider-line" align="center"></div>
+		  
+		  
+			<div class="table-card">
+				 <div class="table-card-header"><h3>Individual Items </h3></div>
+					<div class="table-scroll">
+				  <table class="data-table">
+					<thead><tr><th></th><th>ID #</th><th>Product/Title</th><th>Category</th><th>Photos</th><th>ASIN</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Note</th></tr></thead>
+					<tbody>
+						<tr>
+							<td><input type="checkbox"/></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+						<tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr><tr>
+							<td><input type="checkbox" /></td><td>#1841</td><td>HP-Touchscreen</td><td>Laptop</td>
+							<td><i class="fa fa-photo badge-info" aria-hidden="true" onclick="openModal('modal-photo')"></i></td>
+							<td>BOB123</td><td>SL1234</td><td>i5-5400</td><td>256gb</td><td>16gb</td><td>Touch</td><td>i5-6th Gen</td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge-danger"><i class="fa fa-times" aria-hidden="true"></i></span></td>
+							<td><span class="badge-success"><i class="fa fa-check" aria-hidden="true"></i></span></td>
+							<td><span class="badge badge-success">A</span></td>
+							<td><button class="btn btn-ghost"><i class="fa fa-info-circle" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+
+						</tr>
+
+					</tbody>
+				  </table>
+				</div>
+			  	</div>	 
+			
+		  	<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
 					<div class="form-group"><label class="form-label">Minimum Bid</label><input class="input" type="text" placeholder="$2000"/></div>
 		  			<div class="form-group"><label class="form-label">Start Date</label><input class="input" type="date" placeholder="Start Date"/></div>
 					<div class="form-group"><label class="form-label">End Date</label><input class="input" type="date" placeholder="End Date"/></div>
@@ -366,9 +682,7 @@
 		  
 		  	<div class="divider-line"></div>
 		  
-					<div class="form-group"><label class="form-label">Add Photos</label>
-						<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
-					</div>
+				
 		  
 					<div class="form-group" style="padding-top:10px;"><label class="form-label">Message / Notes</label><textarea class="input" type="text" placeholder="Add any special instructions…"></textarea></div>
 		  	
@@ -377,13 +691,91 @@
 		   
       <div class="modal-footer">
         <button class="btn btn-ghost" onclick="closeModal('modal-lot')">Cancel</button>
-        <button class="btn btn-primary">Save</button>
+        <button class="btn btn-ghost" onclick="closeModal('modal-lot')">Draft</button>
+        <button class="btn btn-primary" onclick="closeModal('modal-lot')">Create Offer</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+<!--MODAL-END-->
+	
+	
+	  
+	  
+ <!-- OFFER Modal: Form -->
+  <div class="modal-overlay" id="modal-offer">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Make Offer</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-offer')">×</button>
+      </div>
+      <div class="modal-body">
+		  	  <h4 class="text-accent">LAPTOP MIX 6TH AND 7TH GEN · 250 items</h4>
+        
+		  	<div class="form-group"><label class="form-label">Your Offer USD</label><input class="input" type="text" placeholder="$5500"/></div>
+		  	<div class="chart-sub">Asking Price = $5500</div>
+		  
+		  	<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px">
+			<div class="form-group"><label class="form-label">Email Address</label><input class="input" type="email" placeholder="user@email.com"/></div>
+			<div class="form-group"><label class="form-label">Phone No.</label><input class="input" type="number" placeholder="xxxx"/></div>
+			<div class="form-group"><label class="form-label">Name</label><input class="input" type="text" placeholder="John"/></div>
+			<div class="form-group"><label class="form-label">Company</label><input class="input" type="text" placeholder="ABC"/></div>
+			</div><!--input-row-end-->
+		  	<div class="divider-line"></div>
+			<div class="form-group"><label class="form-label">Message / Notes</label><textarea class="input" type="text" placeholder="Add any special instructions…"></textarea></div>
+		  	
+		  	
+          </div>
+		  
+		   
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-offer')">Cancel</button>
+        <button class="btn btn-primary">Make Offer</button>
       </div>
     </div>
   </div><!--modal-body-->
 	  
 	  	  
 	  
+	  	  
+	  
+	  
+	  	  
+<!-- Upload Modal: Form -->	
+	  
+<div class="excel-upload-card" id="excelUploadCard" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="excelUploadTitle">
+  <div class="excel-upload-modal">
+  <div class="modal-header">
+    <div>
+      <h2 id="excelUploadTitle">Upload bulk items</h2>
+      <p>Use upload bulk retail items.</p>
+    </div>
+    <button type="button" class="modal-close" onclick="toggleExcelUploadCard(false)" aria-label="Close">×</button>
+  </div>
+  <div class="excel-upload-body">
+    
+    <div class="form-group" style="margin-bottom:14px;">
+      <label class="form-label" for="excelLotName">Lot Name</label>
+      <input type="text" id="excelLotName" class="input" placeholder="Enter a name for this lot (optional)">
+    </div>
+    <input type="file" id="excelUploadInput" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+    <button type="button" class="upload-zone" id="excelSelectFile" aria-label="Select Excel or CSV file">
+      <div><span class="type-s4">Drag & Drop file here</span><br><br><span class="uz-text">Click here to browse</span></div>
+      <div class="uz-hint">Accepted formats: XLSX, XLS, XLSM and CSV.</div>
+    </button>
+	  	<div style="display:flex; align-items: center;">
+      		<button type="button" class="btn btn-ghost" id="excelSampleDownload"><span class="material-icons">download</span> Download Sample Template </button>
+  		</div>
+	  
+    <div class="excel-upload-actions">
+      <button type="button" class="btn btn-ghost" onclick="toggleExcelUploadCard(false)">Cancel</button>
+      <button type="button" class="btn btn-primary" id="excelUploadSubmit"><span class="material-icons">cloud_upload</span> Upload</button>
+    </div>
+    <div id="excelUploadMessage" class="text-muted" role="status" aria-live="polite"></div>
+  </div>
+  </div>
+</div>
+	
+		  
 	  
 	  
 	  
@@ -394,7 +786,81 @@
 
 <script src="assets/shared.js"></script>
 
+<script>
+(function () {
+  const card = document.getElementById('excelUploadCard');
+  if (!card) return;
+  const fileInput = document.getElementById('excelUploadInput');
+  const selectButton = document.getElementById('excelSelectFile');
+  const selectedLabel = document.getElementById('excelSelectedFile');
+  const message = document.getElementById('excelUploadMessage');
+  const uploadButton = document.getElementById('excelUploadSubmit');
+ 
+  const allowed = /\\.(xlsx|xls|xlsm|csv)$/i;
 
+  window.toggleExcelUploadCard = function (show) {
+    card.classList.toggle('is-open', !!show);
+    card.setAttribute('aria-hidden', show ? 'false' : 'true');
+    document.body.style.overflow = show ? 'hidden' : '';
+    if (show) {
+      const lotName = document.getElementById('excelLotName');
+      if (lotName) setTimeout(() => lotName.focus(), 0);
+    }
+  };
+
+  card.addEventListener('click', (event) => {
+    if (event.target === card) window.toggleExcelUploadCard(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && card.classList.contains('is-open')) window.toggleExcelUploadCard(false);
+  });
+
+  function showFile(file) {
+    if (!file) return;
+    if (!allowed.test(file.name)) {
+      fileInput.value = '';
+      selectedLabel.textContent = 'Unsupported file type. Please choose XLSX, XLS, XLSM or CSV.';
+      message.textContent = '';
+      return;
+    }
+    selectedLabel.textContent = file.name;
+    message.textContent = '';
+  }
+
+  selectButton.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => showFile(fileInput.files[0]));
+
+  selectButton.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    selectButton.classList.add('drag-over');
+  });
+  selectButton.addEventListener('dragleave', () => selectButton.classList.remove('drag-over'));
+  selectButton.addEventListener('drop', (event) => {
+    event.preventDefault();
+    selectButton.classList.remove('drag-over');
+    const file = event.dataTransfer.files[0];
+    if (!file) return;
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    fileInput.files = transfer.files;
+    showFile(file);
+  });
+
+  uploadButton.addEventListener('click', () => {
+    const file = fileInput.files[0];
+    if (!file) {
+      message.textContent = 'Please select an Excel or CSV file first.';
+      return;
+    }
+    if (!allowed.test(file.name)) {
+      message.textContent = 'Please select a supported Excel or CSV file.';
+      return;
+    }
+    const lotName = document.getElementById('excelLotName').value.trim() || file.name.replace(/\\.[^.]+$/, '');
+    message.textContent = 'File "' + lotName + '" is selected and ready. Connect your backend upload API to save and import this file.';
+  });
+})();
+</script>
 
 </body>
 </html>
