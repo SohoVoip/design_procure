@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>s25-Product Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Sell<span>Us</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-Purchased-bill.html">
+		<span class="material-icons" title="Purchased Bill">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Purchased Bill</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <a class="nav-item" href="Purchase-tracking.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Purchase Tracking</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	   
+	  	<a class="nav-item" href="generate-reports.html">
+			<span class="material-icons" title="report">analytics</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Generate Reports</span>
+		</a>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">done_all</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+	  
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  
+	  
+	  <div class="sidebar-section-label text-accent">PRODUCT UPGRADE</div>
+	  	<a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a> 
+
+		<a class="nav-item" href="s25-product-upgrade-Step-4.html">
+		  <span class="material-icons" title="Upgraded-Inventory">build</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Upgraded-Inventory</span>
+		</a>
+
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+	  
+	  
+	  	</div>
+	
+	
+	  
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+	
+<div id="main">
+                         
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">S25 — Testing & Grading</div>
+      <div class="topbar-breadcrumb"><span>Product Upgrade</span><span class="sep">›</span><span>Testing & Grade</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+       <div class="stage-hero">
+        <div class="stage-hero-num">S3</div>
+        <div class="stage-hero-info">
+          <h2>Dell Rugged 5420</h2> 
+          <p>Lot #124 </p>
+        </div>
+        <div class="stage-hero-flow">
+          <div class="flow-node">Lot-ID</div>
+          <div class="flow-arrow">→</div>
+			<div class="flow-node">Product Upgrade</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node primary">Employee C</div>
+        </div>
+      </div>
+   
+
+<div class="kit-section" id="cards">
+	  <div class="settings-card"><div class="settings-card-hdr"><h3>Product Upgrade Timeline</h3></div><div style="display:flex;flex-direction:column;gap:12px">
+		  <div class="steps">
+			  <div class="step-col">
+				  <div class="step-circle done">&#10003;</div><div class="step-lbl active">Started Diagonstics</div>
+				  <div class="pipeline-name">Employee A</div>
+				  <div style="display:flex;"><div class="step-lbl">15-Nov 3:00pm</div><div class="step-lbl">15-Nov 6:00pm</div></div>
+			  </div>
+			  
+			  <div class="step-line done"></div>
+			  
+			  <div class="step-col">
+				  <div class="step-circle done">&#10003;</div><div class="step-lbl active">Repair & Upgrade</div>
+				  <div class="pipeline-name">Employee B</div>
+				  <div style="display:flex;"><div class="step-lbl">15-Nov 3:00pm</div><div class="step-lbl">15-Nov 6:00pm</div></div>
+			  </div>
+				  
+			  <div class="step-line done"></div>
+			  
+			  <div class="step-col">
+				  <div class="step-circle active">&#10003;</div><div class="step-lbl active">Testing / Grading</div>
+				  <div class="pipeline-name">Employee C</div>
+				  <div style="display:flex;"><div class="step-lbl">15-Nov 3:00pm</div>
+					<div class="step-lbl">15-Nov 6:00pm</div></div>
+			  </div>
+			  
+			  <div class="step-line"></div>
+			  
+			  <div class="step-col">
+				  <div class="step-circle">4</div><div class="step-lbl">Stock Sync</div>
+				  <div class="pipeline-name">Employee D</div>
+				  <div style="display:flex;"><div class="step-lbl">15-Nov 3:00pm</div><div class="step-lbl">15-Nov 6:00pm</div></div>
+			  </div>
+		</div>
+		</div>
+	</div>
+</div>  
+	  
+
+
+		
+  <!-- ═══════════ Column 1 ═══════════ -->
+      <div class="table-card">
+		  <div class="table-card-header"><div style="display:flex;gap:8px;align-items:center"><h3>Testing Check List</h3><button class="btn btn-ghost">+ Row</button></div><div style="display:flex;gap:16px;align-items:center"><button class="btn btn-primary">Start Time</button> 15-Nov 3:00pm<button class="btn btn-primary">End Time</button> 15-Nov 6:00pm</div></div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th></th><th>Details</th><th>Working</th><th>Specifications</th><th>Upgraded</th><th>Cost</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              	
+				<tr>
+					<td>Body</td>
+					<td>Dell Rugged 5420</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td><td>Looks good No Scratch or Dents</td>
+					<td>--</td>
+					<td>--</td>
+					<td>--</td>
+					<td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-edit')"></i></td>
+				</tr>
+				
+				<tr><td>Model Number</td><td>5420</td><td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td><td>verified</td><td>--</td><td>--</td><td>--</td><td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-edit')"></i></td></tr>
+				
+				<tr><td>Serial No.</td><td>12343</td><td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td><td>verified</td><td>--</td><td>--</td><td>--</td><td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-edit')"></i></td></tr>
+				
+				<tr><td>RAM</td><td>8GB DDR4</td><td><span class="badge badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td><td>Upgraded to 16gb DDR4 SN:12344</td><td><span class="badge badge-success">16GB DDR4</span></td><td><span class="badge badge-success">$199</span></td><td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td><td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-edit')"></i></td></tr>
+				
+				<tr><td>SSD</td><td>256GB</td><td><span class="badge badge-danger"><i class="fa fa-times fa-lg fa-fw" aria-hidden="true"></i></span></td><td>Upgraded to 512GB SN:12344</td><td><span class="badge badge-success">512 GB</span</td><td><span class="badge badge-success">$199</span></td><td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td><td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-edit')"></i></td></tr>
+				
+				<tr><td>Processor</td><td>i5 6th Gen</td><td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td><td>Verified</td><td>--</td><td>--</td><td>--</td><td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-edit')"></i></td></tr>
+				
+				<tr><td>Display</td><td>LED 1920x1080p</td><td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td><td>Verified</td><td>--</td><td>--</td><td>--</td><td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-edit')"></i></td></tr>
+				
+				<tr><td>Screen</td><td>2GB</td><td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td><td>Verified</td><td>--</td><td>--</td><td>--</td><td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-edit')"></i></td></tr>
+				
+				<tr><td>Graphic Card</td><td>2GB</td><td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td><td>Verified</td><td>--</td><td>--</td><td>--</td><td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-edit')"></i></td></tr>
+				
+          		<tr>
+					<td><input class="input" type="text" placeholder="Grade"/></td>
+					<td><input class="input" type="text" placeholder="A"/></td>
+					<td><div class="form-group"><select class="input"><option>Working</option><option>Not Working</option></select></div></td>
+					<td><input class="input" type="text" placeholder="Verified updates"/></td>
+					<td>2 Items</td>
+					<td>--</td>
+					<td>--</td>
+					<td><button class="btn btn-ghost">Save</button></td>
+				</tr>
+					
+            </tbody>
+          </table>
+        </div>
+      </div>
+ <!-- ═══════════ Column 1 End ═══════════ -->
+
+
+	  
+<div class="demo">
+			<div class="demo-row" style="justify-content: flex-end;">
+				<div class="type-s5">Assign this product to:</div><div class="form-group"><label class="form-label"></label><select class="input"><option>Employee-A</option><option>Emp-2</option><option>Emp-3</option><option>Emp-4</option></select></div>
+				<div><a href="s25-product-upgrade-Step-4.html"><button class="btn btn-primary">Completed</button></a></div>
+			</div>
+		</div>
+	  
+
+	
+	  
+	  
+	
+</div><!-- ═══════════ MAIN ═══════════ -->	  
+	  
+	  
+ <!-- Add Product Modal: Form -->
+  <div class="modal-overlay" id="modal-Upgrade">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Add Product to Upgrade</h2><p>Fill in Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-Upgrade')">×</button>
+      </div>
+      <div class="modal-body">
+		  
+		  	<div class="form-group"><label class="form-label">Title/ Model</label><select class="input"><option>Dell Latitude 5530</option><option>Dell Latitude 5424</option><option>Dell Latitude 5400</option><option>Dell Latitude 5422</option></select></div>
+		  
+		  <div class="form-group"><label class="form-label">Assign To</label><select class="input"><option>Dell Latitude 5530</option><option>Dell Latitude 5424</option><option>Dell Latitude 5400</option><option>Dell Latitude 5422</option></select></div>
+		  
+		  
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px">
+			
+			<div class="form-group"><label class="form-label">Cost</label><input class="input" type="text" placeholder="$199"/></div>
+         	<div class="form-group"><label class="form-label">Serial No. / IMEI </label><input class="input" type="text" placeholder="77123"/></div>
+			<div class="form-group"><label class="form-label">Assign</label><select class="input"><option>Emp-1</option><option>Emp-2</option><option>Emp-3</option><option>Emp-4</option></select></div>
+			
+			<div class="form-group"><label class="form-label">Priority</label><select class="input"><option>High</option><option>Medium</option><option>Low</option></select></div>
+			<div class="form-group"><label class="form-label">Status</label><select class="input"><option>To Do</option><option>InProgress</option><option>Testing</option><option>Completed</option></select></div>
+			
+		</div><!--input-row-end-->
+		  <div class="divider-line"></div>
+		  
+		  <div class="form-group"><label class="form-label">Check List</label></div>
+		  
+				<div class="demo"><div class="demo-lbl">Select Items to Upgrade Product </div>
+				<div class="demo-body" style="display:flex;gap:20px;flex-wrap:wrap">
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> 4GB</label>
+					  	<label class="chk"><input type="checkbox"/> 8GB</label>
+					  	<label class="chk"><input type="checkbox"/> 16GB</label>
+					 	<label class="chk"><input type="checkbox"/> 32GB</label>
+					</div>
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> 246GB </label>
+					  	<label class="chk"><input type="checkbox"/> 512GB </label>
+						<label class="chk"><input type="checkbox"/> 1TB </label>
+					  	<label class="chk"><input type="checkbox"/> 2TB </label>
+					</div>
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> Keyboard</label>
+						<label class="chk"><input type="checkbox"/> Camera</label>
+						<label class="chk"><input type="checkbox"/> Finger Print</label>
+						<label class="chk"><input type="checkbox"/> USB Port</label>
+					</div>
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> Charger</label>
+						<label class="chk"><input type="checkbox"/> Adaptor</label>
+						<label class="chk"><input type="checkbox"/> Screen</label>
+						<label class="chk"><input type="checkbox"/> Body cover</label>
+					</div>
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> Battery</label>
+						<label class="chk"><input type="checkbox"/> Battery Cable</label>
+						<label class="chk"><input type="checkbox"/> BIOS</label>
+						<label class="chk"><input type="checkbox"/> Windows Upgrade</label>
+					</div>
+					
+				  </div>
+			  </div>
+		  
+			<div style="margin-top:10px;"><button class="btn btn-secondary">+Add Field</button></div>
+		  	<div class="divider-line"></div>
+		  	<div class="form-group"><label class="form-label">Specification / Notes</label><textarea class="input" placeholder="Add any special instructions…"></textarea></div>
+		  
+		 	<div class="form-group"><label class="form-label">Add Photos</label>
+            	<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+            </div>
+			</div>
+		 <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-Upgrade')">Cancel</button>
+        <button class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	  
+	  	  
+ 
+  <!-- Upgrade List Items: Form -->
+  <div class="modal-overlay" id="modal-List">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <div><h2>Upgrade List</h2><p>Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-List')">×</button>
+      </div>
+      <div class="modal-body">
+		  
+			<div class="table-card">
+					<div class="table-scroll">
+					 <table class="data-table">
+						<thead><tr><th>Product</th><th>Item</th><th>Gen</th><th>Serial No.</th><th>Cost</th></tr></thead>
+						<tbody>
+							<tr>
+								<td><label class="chk"><input type="checkbox checked"/>RAM</label></td>
+								<td><select class="input"><option>2GB</option><option>4GB</option><option>8GB</option><option>16GB</option><option>32GB</option></select></td>
+								<td><select class="input"><option>DDR3</option><option>DDR4</option><option>DDR5</option></select></td><td><input class="input" type="text" placeholder="#DDR5-123455"/></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+							<tr>
+								<td><label class="chk"><input type="checkbox  checked"/>Storage</label></td>
+								<td><select class="input"><option>256GB</option><option>512GB</option><option>1TB</option><option>2TB</option></select></td>
+								<td><select class="input"><option>HDD</option><option>SSD</option></select></td><td><div class="form-group"><input class="input" type="text" placeholder="#DDR5-123455"/></div></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+							<tr>
+								<td><label class="chk"><input type="checkbox  checked"/>Processor</label></td>
+								<td><select class="input"><option>Intel</option><option>AMD</option></select></td>
+								<td><select class="input"><option>Core i3 </option><option>Core i5</option><option>Core i7</option><option>Core i9</option></select></td><td><div class="form-group"><input class="input" type="text" placeholder="#DDR5-123455"/></div></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+							<tr>
+								<td><label class="chk"><input type="checkbox"/>Battery</label></td>
+								<td><select class="input"><option>Lithium-ion (Li-ion)</option><option>Lithium-polymer (LiPo)</option><option>CMOS Battery</option></select></td>
+								<td><select class="input"><option>New</option><option>Used</option></select></td><td><div class="form-group"><input class="input" type="text" placeholder="#DDR5-123455"/></div></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+							<tr>
+								<td><label class="chk"><input type="checkbox checked"/>Screen</label></td>
+								<td><select class="input"><option>Touch</option><option>Non-Touch</option></select></td>
+								<td><select class="input"><option>HD</option><option>Full HD</option><option>QHD</option><option>UHD</option></select></td><td><div class="form-group"><input class="input" type="text" placeholder="#DDR5-123455"/></div></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+							<tr>
+								<td><label class="chk"><input type="checkbox"/>Keyboard</label></td>
+								<td><select class="input"><option>Wired</option><option>Wireless</option></select></td>
+								<td><select class="input"><option>New</option><option>Used</option></select></td><td><div class="form-group"><input class="input" type="text" placeholder="#DDR5-123455"/></div></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+							<tr>
+								<td><label class="chk"><input type="checkbox"/>Camera</label></td>
+								<td><select class="input"><option>Standard</option><option>HD</option></select></td>
+								<td><select class="input"><option>New</option><option>Used</option></select></td><td><div class="form-group"><input class="input" type="text" placeholder="#DDR5-123455"/></div></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+							<tr>
+								<td><label class="chk done"><input type="checkbox"/>Software Installation</label></td>
+								<td><select class="input"><option>BIOS LOCK</option><option>BOOTS TO BIOS</option><option>Windows OS</option><option>Linux OS</option></select></td>
+								<td><select class="input"><option>Unlocked</option><option>Updated</option><option>Installed</option><option>Formated</option></select></td><td><div class="form-group"><input class="input" type="text" placeholder="#DDR5-123455"/></div></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+						</tbody>
+						 <tfoot><tr><td><button class="btn btn-secondary">+Add Field</button></td>
+						<td colspan="4" align="right"><span class="type-s5">Total Upgraded Cost: </span><span class="text-green type-s5">$900</span></td></tr></tfoot>
+					</table>
+					</div>
+					</div>	
+		  
+			
+		  	<div class="form-group"><label class="form-label">Specification / Notes</label><textarea class="input" placeholder="Add any special instructions…"></textarea></div>
+		  
+		 	<div class="form-group"><label class="form-label">Add Photos</label>
+            	<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+            </div>
+		  	
+		 <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-List')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('modal-List')">Save</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	  
+</div>	  	  
+  
+ 
+	 
+	  
+	  <!-- SPECIFICATION Modal: Form -->
+  <div class="modal-overlay" id="modal-spec">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+		<div><h2>Product Specifications</h2><p>Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-spec')">×</button>
+      </div>
+      <div class="modal-body">
+		  <div class="form-group"><label class="form-label">Specification / Notes</label>
+          	<textarea class="input" placeholder="Add any special instructions…">Updated Hard-Drive to 512GB, Graphics: Integrated, fix keyboard
+		 	</textarea></div>
+		</div>
+		
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-spec')">Cancel</button>
+        <button class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+	  
+	  <!-- Progress Modal: Form -->
+  <div class="modal-overlay" id="modal-progress">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+		<div><h2>Upgrading Stage</h2><p>Status of product</p></div>
+        <button class="modal-close" onclick="closeModal('modal-progress')">×</button>
+      </div>
+      <div class="modal-body">
+		  <div class="steps">
+						<div class="step-col">
+							 <div class="step-circle done">&#10003;</div><div class="text-green">Review</div><div style="font-size:12px;color:var(--text-2)">6 Jun 2026</div>
+						</div>
+						<div class="step-line done"></div>
+						<div class="step-col">
+							<div class="step-circle done">&#10003;</div><div class="text-green">InProgress</div><div style="font-size:12px;color:var(--text-2)">8 Jun 2026</div>
+						</div>
+                        <div class="step-line done"></div>
+                        <div class="step-col">
+                          <div class="step-circle active">3</div><div class="text-accent">Testing</div><div style="font-size:12px;color:var(--text-2)">9 Jun 2026</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-col">
+							<div class="step-circle">4</div><div class="text-muted">Completed</div><div style="font-size:12px;color:var(--text-2)">10 Jun 2026</div></div>
+                      </div>
+	  </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-progress')">Cancel</button>
+        <button class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+	  
+	  
+	<!-- Modal: Photo Upload -->
+  <div class="modal-overlay" id="modal-photo">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Add Photos</h2><p>Fill in Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-photo')">×</button>
+      </div>
+      <div class="modal-body">
+				  
+		  <div class="form-group" style="margin-bottom:14px">
+          	<label for="formFileMultiple"  class="form-label">Select Multiple Photos</label>
+          	<div class="input-group">
+            <input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+            <button class="btn btn-primary" style="border-radius:0 var(--radius-sm) var(--radius-sm) 0;flex-shrink:0">Upload</button>
+          	</div>
+        </div>
+		
+		  <div class="stats-row">
+			<div class="stat-mini">
+				<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+			</div>
+        	<div class="stat-mini">
+				<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+			</div>
+        </div>
+		  
+   		  
+      </div>
+	</div>
+  </div>  
+	  
+	  
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+
+</body>
+</html>

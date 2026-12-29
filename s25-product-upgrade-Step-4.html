@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>s26-Product-Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/styles-common.css"/>	
+<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<!-- ============ 1. CSS (copy this block) ============ -->
+<style>
+  .chart {
+    --a: #2f6fb0;   /* series 1 */
+    --b: #1f8a82;   /* series 2 */
+    --c: #b9770e;   /* series 3 */
+    --d: #7d5aa6;   /* series 4 */
+    --text: #1f2933;
+    --bg: #ffffff;
+    --line: #e3e7ec;
+    width: 100%;
+    box-sizing: border-box;
+    /*padding: 20px;
+    background: var(--bg);*/
+    color: var(--text);
+   /* border: 1px solid var(--line);*/
+    border-radius: 10px;
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    .chart { --text: #e6eaef; --bg: #171b21; --line: #2f3742; }
+  }
+
+  .chart h3 { margin: 0 0 14px; font-size: 16px; }
+
+  .row { display: flex; align-items: center; margin-bottom: 10px; }
+  .row-label { flex: 0 0 72px; padding-right: 10px; text-align: right; }
+
+  .bar { display: flex; flex: 1; height: 20px; gap: 1px; }
+  .bar span {
+    /* flex-grow = the percentage, so each segment is sized automatically */
+    flex-basis: 0;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    color: #fff; font-size: 12px; font-weight: 600;
+    border-radius: 2px;
+  }
+  .bar .a { flex-grow: var(--v); background: var(--a); }
+  .bar .b { flex-grow: var(--v); background: var(--b); }
+  .bar .c { flex-grow: var(--v); background: var(--c); }
+  .bar .d { flex-grow: var(--v); background: var(--d); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; padding-left: 72px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+  .legend .a i { background: var(--a); }
+  .legend .b i { background: var(--b); }
+  .legend .c i { background: var(--c); }
+  .legend .d i { background: var(--d); }
+</style>
+</head>
+<body>
+
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Sell<span>Us</span></div>
+  </div>
+
+  <div class="sidebar-nav">
+	  <div class="sidebar-section-label text-accent">Overview</div>
+    <a class="nav-item" href="index.html">
+	<span class="material-icons" title="Dashboard">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+	</a>
+	  
+    <div class="sidebar-section-label text-accent">PROCUREMENT STAGE</div>
+    <a class="nav-item" href="s1-requirement-request.html">
+		<span class="material-icons" title="Requirement Request">add_to_queue</span>
+      <span class="stage-num">S1</span>
+      <span class="nav-label">Requirement Request</span>      
+    </a>
+    <a class="nav-item" href="s2-purchase-opportunities.html">
+		<span class="material-icons" title="Purchase Opportunities">trolley</span>
+      <span class="stage-num">S2</span>
+      <span class="nav-label">Purchase Opportunities</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="s3-opportunity-evaluation.html">
+		<span class="material-icons" title="Opportunity Evaluation">price_change</span>
+      <span class="stage-num">S3</span>
+      <span class="nav-label">Opportunity Evaluation</span>
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="s4-offer-creation.html">
+	<span class="material-icons" title="Offer Creation">new_label</span>	
+      <span class="stage-num">S4</span>
+      <span class="nav-label">Offer Creation</span>      
+    </a>
+    <a class="nav-item" href="s5-negotiation.html">
+		<span class="material-icons" title="Negotiation">handshake</span>
+      <span class="stage-num">S5</span>
+      <span class="nav-label">Negotiation</span>      
+    </a>
+    <a class="nav-item" href="s6-purchase-orders.html">
+		<span class="material-icons" title="Purchase Order">thumb_up</span>
+      <span class="stage-num">S6</span>
+      <span class="nav-label">Purchase Orders</span>
+      <span class="nav-badge">37</span>
+    </a>
+    <a class="nav-item" href="s7-Purchased-bill.html">
+		<span class="material-icons" title="Purchased Bill">receipt_long</span>
+      <span class="stage-num">S7</span>
+      <span class="nav-label">Purchased Bill</span>
+      <span class="nav-badge">14</span>
+    </a>
+    <a class="nav-item" href="s8-payment-processing.html">
+		<span class="material-icons" title="Payment Processing">currency_exchange</span>
+      <span class="stage-num">S8</span>
+      <span class="nav-label">Payment Processing</span>     
+    </a>
+    <a class="nav-item" href="s9-product-pickup.html">
+		<span class="material-icons" title="Product Pickup">where_to_vote</span>
+      <span class="stage-num">S9</span>
+      <span class="nav-label">Product Pickup</span>      
+    </a>
+  
+	  
+	 <a class="nav-item" href="s10-product-delivery.html">
+		<span class="material-icons" title="Product delivery">directions_boat</span>
+      <span class="stage-num">S10</span>
+      <span class="nav-label">Product Delivery</span>
+    </a>
+	
+    <a class="nav-item" href="s14-receiving-verification.html">
+		<span class="material-icons" title="Reveiving & Verification">playlist_add_check</span>
+      <span class="stage-num">S14</span>
+      <span class="nav-label">Receiving &amp; Verification</span>
+	</a>
+	  
+	  <div class="sidebar-section-label text-accent">STOCK MONITORING</div>
+		<a class="nav-item" href="s22-Stock-Inventory.html">
+			<span class="material-icons" title="Stock Inventory">warehouse</span>
+		  <span class="stage-num">S22</span>
+		  <span class="nav-label">Stock Inventory</span>
+		</a>  
+		<a class="nav-item" href="s11-retail-offers.html">
+			<span class="material-icons" title="Retail Offers">storefront</span>
+		  <span class="stage-num">S11</span>
+		  <span class="nav-label">Retail Offers</span>
+		</a>
+		<a class="nav-item" href="s12-wholesale-offers.html">
+			<span class="material-icons" title="Wholesale Offers">shelves</span>
+		  <span class="stage-num">S12</span>
+		  <span class="nav-label">Wholesale Offers</span>
+		</a>
+	  
+	<div class="sidebar-section-label text-accent">SALES AND LISTING</div>
+	  
+		<a class="nav-item" href="s15-product-listing.html">
+			<span class="material-icons" title="Product Listing">sell</span>
+		  <span class="stage-num">S15</span>
+		  <span class="nav-label">Product Listing</span>
+		</a>
+	   
+		<a class="nav-item" href="s18-selling-shipping.html">
+			<span class="material-icons" title="Orders">outbound</span>
+		  <span class="stage-num">S18</span>
+		  <span class="nav-label">Selling &amp; Shipping</span>
+		</a>
+	   	<a class="nav-item" href="s23-rma.html">
+			<span class="material-icons" title="RMA's">settings_backup_restore</span>
+		  <span class="stage-num">S23</span>
+		  <span class="nav-label">RMA's</span>
+		</a>
+	  
+	  <a class="nav-item" href="s30-Sales-Statements.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S30</span>
+		  <span class="nav-label">Sales Statements</span>
+		</a>
+	  
+	  <a class="nav-item" href="Purchase-tracking.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Purchase Tracking</span>
+		</a>
+	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	   
+	  	<a class="nav-item" href="generate-reports.html">
+			<span class="material-icons" title="report">analytics</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Generate Reports</span>
+		</a>
+	  	<a class="nav-item" href="s26-employee.html">
+			<span class="material-icons" title="Employee">done_all</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Sale Channels</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s27-Auctions.html">
+			<span class="material-icons" title="Auctions">gavel</span>
+		  <span class="stage-num">S27</span>
+		  <span class="nav-label">Auctions</span>
+		</a>
+		<a class="nav-item" href="s19-customer-feedback.html">
+			<span class="material-icons" title="Customer Feedback">chat</span>
+		  <span class="stage-num">S19</span>
+		  <span class="nav-label">Customer Feedback</span>
+		</a>
+	  
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  
+	  
+	  <div class="sidebar-section-label text-accent">PRODUCT UPGRADE</div>
+	  	<a class="nav-item" href="s25-product-upgrade.html">
+		  <span class="material-icons" title="Product Upgrade">build</span>
+		  <span class="stage-num">S25</span>
+		  <span class="nav-label">Product Upgrade</span>
+		</a> 
+
+		<a class="nav-item" href="s25-product-upgrade-Step-4.html">
+		  <span class="material-icons" title="Upgraded-Inventory">build</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Upgraded-Inventory</span>
+		</a>
+
+	  
+	  <a class="nav-item" href="s29-tasks.html">
+		  <span class="material-icons" title="Task List">assignment_turned_in</span>
+		  <span class="stage-num">S29</span>
+		  <span class="nav-label">Task List</span>
+		</a>
+	  
+	  
+	  
+	  	</div>
+	
+	
+	  
+
+  <div class="sidebar-footer">
+    <a class="nav-item" href="settings.html">
+      <!--<div class="nav-icon">⚙️</div>-->
+      <span class="material-icons" title="Settings">settings</span>
+      <span class="nav-label">Settings</span>
+      
+    </a>
+  </div>
+</aside><!-- ══════════ MAIN ══════════ -->
+	
+	
+<div id="main">
+                         
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="4" x2="15" y2="4"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="1" y1="12" x2="15" y2="12"/>
+      </svg>
+    </button>
+    <div>
+      <div class="topbar-title">S26 — Upgraded Inventory</div>
+      <div class="topbar-breadcrumb"><span>ProcureFlow</span><span class="sep">›</span><span>Upgraded Products</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><div class="live-dot"></div><span>Live</span></div>
+      <div class="topbar-chip">📅 Mar 23, 2026</div>
+      <div class="notif-wrap">
+        <div class="topbar-chip">🔔</div>
+        <div class="notif-dot"></div>
+      </div>
+      <a href="settings.html" class="topbar-chip" style="padding:6px 8px;text-decoration:none" title="Font Size Settings">
+        <span style="font-size:14px">Aa</span>
+      </a>
+      <button id="theme-toggle" onclick="toggleTheme()">☾</button>
+      <div class="avatar">AF</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+	
+ 
+  <div id="content">
+
+	  
+	  
+	  
+	  
+	  
+	   <div class="stats-row">
+        <div class="stat-mini"><div class="val text-accent">148</div><div class="lbl">Total Products</div></div>
+        <div class="stat-mini"><div class="val text-green">10</div><div class="lbl">New Products</div></div>
+        <div class="stat-mini"><div class="val text-rose">138</div><div class="lbl">Moved to Inventory</div></div>
+        <div class="stat-mini"><div class="val" style="color:var(--sky)">$1226</div><div class="lbl">Total Spend Cost</div></div>
+      </div>
+	  
+      
+  <!-- ═══════════ DATA GRID ═══════════ -->
+      <div class="table-card">
+		  <div class="table-card-header"><h3>Ready to List </h3><div class="flex gap-row"><button class="btn btn-primary">Bulk Sync</button><span class="badge badge-success">5 New</span></div></div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th></th><th>Age</th><th>Photos</th><th>BarCode</th><th>LOT #</th><th>Product/Title</th><th>Category</th><th>ASIN</th><th>SKU</th><th>Serial No.</th><th>Model</th><th>HDD</th><th>RAM</th><th>Display</th><th>Processor</th><th>Keyboard</th><th>Webcam</th><th>GPS Tracker</th><th>Finger Print</th><th>Condition</th><th>Cost</th><th>Upgraded</th><th>Stages</th><th>Upgraded cost</th><th>Spec/Note</th><th>Action</th><th></th></tr></thead>
+            <tbody>
+              	
+				<tr>
+					<td><input type="checkbox"/></td><td>1day</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td>HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>512gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-List')"><span class="text-sky">2 upgrades</span></button></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')"><span class="text-sky">Process</span></button></td>
+					<td><span class="badge badge-success">$1000</span></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><button class="btn btn-primary btn-sm">Sync to Stock</button></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View</button></td>
+				</tr>
+				
+				<tr>
+					<td><input type="checkbox"/></td><td>1day</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td>HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>512gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-List')"><span class="text-sky">2 upgrades</span></button></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')"><span class="text-sky">Process</span></button></td>
+					<td><span class="badge badge-success">$1000</span></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View</button></td>
+				</tr>
+				
+				<tr>
+					<td><input type="checkbox"/></td><td>1day</td><td><img src="https://placehold.co/50x50" width="50px" height="50px" class="rounded" onclick="openModal('modal-photo')"></td><td><img src="https://placehold.co/50x50"  class="rounded" onclick="openModal('modal-scan')"></td><td>LA4</td><td>HP-Touchscreen</td><td>Laptop</td>
+					<td>BOB123</td><td>SKU1234</td><td>SL1234</td><td>i5-5400</td><td>512gb</td><td>16gb</td><td>Touch</td><td>i5-Intel</td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><span class="badge badge-success">A</span></td><td>$800</td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-List')"><span class="text-sky">2 upgrades</span></button></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')"><span class="text-sky">Process</span></button></td>
+					<td><span class="badge badge-success">$1000</span></td>
+					<td><button class="btn btn-ghost"><i class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')" aria-hidden="true"></i></button></td>
+					<td><span class="badge badge-success"><i class="fa fa-check fa-lg fa-fw" aria-hidden="true"></i></span></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View</button></td>
+				</tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+
+
+	  
+<!-- ═══════════ By Model ═══════════ -->
+      <div class="table-card">
+		   <div class="table-card-header"><h3>Overview by Modal</h3> 
+			   <div align="right">
+				  	<select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
+          			<option>All Time</option><option>Today</option><option>Last 7 Days</option><option>Last Month</option></select>
+			   		<span class="badge badge-info">1234 products</span>
+		  		</div>
+		  </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Product/Title</th><th>Upgrade Process Tracking</th><th></th></tr></thead>
+            <tbody>
+              	
+				<tr>
+					<td width="200px;">Dell-5420</td>
+					<td>
+						<div class="chart">
+                          <div class="bar">
+                            <span class="a" style="--v:25" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Diagonstics</span>
+                            <span class="b" style="--v:40" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Repair/Upgrade</span>
+                            <span class="c" style="--v:10" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Testing</span>
+                            <span class="d" style="--v:20"  title="Date and Time Duration" onclick="openModal('modal-empprogress')">Sync Stock</span>
+                          </div>
+						</div>
+					</td>
+					<td><button class="btn btn-ghost btn-sm"  onclick="openModal('modal-progress')">View All</button></td>
+				</tr>
+				
+				<tr>
+					<td width="200px;">Dell-5424</td>
+					<td>
+						<div class="chart">
+                          <div class="bar">
+                            <span class="a" style="--v:15" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Diagonstics</span>
+                            <span class="b" style="--v:40" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Repair/Upgrade</span>
+                            <span class="c" style="--v:20" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Testing</span>
+                            <span class="d" style="--v:10"  title="Date and Time Duration" onclick="openModal('modal-empprogress')">Sync Stock</span>
+                          </div>
+						</div>
+					</td>
+					<td width="50px;"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View All</button></td>
+				</tr>
+				
+				<tr>
+					<td width="200px;">Dell-5530</td>
+					<td>
+						<div class="chart">
+                          <div class="bar">
+                            <span class="a" style="--v:25" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Diagonstics</span>
+                            <span class="b" style="--v:40" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Repair/Upgrade</span>
+                            <span class="c" style="--v:10" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Testing</span>
+                            <span class="d" style="--v:20"  title="Date and Time Duration" onclick="openModal('modal-empprogress')">Sync Stock</span>
+                          </div>
+						</div>
+					</td>
+					<td width="50px;"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View All</button></td>
+				</tr>
+				
+				<tr>
+					<td width="200px;">EliteBook 830 G8</td>
+					<td>
+						<div class="chart">
+                          <div class="bar">
+                            <span class="a" style="--v:15" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Diagonstics</span>
+                            <span class="b" style="--v:40" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Repair/Upgrade</span>
+                            <span class="c" style="--v:20" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Testing</span>
+                            <span class="d" style="--v:10"  title="Date and Time Duration" onclick="openModal('modal-empprogress')">Sync Stock</span>
+                          </div>
+						</div>
+					</td>
+					<td width="50px;"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View All</button></td>
+				</tr>
+				
+				<tr>
+					<td width="200px;">Dell-5530</td>
+					<td>
+						<div class="chart">
+                          <div class="bar">
+                            <span class="a" style="--v:25" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Diagonstics</span>
+                            <span class="b" style="--v:40" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Repair/Upgrade</span>
+                            <span class="c" style="--v:10" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Testing</span>
+                            <span class="d" style="--v:20"  title="Date and Time Duration" onclick="openModal('modal-empprogress')">Sync Stock</span>
+                          </div>
+						</div>
+					</td>
+					<td width="50px;"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View All</button></td>
+				</tr>
+				
+				<tr>
+					<td width="200px;">Dell-5530</td>
+					<td>
+						<div class="chart">
+                          <div class="bar">
+                            <span class="a" style="--v:25" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Diagonstics</span>
+                            <span class="b" style="--v:40" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Repair/Upgrade</span>
+                            <span class="c" style="--v:10" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Testing</span>
+                            <span class="d" style="--v:20"  title="Date and Time Duration" onclick="openModal('modal-empprogress')">Sync Stock</span>
+                          </div>
+						</div>
+					</td>
+					<td width="50px;"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View All</button></td>
+				</tr>
+				
+				<tr>
+					<td width="200px;">Dell-5530</td>
+					<td>
+						<div class="chart">
+                          <div class="bar">
+                            <span class="a" style="--v:25" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Diagonstics</span>
+                            <span class="b" style="--v:40" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Repair/Upgrade</span>
+                            <span class="c" style="--v:10" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Testing</span>
+                            <span class="d" style="--v:20"  title="Date and Time Duration" onclick="openModal('modal-empprogress')">Sync Stock</span>
+                          </div>
+						</div>
+					</td>
+					<td width="50px;"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View All</button></td>
+				</tr>
+				
+				<tr>
+					<td width="200px;">Dell-5530</td>
+					<td>
+						<div class="chart">
+                          <div class="bar">
+                            <span class="a" style="--v:25" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Diagonstics</span>
+                            <span class="b" style="--v:40" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Repair/Upgrade</span>
+                            <span class="c" style="--v:10" title="Date and Time Duration" onclick="openModal('modal-empprogress')">Testing</span>
+                            <span class="d" style="--v:20"  title="Date and Time Duration" onclick="openModal('modal-empprogress')">Sync Stock</span>
+                          </div>
+						</div>
+					</td>
+					<td width="50px;"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">View All</button></td>
+				</tr>
+				
+            </tbody>
+          </table>
+        </div>
+      </div>
+	  
+	  
+	  
+	  
+ <!-- ═══════════ EMP GRID ═══════════ -->
+      <div class="table-card">
+		  <div class="table-card-header"><h3>Activity Log</h3>
+			   
+			  <div>
+				  <select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
+          		<option>Filter</option><option>Emp-A</option><option>Emp-B</option><option>Emp-C</option><option>Emp-D</option></select>
+				  
+				  <select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
+          		<option>All Time</option><option>Today</option><option>Last 7 Days</option><option>Last Month</option></select>
+			  </div>
+		  
+		  </div>
+		  
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th></th><th>Emp</th><th>Modal</th><th>Work</th><th>Time Log</th><th>Spec/Note</th><th>Status</th><th>Stage</th></tr></thead>
+            <tbody>
+              	
+				<tr>
+					<td>28 Dec</td><td>EMP-A</td><td>Dell Latitude 5400</td><td><span class="badge badge-info">Repaired</span></td><td>1h 30min 20s</td>
+					<td>Replaced Screen & upgraded RAM</td><td><span class="badge badge-success">InProgress</span></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">Current Status</button></td>
+				</tr>
+				
+				<tr>
+					<td>28 Dec</td><td>EMP-C</td><td>Dell Latitude 5424</td><td><span class="badge badge-info">Repaired</span></td><td>1h 30min 20s</td>
+					<td>Replaced Screen & upgraded RAM</td><td><span class="badge badge-success">InProgress</span></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">Current Status</button></td>
+				</tr>
+				
+				<tr>
+					<td>27 Dec</td><td>Emp-B</td><td>Dell Latitude 7424</td><td><span class="badge badge-info">Repaired</span></td><td>1h 30min 20s</td>
+					<td>Replaced Screen & upgraded RAM</td><td><span class="badge badge-success">InProgress</span></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">Current Status</button></td>
+				</tr>
+				
+				<tr>
+					<td>26 Dec</td><td>Emp-D</td><td>Dell Latitude 5424</td><td><span class="badge badge-purple">Upgrade</span></td><td>1h 30min 20s</td>
+					<td>Replaced Screen & upgraded RAM</td><td><span class="badge badge-success">InProgress</span></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">Current Status</button></td>
+				</tr>
+				
+				<tr>
+					<td>26 Dec</td><td>Emp-D</td><td>Dell Latitude 5424</td><td><span class="badge badge-purple">Upgrade</span></td><td>1h 30min 20s</td>
+					<td>Replaced Screen & upgraded RAM</td><td><span class="badge badge-success">InProgress</span></td>
+					<td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-progress')">Current Status</button></td>
+				</tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>	  
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+</div><!-- ═══════════ MAIN ═══════════ -->	  
+	  
+
+
+	
+ <!--MODALS -->
+ <!--MODAL Add Product Modal: Form -->
+  <div class="modal-overlay" id="modal-Upgrade">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Add Product to Upgrade</h2><p>Fill in Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-Upgrade')">×</button>
+      </div>
+      <div class="modal-body">
+		  
+		  	<div class="form-group"><label class="form-label">Title/ Model</label><select class="input"><option>Dell Latitude 5530</option><option>Dell Latitude 5424</option><option>Dell Latitude 5400</option><option>Dell Latitude 5422</option></select></div>
+		  
+		  <div class="form-group"><label class="form-label">Assign To</label><select class="input"><option>Dell Latitude 5530</option><option>Dell Latitude 5424</option><option>Dell Latitude 5400</option><option>Dell Latitude 5422</option></select></div>
+		  
+		  
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px">
+			
+			<div class="form-group"><label class="form-label">Cost</label><input class="input" type="text" placeholder="$199"/></div>
+         	<div class="form-group"><label class="form-label">Serial No. / IMEI </label><input class="input" type="text" placeholder="77123"/></div>
+			<div class="form-group"><label class="form-label">Assign</label><select class="input"><option>Emp-1</option><option>Emp-2</option><option>Emp-3</option><option>Emp-4</option></select></div>
+			
+			<div class="form-group"><label class="form-label">Priority</label><select class="input"><option>High</option><option>Medium</option><option>Low</option></select></div>
+			<div class="form-group"><label class="form-label">Status</label><select class="input"><option>To Do</option><option>InProgress</option><option>Testing</option><option>Completed</option></select></div>
+			
+		</div><!--input-row-end-->
+		  <div class="divider-line"></div>
+		  
+		  <div class="form-group"><label class="form-label">Check List</label></div>
+		  
+				<div class="demo"><div class="demo-lbl">Select Items to Upgrade Product </div>
+				<div class="demo-body" style="display:flex;gap:20px;flex-wrap:wrap">
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> 4GB</label>
+					  	<label class="chk"><input type="checkbox"/> 8GB</label>
+					  	<label class="chk"><input type="checkbox"/> 16GB</label>
+					 	<label class="chk"><input type="checkbox"/> 32GB</label>
+					</div>
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> 246GB </label>
+					  	<label class="chk"><input type="checkbox"/> 512GB </label>
+						<label class="chk"><input type="checkbox"/> 1TB </label>
+					  	<label class="chk"><input type="checkbox"/> 2TB </label>
+					</div>
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> Keyboard</label>
+						<label class="chk"><input type="checkbox"/> Camera</label>
+						<label class="chk"><input type="checkbox"/> Finger Print</label>
+						<label class="chk"><input type="checkbox"/> USB Port</label>
+					</div>
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> Charger</label>
+						<label class="chk"><input type="checkbox"/> Adaptor</label>
+						<label class="chk"><input type="checkbox"/> Screen</label>
+						<label class="chk"><input type="checkbox"/> Body cover</label>
+					</div>
+					<div class="demo-col">
+					  	<label class="chk"><input type="checkbox"/> Battery</label>
+						<label class="chk"><input type="checkbox"/> Battery Cable</label>
+						<label class="chk"><input type="checkbox"/> BIOS</label>
+						<label class="chk"><input type="checkbox"/> Windows Upgrade</label>
+					</div>
+					
+				  </div>
+			  </div>
+		  
+			<div style="margin-top:10px;"><button class="btn btn-secondary">+Add Field</button></div>
+		  	<div class="divider-line"></div>
+		  	<div class="form-group"><label class="form-label">Specification / Notes</label><textarea class="input" placeholder="Add any special instructions…"></textarea></div>
+		  
+		 	<div class="form-group"><label class="form-label">Add Photos</label>
+            	<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+            </div>
+			</div>
+		 <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-Upgrade')">Cancel</button>
+        <button class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	  
+	  	  
+ 
+  <!-- Upgrade List Items: Form -->
+  <div class="modal-overlay" id="modal-List">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <div><h2>Upgrade List</h2><p>Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-List')">×</button>
+      </div>
+      <div class="modal-body">
+		  
+			<div class="table-card">
+					<div class="table-scroll">
+					 <table class="data-table">
+						<thead><tr><th>Product</th><th>Item</th><th>Gen</th><th>Serial No.</th><th>Cost</th></tr></thead>
+						<tbody>
+							<tr>
+								<td><label class="chk"><input type="checkbox checked"/>RAM</label></td>
+								<td><select class="input"><option>2GB</option><option>4GB</option><option>8GB</option><option>16GB</option><option>32GB</option></select></td>
+								<td><select class="input"><option>DDR3</option><option>DDR4</option><option>DDR5</option></select></td><td><input class="input" type="text" placeholder="#DDR5-123455"/></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+							<tr>
+								<td><label class="chk"><input type="checkbox  checked"/>Storage</label></td>
+								<td><select class="input"><option>256GB</option><option>512GB</option><option>1TB</option><option>2TB</option></select></td>
+								<td><select class="input"><option>HDD</option><option>SSD</option></select></td><td><div class="form-group"><input class="input" type="text" placeholder="#DDR5-123455"/></div></td><td><input class="input" type="text" placeholder="$150"/></td>
+							</tr>
+													</tbody>
+						 <tfoot><tr><td><button class="btn btn-secondary">+Add Field</button></td>
+						<td colspan="4" align="right"><span class="type-s5">Total Upgraded Cost: </span><span class="text-green type-s5">$900</span></td></tr></tfoot>
+					</table>
+					</div>
+					</div>	
+		  
+			
+		  	<div class="form-group"><label class="form-label">Specification / Notes</label><textarea class="input" placeholder="Add any special instructions…"></textarea></div>
+		  
+		 	<div class="form-group"><label class="form-label">Add Photos</label>
+            	<input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+            </div>
+		  	
+		 <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-List')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('modal-List')">Save</button>
+      </div>
+    </div>
+  </div><!--modal-body-->
+	  
+</div>	  	  
+  
+ 
+	 
+	  
+	  <!-- SPECIFICATION Modal: Form -->
+  <div class="modal-overlay" id="modal-spec">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+		<div><h2>Product Specifications</h2><p>Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-spec')">×</button>
+      </div>
+      <div class="modal-body">
+		  <div class="form-group"><label class="form-label">Specification / Notes</label>
+          	<textarea class="input" placeholder="Add any special instructions…">Updated Hard-Drive to 512GB, Graphics: Integrated, fix keyboard
+		 	</textarea></div>
+		</div>
+		
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-spec')">Cancel</button>
+        <button class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+	  
+	  <!-- Progress Modal: Form -->
+  <div class="modal-overlay" id="modal-progress">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+		<div><h2>Dell-5420</h2><p>Product Upgraded Stages</p></div>
+        <button class="modal-close" onclick="closeModal('modal-progress')">×</button>
+      </div>
+      <div class="modal-body">
+		  <div class="steps">
+			  <div class="step-col">
+				  <div class="step-circle done">&#10003;</div><div class="step-lbl active">Started Diagonstics</div>
+				  <div class="pipeline-name">Employee A</div>
+				  <div style="display:flex;"><div class="step-lbl">15-Nov 3:00pm</div><div class="step-lbl">15-Nov 6:00pm</div></div>
+			  </div>
+			  
+			  <div class="step-line done"></div>
+			  
+			  <div class="step-col">
+				  <div class="step-circle done">&#10003;</div><div class="step-lbl active">Repair & Upgrade</div>
+				  <div class="pipeline-name">Employee B</div>
+				  <div style="display:flex;"><div class="step-lbl">15-Nov 3:00pm</div><div class="step-lbl">15-Nov 6:00pm</div></div>
+			  </div>
+				  
+			  <div class="step-line done"></div>
+			  
+			  <div class="step-col">
+				  <div class="step-circle done">&#10003;</div><div class="step-lbl">Testing / Grading</div>
+				  <div class="pipeline-name">Employee C</div>
+				  <div style="display:flex;"><div class="step-lbl">15-Nov 3:00pm</div>
+					<div class="step-lbl">15-Nov 6:00pm</div></div>
+			  </div>
+			  
+			  <div class="step-line done"></div>
+			  
+			  <div class="step-col">
+				  <div class="step-circle active">&#10003;</div><div class="step-lbl">Stock Sync</div>
+				  <div class="pipeline-name">Employee D</div>
+				  <div style="display:flex;"><div class="step-lbl">15-Nov 3:00pm</div><div class="step-lbl">15-Nov 6:00pm</div></div>
+			  </div>
+		</div>
+	</div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('modal-progress')">Close</button>
+      </div>
+    </div>
+  </div>
+	  
+	
+  <!-- EmpProgress Modal: Form -->
+  <div class="modal-overlay" id="modal-empprogress">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+		<div><h2>EMP-A</h2><p>Product Upgraded Stages</p></div>
+        <button class="modal-close" onclick="closeModal('modal-empprogress')">×</button>
+      </div>
+      <div class="modal-body">
+		 <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Modal</th><th>Work</th><th>Time Log</th><th>Spec/Note</th><th>Action</th></tr></thead>
+            <tbody>
+              	<tr>
+					<td>Dell Latitude 5424</td><td>Repaired</td><td>1h 30min 20s</td>
+					<td>Replaced Screen & upgraded RAM</td>
+					<td><button class="btn btn-ghost btn-sm" onclick="closeModal('modal-progress')">View</button></td>
+				</tr>
+            </tbody>
+          </table>
+        </div>
+      </div>	  
+	</div>
+    </div>
+  </div>
+	  	
+	
+	
+	
+	<!-- Modal: Photo Upload -->
+  <div class="modal-overlay" id="modal-photo">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><h2>Add Photos</h2><p>Fill in Product details below</p></div>
+        <button class="modal-close" onclick="closeModal('modal-photo')">×</button>
+      </div>
+      <div class="modal-body">
+				  
+		  <div class="form-group" style="margin-bottom:14px">
+          	<label for="formFileMultiple"  class="form-label">Select Multiple Photos</label>
+          	<div class="input-group">
+            <input class="input" type="file" id="formFileMultiple" multiple style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)"/>
+            <button class="btn btn-primary" style="border-radius:0 var(--radius-sm) var(--radius-sm) 0;flex-shrink:0">Upload</button>
+          	</div>
+        </div>
+		
+		  <div class="stats-row">
+			<div class="stat-mini">
+				<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+			</div>
+        	<div class="stat-mini">
+				<div class="val text-accent"><img src="https://placehold.co/100x100" alt="100x100 Placeholder" class="rounded"></div>
+			</div>
+        </div>
+		  
+   		  
+      </div>
+	</div>
+  </div>  
+	  
+	  
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script src="assets/shared.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  setTimeout(() => { chartDefaults(); initDashboardCharts(); }, 80);
+});
+</script>
+</body>
+</html>
