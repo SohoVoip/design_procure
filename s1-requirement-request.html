@@ -9,8 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" href="assets/styles-common.css"/>	
-<!--<link rel="stylesheet" href="assets/styles-common.css"/>	
-<!--<link rel="stylesheet" href="assets/styles.css"/>-->
+
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
@@ -141,19 +140,25 @@
 		  <span class="nav-label">Sales Statements</span>
 		</a>
 	  
-	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	  <a class="nav-item" href="Purchase-tracking.html">
+			<span class="material-icons" title="Sale statements">receipt_long</span>
+		  <span class="stage-num">S31</span>
+		  <span class="nav-label">Purchase Tracking</span>
+		</a>
 	  
+	  <div class="sidebar-section-label text-accent">BUSINESS MANAGEMENT</div>
+	   
 	  	<a class="nav-item" href="generate-reports.html">
-			<span class="material-icons" title="report">person</span>
+			<span class="material-icons" title="report">analytics</span>
 		  <span class="stage-num">S31</span>
 		  <span class="nav-label">Generate Reports</span>
 		</a>
-	  
 	  	<a class="nav-item" href="s26-employee.html">
-			<span class="material-icons" title="Employee">person</span>
+			<span class="material-icons" title="Employee">done_all</span>
 		  <span class="stage-num">S26</span>
 		  <span class="nav-label">Sale Channels</span>
 		</a>
+	  
 	  	<a class="nav-item" href="s27-Auctions.html">
 			<span class="material-icons" title="Auctions">gavel</span>
 		  <span class="stage-num">S27</span>
@@ -164,12 +169,34 @@
 		  <span class="stage-num">S19</span>
 		  <span class="nav-label">Customer Feedback</span>
 		</a>
-		  
-	  <a class="nav-item" href="s25-product-upgrade.html">
+	  
+	  
+		<a class="nav-item" href="s21-vendor-rating.html">
+			<span class="material-icons" title="Vendor Rating">star</span>
+		  <span class="stage-num">S21</span>
+		  <span class="nav-label">Vendor Rating</span>
+		</a>
+	  
+	  	<a class="nav-item" href="s28-user-management.html">
+			<span class="material-icons" title="User Management">interests</span>
+		  <span class="stage-num">S28</span>
+		  <span class="nav-label">User Management</span>
+		</a>
+	  
+	  
+	  <div class="sidebar-section-label text-accent">PRODUCT UPGRADE</div>
+	  	<a class="nav-item" href="s25-product-upgrade.html">
 		  <span class="material-icons" title="Product Upgrade">build</span>
 		  <span class="stage-num">S25</span>
 		  <span class="nav-label">Product Upgrade</span>
+		</a> 
+
+		<a class="nav-item" href="s25-product-upgrade-Step-4.html">
+		  <span class="material-icons" title="Upgraded-Inventory">build</span>
+		  <span class="stage-num">S26</span>
+		  <span class="nav-label">Upgraded-Inventory</span>
 		</a>
+
 	  
 	  <a class="nav-item" href="s29-tasks.html">
 		  <span class="material-icons" title="Task List">assignment_turned_in</span>
@@ -177,17 +204,12 @@
 		  <span class="nav-label">Task List</span>
 		</a>
 	  
-		<a class="nav-item" href="s21-vendor-rating.html">
-			<span class="material-icons" title="Vendor Rating">star</span>
-		  <span class="stage-num">S21</span>
-		  <span class="nav-label">Vendor Rating</span>
-		</a>
-	  	<a class="nav-item" href="s28-user-management.html">
-			<span class="material-icons" title="User Management">interests</span>
-		  <span class="stage-num">S28</span>
-		  <span class="nav-label">User Management</span>
-		</a>
+	  
+	  
 	  	</div>
+	
+	
+	  
 
   <div class="sidebar-footer">
     <a class="nav-item" href="settings.html">
@@ -198,6 +220,7 @@
     </a>
   </div>
 </aside><!-- ══════════ MAIN ══════════ -->
+	
 <div id="main">
 
   <!-- TOPBAR -->
@@ -241,70 +264,78 @@
           <div class="flow-node primary">Request Created</div>
         </div>
       </div>-->
-      <div class="stats-row">
+      <div class="stats-row" style="grid-template-columns:repeat(5,1fr)">
         <div class="stat-mini"><div class="val text-accent">64</div><div class="lbl">Total Requests</div></div>
-        <div class="stat-mini"><div class="val text-amber">18</div><div class="lbl">Open Requests</div></div>
+        <div class="stat-mini"><div class="val text-sky">18</div><div class="lbl">Open Requests</div></div>
+		<div class="stat-mini"><div class="val text-amber">4</div><div class="lbl">Process</div></div>  
         <div class="stat-mini"><div class="val text-green">39</div><div class="lbl">Approved</div></div>
-        <div class="stat-mini"><div class="val text-rose">7</div><div class="lbl">Rejected</div></div>
+		<div class="stat-mini"><div class="val text-rose">7</div><div class="lbl">Rejected</div></div>
       </div>
    
       <div class="toolbar">
         <input class="search-input" placeholder="🔍  Search requests..." />
 		  <select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
-			<option>Filter</option><option>Under Review</option><option>Approved</option><option>Pending</option><option>Rejected</option>
+			<option>All Status</option><option>Pending</option><option>Under Review</option><option>Purchased</option><option>Rejected</option>
+		  </select>
+		  <select style="background:var(--input-bg);border:1px solid var(--divider);border-radius:var(--radius-sm);padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-2);outline:none">
+			<option>Priority</option><option>High</option><option>Medium</option><option>Low</option>
 		  </select>
         <button class="btn btn-primary" onclick="openModal('modal-order-parts')">+ New Request</button>
-        <button class="btn btn-ghost">Upload</button><button class="btn btn-ghost">Export CSV</button><button class="btn btn-ghost">Download Sample File</button>
+        <button class="btn btn-ghost">Upload</button><button class="btn btn-ghost">Export CSV</button><button class="btn btn-ghost">Archive</button><button class="btn btn-ghost">Download Sample File</button>
         <div class="spacer"></div>
         <span class="badge badge-warning">18 Pending Review</span>
       </div>
+	  
+	  
       <div class="table-card">
         <div class="table-scroll">
           <table class="data-table">
-            <thead><tr><th>RFR #</th><th>Product</th><th>Description</th><th>Req Qty</th><th>Cost/u</th><th>Amount</th><th>Selling Price</th><th>Past Sold</th><th>Market</th><th>Requester</th><th>Required</th><th>Spec/Note</th><th>Priority</th><th>Status</th><th>Action</th><th></th></tr></thead>
+            <thead><tr><th></th><th>RFR #</th><th>Product/Item</th><th>Description</th><th>Req Qty</th><th>Cost/u</th><th>Amount</th><th>Selling Price</th><th>Past Sold</th><th>Market</th><th>Requester</th><th>Required</th><th>Spec/Note</th><th>Priority</th><th>Action</th><th></th></tr></thead>
             <tbody>
-              <tr><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td>20</td><td>$50</td><td><span class="badge badge-info">$1000</span></td><td><span class="badge badge-success">$1200</span></td><td>10</td>
-				  <td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
-				  <td>Hari</td>
-				  <td class="mono">22 Sep 26</td>
-				  
-				  <td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-info">Pending</span></td>
-				  <td><div style="display:flex;gap:4px"><button class="btn btn-ghost btn-md"><i class="fa fa-check  fa-lg fa-fw val text-green"  aria-hidden="true" title="Approve Item"></i></button><button class="btn btn-ghost btn-md"><span><i class="fa fa-times fa-lg fa-fw" style="color: red" aria-hidden="true" title="Decline Item"></i></span></button></div></td>
-				  <td><i class="fa fa-pencil-square-o fa-lg" onclick="openModal('modal-order-parts')"></i></td></tr>
+                  <tr><td><input type="checkbox"/></td><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td><span class="badge badge-success">20</span></td><td>$50</td><td><span class="badge badge-info">$1000</span></td><td><span class="badge badge-success">$1200</span></td><td>10</td><td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td><td>Hari</td><td class="mono">22 Sep 26</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><div style="display:flex;gap:4px"><button class="btn btn-ghost btn-md"><i class="fa fa-check  fa-lg fa-fw val text-green"  aria-hidden="true" title="Approve Item"></i></button><button class="btn btn-ghost btn-md"><span><i class="fa fa-times fa-lg fa-fw" style="color: red" aria-hidden="true" title="Decline Item"></i></span></button></div></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order-parts')"></i></td></tr>
 				
-				<tr><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td>20</td><td>$50</td><td><span class="badge badge-info">$1000</span></td><td><span class="badge badge-success">$1200</span></td><td>10</td>
-				  <td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
-				  
-				  <td>Vishwa</td>
-				  <td class="mono">22 Sep 26</td>
-				  <td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-info">Pending</span></td>
-				  <td><div style="display:flex;gap:4px"><button class="btn btn-ghost btn-md"><i class="fa fa-check  fa-lg fa-fw val text-green"  aria-hidden="true" title="Approve Item"></i></button><button class="btn btn-ghost btn-md"><span><i class="fa fa-times fa-lg fa-fw" style="color: red" aria-hidden="true" title="Decline Item"></i></span></button></div></td>
-				  <td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-order-parts')"></i></td></tr>
+                  <tr><td><input type="checkbox"/></td><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td><span class="badge badge-success">20</span></td><td>$50</td><td><span class="badge badge-info">$1000</span></td><td><span class="badge badge-success">$1200</span></td><td>10</td><td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td><td>Vishwa</td><td class="mono">22 Sep 26</td>
+				  <td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-info">Process</span></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order-parts')"></i></td></tr>
 				
-				<tr><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td>20</td><td>$50</td><td><span class="badge badge-info">$1000</span><td><span class="badge badge-success">$1200</span></td></td><td>10</td>
-				  <td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
-				  
-				  <td>Hari</td>
-				  <td class="mono">22 Sep 26</td>
-				  <td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-success">Approved</span></td>
-				  <td></td>
-				  <td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-order-parts')"></i></td></tr>
+                  <tr><td><input type="checkbox"/></td><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td><span class="badge badge-success">20</span></td><td>$50</td><td><span class="badge badge-info">$1000</span></td><td><span class="badge badge-success">$1200</span></td><td>10</td><td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td><td>Vishwa</td><td class="mono">22 Sep 26</td>
+				  <td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-orange">Processing</span></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order-parts')"></i></td></tr>
 				
-				<tr><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td>20</td><td>$50</td><td><span class="badge badge-info">$1000</span></td><td><span class="badge badge-success">$1200</span></td><td>10</td>
-				  <td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td>
-				  
-				  <td>Raj</td>
-				  <td class="mono">22 Sep 26</td>
-				  <td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-danger">Rejected</span></td>
-				  <td></td>
-				  <td><i class="fa fa-pencil-square-o fa-1x" onclick="openModal('modal-order-parts')"></i></td></tr>
+				
+				<tr><td><input type="checkbox"/></td><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td><span class="badge badge-success">20</span></td><td>$50</td><td><span class="badge badge-info">$1000</span><td><span class="badge badge-success">$1200</span></td></td><td>10</td><td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td><td>Hari</td><td class="mono">22 Sep 26</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-success">Purchased</span></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order-parts')"></i></td></tr>
+			
+	  
+				
+                  <tr><td><input type="checkbox"/></td><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td><span class="badge badge-success">20</span></td><td>$50</td><td><span class="badge badge-info">$1000</span></td><td><span class="badge badge-success">$1200</span></td><td>10</td><td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td><td>Raj</td><td class="mono">22 Sep 26</td>
+				  <td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-danger">Declined</span></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order-parts')"></i></td></tr>
 			
             </tbody>
           </table>
         </div>
       </div>
 
-	    
+	   <!-- /Archive --> 
+	<div class="kit-section">
+
+	<div class="kit-eyebrow">Archive Items</div>
+	
+	 <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th></th><th>RFR #</th><th>Product/Item</th><th>Description</th><th>Req Qty</th><th>Cost/u</th><th>Amount</th><th>Selling Price</th><th>Past Sold</th><th>Market</th><th>Requester</th><th>Required</th><th>Spec/Note</th><th>Priority</th><th>Action</th><th></th></tr></thead>
+            <tbody>
+                  
+				<tr><td><input type="checkbox"/></td><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td><span class="badge badge-success">20</span></td><td>$50</td><td><span class="badge badge-info">$1000</span><td><span class="badge badge-success">$1200</span></td></td><td>10</td><td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td><td>Hari</td><td class="mono">22 Sep 26</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-success">Purchased</span></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order-parts')"></i></td></tr>
+			
+	  
+				
+                  <tr><td><input type="checkbox"/></td><td class="mono">#RFR-0091</td><td>iPhone 15 Pro Max 256GB</td><td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-desc')"></i></button></td><td><span class="badge badge-success">20</span></td><td>$50</td><td><span class="badge badge-info">$1000</span></td><td><span class="badge badge-success">$1200</span></td><td>10</td><td><i class="fa fa-bar-chart-o fa-lg fa-fw badge-success" aria-hidden="true" onclick="openModal('modal-History')"></i></td><td>Raj</td><td class="mono">22 Sep 26</td>
+				  <td><button class="btn btn-ghost"><i  class="fa fa-info-circle fa-lg fa-fw" onclick="openModal('modal-spec')"></i></button></td><td><span class="badge badge-danger">High</span></td><td><span class="badge badge-danger">Declined</span></td><td><i class="fa fa-pencil-square-o fa-lg fa-fw" onclick="openModal('modal-order-parts')"></i></td></tr>
+			
+            </tbody>
+          </table>
+        </div>
+      </div>
+	</div><!-- /kit-section -->
   </div><!-- /content -->
 </div><!-- /main -->
 
@@ -336,7 +367,7 @@
 			
 			<div class="form-group"><label class="form-label">Priority</label><select class="input"><option>High</option><option>Medium </option><option>Low</option></select></div>
 			
-			<div class="form-group"><label class="form-label">Status</label><select class="input"><option>Pending</option><option>Approved </option><option>Rejected</option></select></div>
+			<div class="form-group"><label class="form-label">Status</label><select class="input"><option>New</option><option>Process</option><option>Processing</option><option>Approved</option><option>Purchased</option><option>Declined</option></select></div>
 			
 			<div class="form-group"><label class="form-label">Sales History</label><select class="input"><option>30 Days</option><option>60 Days</option><option>90 Days</option></select></div>
 			
